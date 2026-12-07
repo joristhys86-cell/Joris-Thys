@@ -362,7 +362,7 @@ if INTERACTIEF:
                    for h in PORTRET.get("hemden") or [] if h.get("beeld")],
     }
     laag = lambda veld, std: img(PORTRET.get(veld) or D + std, 1)
-    knop = E(PORTRET.get("knop_tekst") or "Verander mijn hemd")
+    knop = E(PORTRET.get("knop_tekst") or "Verander hemd")
     pjs = f"<script>{PJS}</script>" if PREVIEW else '<script src="../portret.js"></script>'
     portret_html = f"""<div class="jt-clip"><div class="jt-stage">
       <div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>
@@ -375,10 +375,9 @@ if INTERACTIEF:
     <div class="jt-kop"><div class="jt-stage">
       <div class="jt-layer jt-head" data-depth="0.95" style="background-image:url('{laag("hoofd", "hoofd.webp")}')"></div>
     </div></div>
-    <button class="jt-knop" type="button" aria-label="{knop}">
-      <svg class="jt-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="jtCirkel" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
-        <text><textPath href="#jtCirkel" textLength="256" lengthAdjust="spacing">{knop.upper()} • KLIK • </textPath></text></svg>
-      <svg class="jt-pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+    <button class="jt-knop" type="button" aria-label="{knop}: klik">
+      <svg class="jt-ster" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60.0,10.0 65.2,17.3 72.0,11.5 75.2,19.8 83.2,15.7 84.4,24.6 93.2,22.6 92.2,31.5 101.1,31.6 98.1,40.0 106.8,42.3 101.8,49.7 109.6,54.0 103.0,60.0 109.6,66.0 101.8,70.3 106.8,77.7 98.1,80.0 101.1,88.4 92.2,88.5 93.2,97.4 84.4,95.4 83.2,104.3 75.2,100.2 72.0,108.5 65.2,102.7 60.0,110.0 54.8,102.7 48.0,108.5 44.8,100.2 36.8,104.3 35.6,95.4 26.8,97.4 27.8,88.5 18.9,88.4 21.9,80.0 13.2,77.7 18.2,70.3 10.4,66.0 17.0,60.0 10.4,54.0 18.2,49.7 13.2,42.3 21.9,40.0 18.9,31.6 27.8,31.5 26.8,22.6 35.6,24.6 36.8,15.7 44.8,19.8 48.0,11.5 54.8,17.3"/></svg>
+      <span class="jt-tekst" aria-hidden="true"><small>{knop}</small><b>KLIK</b></span>
     </button>
     <script type="application/json" class="jt-data">{json.dumps(data, ensure_ascii=False)}</script>
     {pjs}"""

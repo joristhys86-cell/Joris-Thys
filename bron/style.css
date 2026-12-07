@@ -510,21 +510,25 @@ nav a:hover { color: var(--orange); }
 .jt-sil { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
 .jt-head { filter: drop-shadow(0 10px 16px rgba(0,0,0,.22)); }
 
-/* de knop: een rond stickertje met draaiende tekst */
-.jt-knop { position: absolute; right: -22px; bottom: -22px; z-index: 3; width: 112px; height: 112px; padding: 0; border: 0; border-radius: 50%;
-  background: #F6EFDF; color: var(--ink); cursor: pointer; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45);
-  display: grid; place-items: center; transition: transform .2s ease; }
-.jt-knop:hover { transform: scale(1.07) rotate(-6deg); }
-.jt-knop:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-.jt-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: jt-ring 16s linear infinite; }
-.jt-ring text { font: 700 10.5px var(--display); fill: currentColor; }
-.jt-pijl { width: 30px; height: 30px; transition: transform .5s ease; }
-.jt-knop.draai .jt-pijl { transform: rotate(360deg); }
+/* de knop: een getande sticker die op het hemd zweeft */
+.jt-knop { position: absolute; left: 6%; bottom: 8%; z-index: 3; width: 140px; height: 140px; padding: 0; border: 0; background: none;
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s ease; }
+.jt-knop:hover { transform: scale(1.08) rotate(-8deg); }
+.jt-knop:active { transform: scale(.94); }
+.jt-knop:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+.jt-ster { position: absolute; inset: 0; width: 100%; height: 100%; fill: #F6EFDF; filter: drop-shadow(0 8px 12px rgba(0,0,0,.3));
+  animation: jt-ster 24s linear infinite; }
+.jt-tekst { position: relative; transform: rotate(-8deg); display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: var(--display); }
+.jt-tekst small { font-size: 11px; font-weight: 600; letter-spacing: .01em; margin-bottom: 4px; white-space: nowrap; }
+.jt-tekst b { font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+.jt-knop.draai .jt-tekst { animation: jt-pop .45s ease; }
 .jt-knop.wiebel { animation: jt-wiebel .7s ease 2; }
-@keyframes jt-ring { to { transform: rotate(360deg); } }
-@keyframes jt-wiebel { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.05); } 75% { transform: rotate(10deg) scale(1.05); } }
+@keyframes jt-ster { to { transform: rotate(360deg); } }
+@keyframes jt-pop { 40% { transform: rotate(-8deg) scale(1.18); } }
+@keyframes jt-wiebel { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.06); } 75% { transform: rotate(10deg) scale(1.06); } }
 @media (max-width: 900px) {
   .o-portret.jt { aspect-ratio: 1 / 1; min-height: 0; }
-  .jt-knop { right: -6px; bottom: -14px; width: 96px; height: 96px; }
+  .jt-knop { left: 5%; bottom: 6%; width: 116px; height: 116px; }
+  .jt-tekst small { font-size: 9.5px; } .jt-tekst b { font-size: 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .jt-ring, .jt-knop.wiebel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jt-ster, .jt-knop.wiebel { animation: none; } }
