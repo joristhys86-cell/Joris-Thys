@@ -159,8 +159,8 @@ nav a:hover { color: var(--orange); }
   grid-template-rows: 64px minmax(0, 1fr) 76px;
   grid-template-areas: "bar spot" "about spot" "band band";
   gap: var(--g); padding: var(--g);
-  width: min(1480px, 100%); margin-inline: auto;
-  height: 100vh; height: 100svh; min-height: 640px; max-height: 1000px;
+  width: 100%; margin-inline: auto; position: relative;
+  height: 100vh; height: 100svh; min-height: 640px;
 }
 .ibar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--c-bar); color: var(--ink); border-radius: var(--ri); padding: 0 12px 0 22px; }
@@ -441,14 +441,14 @@ nav a:hover { color: var(--orange); }
 
 /* ---------- smalle schermen ---------- */
 @media (max-width: 900px) {
-  .intro { height: auto; max-height: none; min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto;
+  .intro { height: auto; max-height: none; min-height: 100vh; min-height: 100svh; grid-template-columns: 1fr; grid-template-rows: auto auto minmax(300px, 1fr) auto;
     grid-template-areas: "bar" "about" "spot" "band"; }
   .ibar { min-height: 60px; }
   .about { min-height: 0; }
   .about p { margin-top: 0; }
   .merken { min-height: 72px; }
   .spot-contact { height: 150px; }
-  .spot { min-height: 0; aspect-ratio: 4 / 5; }
+  .spot { min-height: 300px; aspect-ratio: auto; }
   .hero, .samen, .phead, .cases { grid-template-columns: 1fr; }
   .case:nth-child(even) { margin-top: 0; }
 
@@ -466,7 +466,7 @@ nav a:hover { color: var(--orange); }
   nav a { font-size: 14px; }
   .nav-cta { display: none !important; }
   .ibar-name { font-size: 13px; }
-  .spot { aspect-ratio: auto; min-height: 520px; }
+  .spot { aspect-ratio: auto; min-height: 300px; }
   .spot-contact { width: 64px; height: 136px; padding: 10px 0 14px; }
   .spot-contact .mail { width: 42px; height: 42px; }
   .spot-contact > span:last-child { font-size: 15px; }
@@ -532,3 +532,14 @@ nav a:hover { color: var(--orange); }
   .jt-tekst small { font-size: 9.5px; } .jt-tekst b { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .jt-ster, .jt-knop.wiebel { animation: none; } }
+
+/* ---------------------------------------------------------------- homepage: titel enkel voor schermlezers, scroll-icoontje */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.scroll-hint { position: fixed; left: 50%; bottom: 22px; z-index: 20; translate: -50% 0; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 8px 22px -8px rgba(0,0,0,.35);
+  animation: scroll-hop 2.2s ease-in-out infinite; transition: opacity .3s ease, visibility .3s; }
+.scroll-hint svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-hint:hover { background: var(--ink); color: #fff; }
+.scroll-hint.weg { opacity: 0; visibility: hidden; }
+@keyframes scroll-hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }

@@ -338,10 +338,11 @@ home = f"""<div class="intro">
   <section class="merken" aria-label="Werkte voor">
     <div class="marquee"><ul>{merken}</ul><ul aria-hidden="true">{merken}</ul></div>
   </section>
+  <a class="scroll-hint" href="#werk" aria-label="Scroll naar het werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div>
 
 <section id="werk" class="werk wrap">
-  <h2 class="sec-title">Werk</h2>
+  <h2 class="sr-only">Werk</h2>
   <div class="cases">
 {chr(10).join(case_kaart(c) for c in CASES if c.get("op_home"))}
   </div>
