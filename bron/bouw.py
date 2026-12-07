@@ -66,6 +66,7 @@ LEEUW = "/images/home/1-leeuw-transparante-achtergrond.png"
 LINKEDIN = SITE.get("linkedin", "")
 INSTAGRAM = SITE.get("instagram", "")
 MAIL = SITE.get("email", "info@joristhys.be")
+FORM_SLEUTEL = SITE.get("formulier_sleutel", "")
 TEL = SITE.get("telefoon", "")
 TEL_LINK = "+32" + re.sub(r"\D", "", TEL)[1:] if TEL.startswith("0") else re.sub(r"[^\d+]", "", TEL)
 
@@ -135,11 +136,12 @@ def page(title, body, depth, desc=None, home=False):
   <button class="dlg-close" type="button" aria-label="Sluiten">×</button>
   <h2 id="dlg-title">Samen<em>werken?</em></h2>
   <p class="contact-intro">Heb je een boek, campagne of huisstijl in gedachten? Vertel me er meer over, ik antwoord meestal binnen een paar dagen.</p>
-  <form action="https://formsubmit.co/{E(MAIL)}" method="POST">
-    <input type="hidden" name="_subject" value="Nieuw bericht via joristhys.be">
-    <input type="hidden" name="_next" value="https://www.joristhys.be/bedankt/" data-bedankt="{r}bedankt/index.html">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{E(FORM_SLEUTEL)}">
+    <input type="hidden" name="subject" value="Nieuw bericht via joristhys.be">
+    <input type="hidden" name="from_name" value="joristhys.be">
+    <input type="hidden" name="redirect" value="https://www.joristhys.be/bedankt/" data-bedankt="{r}bedankt/index.html">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <div class="row2">
       <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
       <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
