@@ -163,3 +163,7 @@ content:
       - { name: instagram, label: Instagram-adres, type: string }
       - { name: linkedin, label: LinkedIn-adres, type: string }
       - { name: footer_tekst, label: Zin in de footer, type: string }
+      - name: formulier_sleutel
+        label: Sleutel van het contactformulier (Web3Forms)
+        description: "Komt van web3forms.com en stuurt de berichten naar je mailbox. Alleen aanpassen als je een nieuwe sleutel aanmaakt."
+        type: string
