@@ -1,0 +1,34 @@
+{
+  "titel": "De Jonge Uitdagers",
+  "slug": "eos",
+  "ondertitel": "Eos Wetenschap",
+  "tags": [
+    "Illustratie",
+    "Vormgeving"
+  ],
+  "uitleg": "Samen met Eos Wetenschap werkte ik aan De Jonge Uitdagers: een splinternieuw weet- en doeboek voor nieuwsgierige kids van 8 tot 12. Ik zorgde voor de vormgeving, de lay-out én een flinke portie illustraties. Vol wetenschap, toffe proefjes en leuke puzzels!",
+  "credits": [
+    {
+      "rol": "Functie",
+      "naam": "Grafisch ontwerp · Lay-out · Illustratie"
+    }
+  ],
+  "cover": "/images/eos/www-eos3.png",
+  "beelden": [
+    "/images/eos/foto-002-vogel.png",
+    "/images/eos/384ad937-5483-48b3-b8a2-0d85ce4a4dc8.png",
+    "/images/eos/illustratie-003-vis.png",
+    "/images/eos/fauna-loop.gif",
+    "/images/eos/photoshop-001-hersenen.png",
+    "/images/eos/07-free-a4-a5-magazine-mockup.png",
+    "/images/eos/gezondheid-eos.gif",
+    "/images/eos/otter.png",
+    "/images/eos/astronaut-003.png",
+    "/images/eos/vulkaan.png",
+    "/images/eos/foto-001-vlieg.png"
+  ],
+  "volgorde": 3,
+  "op_home": true,
+  "full_case": true,
+  "in_de_kijker": false
+}

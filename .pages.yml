@@ -1,0 +1,133 @@
+# Instellingen voor Pages CMS (pagescms.org): wat je kan aanpassen en hoe.
+media:
+  input: images
+  output: /images
+
+content:
+  - name: cases
+    label: Cases
+    type: collection
+    path: content/cases
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      primary: titel
+      fields: [titel, volgorde, op_home, full_case]
+      default: { sort: volgorde, order: asc }
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - name: slug
+        label: Webadres (kleine letters, streepjes, geen spaties)
+        description: "Bv. vos-en-de-zon-op-de-kast. Wordt joristhys.be/vos-en-de-zon-op-de-kast/. Liefst niet meer wijzigen na publicatie."
+        type: string
+        required: true
+      - { name: ondertitel, label: Ondertitel (bv. uitgeverij of klant), type: string }
+      - name: tags
+        label: Functies
+        type: select
+        options:
+          multiple: true
+          values: [Illustratie, Vormgeving, Branding, Tekst, Grafisch ontwerp]
+      - name: uitleg
+        label: Uitleg
+        description: Laat een lege regel tussen twee alinea's.
+        type: text
+      - name: credits
+        label: Credits (rechts naast de uitleg)
+        type: object
+        list: true
+        fields:
+          - { name: rol, label: "Rol (bv. Uitgeverij, Tekst)", type: string }
+          - { name: naam, label: Naam, type: string }
+      - name: cover
+        label: Coverbeeld (op home en als kader in Meer werk)
+        type: image
+      - name: beelden
+        label: Beelden op de case-pagina (het eerste beeld staat groot)
+        type: image
+        list: true
+      - name: volgorde
+        label: Volgorde (1 = eerst)
+        type: number
+      - { name: op_home, label: Toon bij Werk op de homepagina, type: boolean }
+      - { name: full_case, label: Toon bij Full cases op Meer werk, type: boolean }
+      - { name: in_de_kijker, label: In de kijker op de homepagina (groot groen vlak), type: boolean }
+
+  - name: meer-werk
+    label: Meer werk (raster)
+    type: file
+    path: content/meer-werk.json
+    format: json
+    fields:
+      - name: beelden
+        label: Beelden in het raster
+        description: Volgorde in de lijst = volgorde op de pagina.
+        type: object
+        list: true
+        fields:
+          - { name: beeld, label: Beeld, type: image }
+          - { name: titel, label: Titel (zichtbaar als je erover gaat), type: string }
+          - name: tag
+            label: Tag
+            type: select
+            options:
+              values:
+                - { value: illustratie, label: Illustratie }
+                - { value: grafisch, label: Grafisch ontwerp }
+                - { value: branding, label: Branding }
+          - { name: groot, label: Groot vierkant, type: boolean }
+
+  - name: home
+    label: Homepagina
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - { name: titel, label: Titel (zwart), type: string }
+      - { name: titel_kleur, label: Titel (in kleur), type: string }
+      - { name: tekst, label: Korte tekst, type: text }
+      - { name: kijker_label, label: Bovenregel in de witte balk van In de kijker, type: string }
+      - name: kijker_beeld
+        label: Beeld van het groene vlak (leeg = cover van de case In de kijker)
+        type: image
+      - name: merken
+        label: Logo's in de bewegende band
+        type: object
+        list: true
+        fields:
+          - { name: naam, label: Naam, type: string }
+          - { name: logo, label: Logo (leeg = de naam als tekst), type: image }
+
+  - name: over
+    label: Over mij
+    type: file
+    path: content/over.json
+    format: json
+    fields:
+      - name: portret
+        label: Zelfportret (jpg, png of gif)
+        type: image
+      - { name: titel, label: Titel (zwart), type: string }
+      - { name: titel_kleur, label: Titel (in kleur), type: string }
+      - name: tekst
+        label: Tekst
+        description: Laat een lege regel tussen twee alinea's.
+        type: text
+      - { name: lezing_label, label: Lezingen - bovenregel, type: string }
+      - { name: lezing_titel, label: Lezingen - titel, type: string }
+      - { name: lezing_tekst, label: Lezingen - tekst, type: text }
+      - { name: link_lezingen, label: Link Auteurslezingen.be, type: string }
+      - { name: link_eenhoorn, label: Link De Eenhoorn, type: string }
+      - { name: link_pelckmans, label: Link Pelckmans, type: string }
+
+  - name: algemeen
+    label: Algemeen (contact en footer)
+    type: file
+    path: content/algemeen.json
+    format: json
+    fields:
+      - { name: email, label: E-mailadres (ook voor het contactformulier), type: string }
+      - { name: telefoon, label: Telefoon, type: string }
+      - { name: instagram, label: Instagram-adres, type: string }
+      - { name: linkedin, label: LinkedIn-adres, type: string }
+      - { name: footer_tekst, label: Zin in de footer, type: string }

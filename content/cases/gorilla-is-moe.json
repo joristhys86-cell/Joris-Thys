@@ -1,0 +1,31 @@
+{
+  "titel": "Gorilla is moe",
+  "slug": "gorilla-is-moe",
+  "ondertitel": "Prentenboek · Uitgeverij De Eenhoorn",
+  "tags": [
+    "Illustratie"
+  ],
+  "uitleg": "Een prentenboek over voetbal, dieren en vriendschap in de zoo, op tekst van Brigitte Minne en gemaakt in samenwerking met Pairi Daiza.",
+  "credits": [
+    {
+      "rol": "Tekst",
+      "naam": "Brigitte Minne"
+    },
+    {
+      "rol": "Illustratie",
+      "naam": "Joris Thys"
+    },
+    {
+      "rol": "Uitgeverij",
+      "naam": "De Eenhoorn"
+    }
+  ],
+  "cover": "/images/gorilla-is-moe/gorilla-4.png",
+  "beelden": [
+    "/images/gorilla-is-moe/gorilla-4.png"
+  ],
+  "volgorde": 9,
+  "op_home": false,
+  "full_case": false,
+  "in_de_kijker": false
+}

@@ -1,56 +1,19 @@
-JORISTHYS.BE — ZO ZET JE DE SITE ONLINE
-=======================================
+JORISTHYS.BE — HOE DE SITE WERKT
+================================
 
-Wat zit er in deze map?
-  index.html            de homepagina
-  werk/, over/, ...     de andere pagina's (elke map = één pagina)
-  style.css, script.js  de vormgeving en de animaties
-  images/               je beelden (komt erbij na stap 1)
-  bron/                 de bestanden waarmee de site gemaakt wordt
-  404.html              pagina "niet gevonden"
-  .nojekyll             onzichtbaar bestand, nodig voor GitHub — niet wissen
+Je past teksten en beelden aan via Pages CMS: https://app.pagescms.org
+Na Opslaan bouwt GitHub de site automatisch opnieuw (± 1 à 2 minuten).
 
-STAP 1  Beelden binnenhalen (eenmalig, 2 minuten)
-  - Rechtsklik op "afbeeldingen-downloaden.command" > Open > Open.
-  - Er opent een venster dat alle beelden van Squarespace downloadt.
-  - Klaar als er "Klaar" staat. Er is nu een map "images".
+Wat zit waar?
+  content/           alle teksten en keuzes (dit past Pages CMS voor je aan)
+    cases/           één bestand per case
+    home.json        de homepagina
+    meer-werk.json   het raster op Meer werk
+    over.json        Over mij
+    algemeen.json    e-mail, telefoon, Instagram, LinkedIn
+  images/            al je beelden (nieuwe uploads uit Pages CMS komen hier)
+  bron/              het programma dat de site bouwt + de vormgeving (style.css)
+  .pages.yml         onzichtbaar: instellingen voor Pages CMS
+  .github/           onzichtbaar: de automatische bouwstap voor GitHub
 
-STAP 2  GitHub-account
-  - Ga naar github.com > Sign up. Kies een korte gebruikersnaam, bv. joristhys.
-
-STAP 3  GitHub Desktop installeren
-  - Ga naar desktop.github.com, download en installeer. Log in met je account.
-
-STAP 4  De map naar GitHub sturen
-  - Zet deze map "joristhys-website" op een vaste plek (bv. Documenten).
-  - GitHub Desktop > File > Add Local Repository > kies de map.
-  - Hij zegt "this directory does not appear to be a Git repository":
-    klik "create a repository" > Create Repository.
-  - Klik bovenaan "Publish repository".
-    VINK "Keep this code private" UIT (gratis Pages werkt met publieke repo's).
-    Klik Publish Repository.
-
-STAP 5  GitHub Pages aanzetten
-  - Op github.com: open je repository > Settings > Pages.
-  - Source: "Deploy from a branch". Branch: "main", map "/ (root)". Save.
-  - Na 1 à 2 minuten staat je site op:
-    https://GEBRUIKERSNAAM.github.io/joristhys-website/
-
-STAP 6  Later iets aanpassen
-  - Wijzig of vervang bestanden in de map op je Mac.
-  - GitHub Desktop toont de wijzigingen. Typ onderaan een korte zin
-    (bv. "nieuwe beelden") > Commit to main > Push origin.
-  - Een minuutje later staat het online.
-
-STAP 7  Je domein www.joristhys.be (pas als alles goed staat)
-  - GitHub > Settings > Pages > Custom domain: www.joristhys.be > Save.
-  - Bij one.com > DNS-instellingen:
-      4 A-records voor joristhys.be naar
-        185.199.108.153
-        185.199.109.153
-        185.199.110.153
-        185.199.111.153
-      CNAME-record: www  >  GEBRUIKERSNAAM.github.io
-    (oude A/CNAME-records die naar Squarespace wijzen, verwijderen)
-  - Wacht tot GitHub het domein goedkeurt, vink dan "Enforce HTTPS" aan.
-  - Pas daarna Squarespace opzeggen.
+Onzichtbare bestanden tonen in Finder: Cmd + Shift + . (punt)

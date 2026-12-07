@@ -1,0 +1,31 @@
+{
+  "titel": "REFIND",
+  "slug": "refind",
+  "ondertitel": "Branding",
+  "tags": [
+    "Branding"
+  ],
+  "uitleg": "In 2025 opende REFIND zijn deuren op de Vrijdagsmarkt in Gent. Samen met 3-4-3 hielp ik mee aan de uitwerking van de branding voor dit nieuwe circulaire modeconcept dat pre-owned kostuums een tweede leven geeft!",
+  "credits": [
+    {
+      "rol": "Functie",
+      "naam": "Branding"
+    }
+  ],
+  "cover": "/images/refind/refind-socials-insta-1.jpg",
+  "beelden": [
+    "/images/refind/winkel.png",
+    "/images/refind/hangtag-small.png",
+    "/images/refind/refind-insta.png",
+    "/images/refind/strepen.png",
+    "/images/refind/whatsapp-image-2025-07-07-at-22-01-28-1.jpeg",
+    "/images/refind/atelier-001b.png",
+    "/images/refind/img-7373.jpeg",
+    "/images/refind/bendito-mockup-lb25-w08-le-label-small.png",
+    "/images/refind/refind-insta-002.png"
+  ],
+  "volgorde": 7,
+  "op_home": true,
+  "full_case": true,
+  "in_de_kijker": false
+}

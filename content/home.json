@@ -1,0 +1,33 @@
+{
+  "titel": "Ik teken",
+  "titel_kleur": "& ik ontwerp",
+  "tekst": "Ik maak prentenboeken, campagnebeelden en huisstijlen, en vaak teken én ontwerp ik hetzelfde boek.",
+  "kijker_label": "In de kijker · nieuw prentenboek",
+  "kijker_beeld": "/images/verder-dan-ver/zebra-zoekt-009.jpg",
+  "merken": [
+    {
+      "naam": "Iedereen Leest",
+      "logo": ""
+    },
+    {
+      "naam": "Eos Wetenschap",
+      "logo": "/images/merken/eos-wetenschap.svg"
+    },
+    {
+      "naam": "Uitgeverij De Eenhoorn",
+      "logo": ""
+    },
+    {
+      "naam": "Uitgeverij Mythras",
+      "logo": ""
+    },
+    {
+      "naam": "Athena Uitgevers",
+      "logo": "/images/merken/athena-uitgevers.png"
+    },
+    {
+      "naam": "REFIND",
+      "logo": "/images/merken/refind.png"
+    }
+  ]
+}

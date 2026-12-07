@@ -1,0 +1,44 @@
+{
+  "titel": "Wild van water",
+  "slug": "wildvanwater",
+  "ondertitel": "Uitgeverij Mythras",
+  "tags": [
+    "Illustratie",
+    "Vormgeving"
+  ],
+  "uitleg": "“Wild van water” is een wetenschappelijk doe-boek vol spannende vragen, sterke verhalen en boeiende experimenten.\n\nGepubliceerd bij uitgeverij Mythras.",
+  "credits": [
+    {
+      "rol": "Uitgeverij",
+      "naam": "Uitgeverij Mythras"
+    },
+    {
+      "rol": "Tekst",
+      "naam": "Binke D'haese / Ines Tavernier"
+    },
+    {
+      "rol": "Illustratie",
+      "naam": "Joris Thys"
+    },
+    {
+      "rol": "Vormgeving",
+      "naam": "Joris Thys"
+    }
+  ],
+  "cover": "/images/wildvanwater/wild-van-water.png",
+  "beelden": [
+    "/images/wildvanwater/spread-001.jpg",
+    "/images/wildvanwater/spread-003.jpg",
+    "/images/wildvanwater/insta-wildvanwater-www3.png",
+    "/images/wildvanwater/dsc-4619-small.png",
+    "/images/wildvanwater/spread-009.jpg",
+    "/images/wildvanwater/spread-002.jpg",
+    "/images/wildvanwater/insta-wildvanwater-www.png",
+    "/images/wildvanwater/spread-005.jpg",
+    "/images/wildvanwater/insta-wildvanwater-www2.png"
+  ],
+  "volgorde": 4,
+  "op_home": true,
+  "full_case": false,
+  "in_de_kijker": false
+}

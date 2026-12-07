@@ -1,0 +1,40 @@
+# Bouwt de website automatisch na elke wijziging (ook na opslaan in Pages CMS)
+# en zet ze online via GitHub Pages. Hier hoef je niets aan te veranderen.
+name: Website bouwen en online zetten
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 bron/bouw.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  online:
+    needs: bouwen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

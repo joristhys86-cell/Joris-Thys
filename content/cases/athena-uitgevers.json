@@ -1,0 +1,34 @@
+{
+  "titel": "Athena Uitgevers",
+  "slug": "athena-uitgevers",
+  "ondertitel": "Branding",
+  "tags": [
+    "Branding",
+    "Vormgeving"
+  ],
+  "uitleg": "De volledige branding voor Athena Uitgevers, een nieuwe uitgeverij voor studenten en professionals.",
+  "credits": [
+    {
+      "rol": "Functie",
+      "naam": "Grafisch ontwerp · Lay-out · Illustratie"
+    }
+  ],
+  "cover": "/images/athena-uitgevers/inleiding.png",
+  "beelden": [
+    "/images/athena-uitgevers/inleiding.png",
+    "/images/athena-uitgevers/athena-uitgevers-logo-zwart.png",
+    "/images/athena-uitgevers/aw-businesscard.png",
+    "/images/athena-uitgevers/imac.png",
+    "/images/athena-uitgevers/athena-uitgevers-branding22.png",
+    "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-001.jpg",
+    "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-0015.jpg",
+    "/images/athena-uitgevers/au-cursus.png",
+    "/images/athena-uitgevers/athena-uitgevers-logobeeld.jpg",
+    "/images/athena-uitgevers/athena-publishers-linkedin-posts-1.jpg",
+    "/images/athena-uitgevers/athena-publishers-linkedin-posts-5.jpg"
+  ],
+  "volgorde": 8,
+  "op_home": true,
+  "full_case": true,
+  "in_de_kijker": false
+}

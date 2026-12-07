@@ -1,0 +1,44 @@
+{
+  "titel": "Verder dan ver",
+  "slug": "verder-dan-ver",
+  "ondertitel": "Uitgeverij De Eenhoorn",
+  "tags": [
+    "Tekst",
+    "Illustratie",
+    "Vormgeving"
+  ],
+  "uitleg": "Het pad naar het geluk verloopt niet zonder hindernissen of obstakels, maar de reis is meer dan de moeite waard.\n\nGepubliceerd bij Uitgeverij De Eenhoorn.",
+  "credits": [
+    {
+      "rol": "Uitgeverij",
+      "naam": "Uitgeverij De Eenhoorn"
+    },
+    {
+      "rol": "Tekst",
+      "naam": "Joris Thys"
+    },
+    {
+      "rol": "Illustratie",
+      "naam": "Joris Thys"
+    },
+    {
+      "rol": "Vormgeving",
+      "naam": "Joris Thys"
+    }
+  ],
+  "cover": "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
+  "beelden": [
+    "/images/verder-dan-ver/book-template-dummy.png",
+    "/images/verder-dan-ver/zebra-zoekt-009.jpg",
+    "/images/verder-dan-ver/zebra-schurblad-eind-insta2.png",
+    "/images/verder-dan-ver/zebra-zoekt-0092.jpg",
+    "/images/verder-dan-ver/001-inge-claessens-5-joris.jpg",
+    "/images/verder-dan-ver/zebra-schurblad-eind-insta1.png",
+    "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
+    "/images/verder-dan-ver/zebra-schurblad-eind-v001b.jpg"
+  ],
+  "volgorde": 6,
+  "op_home": true,
+  "full_case": true,
+  "in_de_kijker": false
+}
