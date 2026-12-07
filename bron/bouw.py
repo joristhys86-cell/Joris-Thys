@@ -122,7 +122,6 @@ def page(title, body, depth, desc=None, home=False):
 <main id="inhoud">
 {body}
 </main>
-<div class="rider" aria-hidden="true"><img src="{leeuw}" alt=""></div>
 <footer class="foot">
   <img class="foot-leeuw" src="{leeuw}" alt="" loading="lazy">
   <p class="foot-big">{E(SITE.get("footer_tekst", ""))}<br><a href="mailto:{E(MAIL)}">{E(MAIL)}</a></p>
