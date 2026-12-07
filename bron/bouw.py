@@ -351,11 +351,13 @@ write("index.html", page("", home, 0, home=True))
 portret = OVER.get("portret", "")
 if portret.lower().endswith((".mp4", ".webm", ".mov")):
     portret_html = f'<video src="{img(portret, 1)}" autoplay muted loop playsinline></video>'
+elif portret.lower().endswith((".html", ".htm")):
+    portret_html = f'<iframe src="{img(portret, 1)}" title="Interactief zelfportret van Joris Thys" loading="lazy" scrolling="no"></iframe>'
 else:
     portret_html = f'<img src="{img(portret, 1)}" alt="Getekend zelfportret van Joris Thys">'
 
 write("over/index.html", page("Over mij", f"""<section class="over wrap">
-  <figure class="o-portret">
+  <figure class="o-portret{' is-interactief' if portret.lower().endswith(('.html', '.htm')) else ''}">
     {portret_html}
   </figure>
 
