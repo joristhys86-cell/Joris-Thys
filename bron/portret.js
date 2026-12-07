@@ -1,0 +1,116 @@
+/* joristhys.be — interactief zelfportret op Over mij.
+   De lagen en hemden komen uit content/portret.json (aan te passen via Pages CMS).
+   Zijn er nog geen eigen hemden, dan tekent dit script zelf patronen in roze, groen en lichtblauw. */
+(() => {
+  const fig = document.querySelector('.jt');
+  if (!fig) return;
+  const D = JSON.parse(fig.querySelector('.jt-data').textContent);
+  const stages = [...fig.querySelectorAll('.jt-stage')], stage = stages[0];
+  const $ = s => fig.querySelector(s);
+  const clothes = $('.jt-clothes'), pattern = $('.jt-pattern'), scrib = $('.jt-scrib'), eigen = $('.jt-eigen');
+  const knop = $('.jt-knop');
+  const layers = [...fig.querySelectorAll('.jt-layer')].map(el => ({ el, d: +el.dataset.depth }));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- ingebouwde patronen ---------- */
+  const W = 1000, H = 1198;
+  const P = {
+    ruit(c) { let s = '';
+      for (let x = -40; x < W + 80; x += 110) s += `<rect x='${x}' y='-50' width='18' height='${H+100}' fill='${c}'/><rect x='${x+52}' y='-50' width='5' height='${H+100}' fill='${c}'/>`;
+      for (let y = 380; y < H + 80; y += 110) s += `<rect x='-50' y='${y}' width='${W+100}' height='18' fill='${c}'/><rect x='-50' y='${y+52}' width='${W+100}' height='5' fill='${c}'/>`;
+      return `<g transform='rotate(-4 500 800)'>${s}</g>`; },
+    stippen(c) { let s = '';
+      for (let y = 420, r = 0; y < H + 40; y += 58, r++) for (let x = (r % 2) * 29 - 20; x < W + 40; x += 58) s += `<circle cx='${x}' cy='${y}' r='13' fill='${c}'/>`;
+      return s; },
+    strepen(c) { let s = '';
+      for (let x = -1400; x < W + 200; x += 74) s += `<line x1='${x}' y1='${H+50}' x2='${x+1300}' y2='-50' stroke='${c}' stroke-width='24'/>`;
+      return s; },
+    zigzag(c) { let s = '';
+      for (let y = 420; y < H + 60; y += 70) { let d = `M-40 ${y}`;
+        for (let x = -40, up = 1; x < W + 60; x += 40, up = !up) d += ` L${x + 40} ${y + (up ? -22 : 22)}`;
+        s += `<path d='${d}' fill='none' stroke='${c}' stroke-width='11' stroke-linejoin='round'/>`; }
+      return s; },
+    golven(c) { let s = '';
+      for (let y = 420; y < H + 60; y += 66) { let d = `M-60 ${y}`;
+        for (let x = -60; x < W + 80; x += 120) d += ` q30 -34 60 0 t60 0`;
+        s += `<path d='${d}' fill='none' stroke='${c}' stroke-width='12' stroke-linecap='round'/>`; }
+      return s; },
+    sterren(c) { let s = '';
+      const star = (x, y, r) => { let p = '';
+        for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; p += `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)} `; }
+        return `<polygon points='${p}' fill='${c}'/>`; };
+      for (let y = 430, r = 0; y < H + 40; y += 95, r++) for (let x = (r % 2) * 55 - 10; x < W + 60; x += 110) s += star(x, y, 22);
+      return s; }
+  };
+  const svgUrl = inner => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='none'><defs><filter id='k' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='2' seed='4' result='w'/><feDisplacementMap in='SourceGraphic' in2='w' scale='9' xChannelSelector='R' yChannelSelector='G' result='d'/><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='2' result='g'/><feColorMatrix in='g' type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75' result='gm'/><feComposite in='d' in2='gm' operator='in'/></filter></defs><g filter='url(#k)'>${inner}</g></svg>`)}")`;
+
+  const ROOS = '#F2B5A5', GROEN = '#2F5C4E', BLAUW = '#A9CBE4';
+  const kleuren = [{ bg: GROEN, cloth: ROOS, ink: BLAUW }, { bg: BLAUW, cloth: GROEN, ink: ROOS }, { bg: ROOS, cloth: BLAUW, ink: GROEN }];
+  const patronen = ['krabbels', 'ruit', 'stippen', 'strepen', 'zigzag', 'golven', 'sterren'];
+
+  /* ---------- eigen hemden uit Pages CMS ---------- */
+  const hemden = (D.hemden || []).filter(h => h.beeld);
+  hemden.forEach(h => { const i = new Image(); i.src = h.beeld; });
+  const eigenMode = hemden.length > 0;
+  fig.classList.toggle('jt-met-eigen', eigenMode);
+
+  let n = 0, kick = 0; const cache = {};
+  function toon(first) {
+    let bg, show;
+    if (eigenMode) {
+      const h = hemden[n % hemden.length];
+      bg = h.achtergrond || GROEN;
+      show = () => { eigen.style.backgroundImage = `url("${h.beeld}")`; eigen.style.opacity = 1; };
+      if (!first) eigen.style.opacity = 0;
+    } else {
+      const t = kleuren[n % kleuren.length], pat = patronen[n % patronen.length];
+      bg = t.bg; clothes.style.backgroundColor = t.cloth;
+      show = () => {
+        if (pat === 'krabbels') { scrib.style.backgroundColor = t.ink; scrib.style.opacity = 1; pattern.style.opacity = 0; }
+        else { const k = pat + t.ink; pattern.style.backgroundImage = cache[k] || (cache[k] = svgUrl(P[pat](t.ink))); pattern.style.opacity = 1; scrib.style.opacity = 0; }
+      };
+      if (!first) { pattern.style.opacity = 0; scrib.style.opacity = 0; }
+    }
+    fig.style.backgroundColor = bg;
+    first ? show() : setTimeout(show, 280);
+  }
+  toon(true);
+  knop.addEventListener('click', () => {
+    n++; toon(); kick = 1;
+    knop.classList.remove('draai', 'wiebel'); void knop.offsetWidth; knop.classList.add('draai');
+  });
+  stage.addEventListener('click', () => knop.click());
+  setTimeout(() => knop.classList.add('wiebel'), 2500);
+
+  /* ---------- maat: onderaan in het vak, hoofd steekt boven het kader uit ---------- */
+  const F = 0.145;                       // waar de bovenkant van het hoofd zit (fractie van de hoogte)
+  function fit() {
+    const bw = fig.clientWidth, bh = fig.clientHeight;
+    const X = Math.max(28, Math.min(80, bh * .13));   // hoeveel het hoofd uitsteekt
+    let sh = (bh + X) / (1 - F), sw = sh / 1.198;
+    if (sw < bw) { sw = bw; sh = sw * 1.198; }
+    stages.forEach(s => { s.style.width = sw + 'px'; s.style.height = sh + 'px'; });
+  }
+  fit(); new ResizeObserver(fit).observe(fig);
+
+  /* ---------- beweging met de cursor ---------- */
+  let tx = 0, ty = 0, cx = 0, cy = 0, last = -1e9;
+  addEventListener('pointermove', e => {
+    const r = fig.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth * .5)));
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight * .5)));
+    last = performance.now();
+  }, { passive: true });
+  function frame(t) {
+    if (t - last > 2500 && !reduce) { tx = Math.sin(t / 1700) * .3; ty = Math.sin(t / 2400) * .12; }
+    cx += (tx - cx) * .07; cy += (ty - cy) * .07; kick *= .9;
+    const w = stage.clientWidth;
+    stages.forEach(s => s.style.transform = `translateX(-50%) scale(${1 + kick * .025})`);
+    for (const L of layers) {
+      const x = -cx * L.d * w * .04, y = -cy * L.d * w * .03;
+      L.el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${1 + L.d * .02})`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();

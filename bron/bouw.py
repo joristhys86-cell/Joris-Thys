@@ -25,6 +25,10 @@ SITE = lees("algemeen.json")
 HOME = lees("home.json")
 OVER = lees("over.json")
 MW = lees("meer-werk.json")
+try:
+    PORTRET = lees("portret.json")
+except FileNotFoundError:
+    PORTRET = {}
 
 CASES = []
 for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
@@ -74,6 +78,7 @@ FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 
 CSS = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
 JS = open(os.path.join(HERE, "script.js"), encoding="utf-8").read()
+PJS = open(os.path.join(HERE, "portret.js"), encoding="utf-8").read()
 
 HEADER = """<header class="top">
   <a class="wordmark" href="{r}index.html">Joris Thys</a>
@@ -349,15 +354,43 @@ write("index.html", page("", home, 0, home=True))
 
 # ---------------------------------------------------------------- over mij
 portret = OVER.get("portret", "")
-if portret.lower().endswith((".mp4", ".webm", ".mov")):
+INTERACTIEF = bool(PORTRET.get("aan"))
+if INTERACTIEF:
+    D = "/images/portret/"
+    data = {
+        "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
+                   for h in PORTRET.get("hemden") or [] if h.get("beeld")],
+    }
+    laag = lambda veld, std: img(PORTRET.get(veld) or D + std, 1)
+    knop = E(PORTRET.get("knop_tekst") or "Verander mijn hemd")
+    pjs = f"<script>{PJS}</script>" if PREVIEW else '<script src="../portret.js"></script>'
+    portret_html = f"""<div class="jt-clip"><div class="jt-stage">
+      <div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>
+      <div class="jt-layer jt-mask jt-fill jt-clothes" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "hemd-vorm.webp", 1)}');mask-image:url('{img(D + "hemd-vorm.webp", 1)}')"></div>
+      <div class="jt-layer jt-mask jt-pat jt-pattern" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "hemd-vorm.webp", 1)}');mask-image:url('{img(D + "hemd-vorm.webp", 1)}')"></div>
+      <div class="jt-layer jt-mask jt-pat jt-fill jt-scrib" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "krabbels.webp", 1)}');mask-image:url('{img(D + "krabbels.webp", 1)}')"></div>
+      <div class="jt-layer jt-pat jt-eigen" data-depth="0.55"></div>
+      <div class="jt-layer" data-depth="0.55" style="background-image:url('{laag("tshirt", "t-shirt.webp")}')"></div>
+    </div></div>
+    <div class="jt-kop"><div class="jt-stage">
+      <div class="jt-layer jt-head" data-depth="0.95" style="background-image:url('{laag("hoofd", "hoofd.webp")}')"></div>
+    </div></div>
+    <button class="jt-knop" type="button" aria-label="{knop}">
+      <svg class="jt-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="jtCirkel" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
+        <text><textPath href="#jtCirkel" textLength="256" lengthAdjust="spacing">{knop.upper()} • KLIK • </textPath></text></svg>
+      <svg class="jt-pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+    </button>
+    <script type="application/json" class="jt-data">{json.dumps(data, ensure_ascii=False)}</script>
+    {pjs}"""
+elif portret.lower().endswith((".mp4", ".webm", ".mov")):
     portret_html = f'<video src="{img(portret, 1)}" autoplay muted loop playsinline></video>'
 elif portret.lower().endswith((".html", ".htm")):
     portret_html = f'<iframe src="{img(portret, 1)}" title="Interactief zelfportret van Joris Thys" loading="lazy" scrolling="no"></iframe>'
 else:
     portret_html = f'<img src="{img(portret, 1)}" alt="Getekend zelfportret van Joris Thys">'
 
-write("over/index.html", page("Over mij", f"""<section class="over wrap">
-  <figure class="o-portret{' is-interactief' if portret.lower().endswith(('.html', '.htm')) else ''}">
+write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt' if INTERACTIEF else ''}">
+  <figure class="o-portret{' jt' if INTERACTIEF else (' is-interactief' if portret.lower().endswith(('.html', '.htm')) else '')}" aria-label="Interactief zelfportret van Joris Thys">
     {portret_html}
   </figure>
 
@@ -411,6 +444,7 @@ write("404.html", page("Pagina niet gevonden", """<section class="phead wrap sol
 if not PREVIEW:
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(HERE, "script.js"), os.path.join(OUT, "script.js"))
+    shutil.copy(os.path.join(HERE, "portret.js"), os.path.join(OUT, "portret.js"))
     if os.path.isdir(os.path.join(ROOT, "images")):
         shutil.copytree(os.path.join(ROOT, "images"), os.path.join(OUT, "images"), dirs_exist_ok=True)
     write(".nojekyll", "")
