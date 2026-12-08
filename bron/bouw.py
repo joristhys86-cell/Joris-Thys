@@ -359,12 +359,12 @@ home = f"""<div class="intro">
 
   <section class="about" id="over">
     <h1>{E(HOME.get('titel', ''))} <em>{E(HOME.get('titel_kleur', ''))}</em></h1>
-    <div class="palet" role="radiogroup" aria-label="Kleurenpalet">
-      <span class="palet-lijn" aria-hidden="true"></span>
-      <button class="palet-bol p1" type="button" role="radio" aria-checked="true" aria-label="Kleurenpalet 1" data-palet="1"></button>
-      <button class="palet-bol p2" type="button" role="radio" aria-checked="false" aria-label="Kleurenpalet 2" data-palet="2"></button>
-      <button class="palet-bol p3" type="button" role="radio" aria-checked="false" aria-label="Kleurenpalet 3" data-palet="3"></button>
-      <span class="palet-tekst">Kleurenpalet</span>
+    <div class="palet">
+      <label class="palet-tekst" for="palet-schuif">Verander kleurenpalet</label>
+      <div class="palet-baan">
+        <span class="palet-stip" style="--k:0"></span><span class="palet-stip" style="--k:1"></span><span class="palet-stip" style="--k:2"></span>
+        <input id="palet-schuif" class="palet-schuif" type="range" min="1" max="3" step="1" value="1" aria-valuetext="Palet 1">
+      </div>
     </div>
     <p>{E(HOME.get('tekst', ''))}</p>
     <div class="about-cta">

@@ -149,20 +149,19 @@
   });
 })();
 
-// Kleurenpalet: drie bolletjes op een lijn
+// Kleurenpalet: schuifje met drie standen
 (function () {
-  var bollen = document.querySelectorAll('.palet-bol');
-  if (!bollen.length) return;
+  var schuif = document.getElementById('palet-schuif');
+  if (!schuif) return;
   var html = document.documentElement;
   function zet(n) {
     if (n === '1') delete html.dataset.palet; else html.dataset.palet = n;
-    bollen.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.palet === n ? 'true' : 'false'); });
+    schuif.value = n;
+    schuif.setAttribute('aria-valuetext', 'Palet ' + n);
   }
   zet(html.dataset.palet || '1');
-  bollen.forEach(function (b) {
-    b.addEventListener('click', function () {
-      zet(b.dataset.palet);
-      try { localStorage.setItem('palet', b.dataset.palet); } catch (e) {}
-    });
+  schuif.addEventListener('input', function () {
+    zet(schuif.value);
+    try { localStorage.setItem('palet', schuif.value); } catch (e) {}
   });
 })();
