@@ -194,7 +194,7 @@ nav a:hover { color: var(--orange); }
 
 .about { grid-area: about; background: var(--c-about); color: var(--ink); border-radius: var(--ri);
   padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; overflow: hidden; }
-.about h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: 1; letter-spacing: -.035em; }
+.about h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: 1; letter-spacing: -.035em;  padding-bottom: clamp(18px, 2vw, 26px); border-bottom: 1px solid rgba(29,30,33,.2); }
 .about h1 em { display: block; font-style: normal; color: var(--c-accent); }
 .about p { margin: auto 0 0; padding-top: 20px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: #3a3a44; max-width: 36ch; }
 .about-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -591,7 +591,7 @@ html[data-palet="3"] {
 .ibar, .about, .spot-contact, .spot-go, .about h1 em, .roze, .b-roze, .cb-notch a {
   transition: background-color .5s ease, color .5s ease; }
 
-.palet { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 20px; margin-top: 20px; padding-left: 3px; }
+.palet { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 20px; margin: clamp(22px, 2.4vw, 32px) 0 10px; padding-left: 3px; }
 .palet-lijn { position: absolute; left: 11px; width: 72px; top: 50%; height: 2px; margin-top: -1px;
   background: rgba(29,30,33,.18); border-radius: 2px; }
 .palet-bol { position: relative; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
