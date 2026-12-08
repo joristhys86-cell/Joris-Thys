@@ -123,6 +123,7 @@ def page(title, body, depth, desc=None, home=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caudex:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 {css}
+<script>try{{if(localStorage.getItem("palet")==="2")document.documentElement.dataset.palet="2"}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -352,6 +353,7 @@ home = f"""<div class="intro">
   </header>
 
   <section class="about" id="over">
+    <button class="palet-knop" type="button" role="switch" aria-checked="false" data-palet-knop><span class="palet-tekst">Verander kleurenpalet</span><span class="palet-baan" aria-hidden="true"><span class="palet-bol"></span></span></button>
     <h1>{E(HOME.get('titel', ''))} <em>{E(HOME.get('titel_kleur', ''))}</em></h1>
     <p>{E(HOME.get('tekst', ''))}</p>
     <div class="about-cta">

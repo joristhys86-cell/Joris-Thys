@@ -146,3 +146,20 @@
     if (e.key === 'ArrowRight') show(i + 1);
   });
 })();
+
+// Schuifknop: wissel tussen de twee kleurenpaletten
+(function () {
+  var knop = document.querySelector('[data-palet-knop]');
+  if (!knop) return;
+  var html = document.documentElement;
+  function zet(aan) {
+    if (aan) html.dataset.palet = '2'; else delete html.dataset.palet;
+    knop.setAttribute('aria-checked', aan ? 'true' : 'false');
+  }
+  zet(html.dataset.palet === '2');
+  knop.addEventListener('click', function () {
+    var aan = html.dataset.palet !== '2';
+    zet(aan);
+    try { localStorage.setItem('palet', aan ? '2' : '1'); } catch (e) {}
+  });
+})();
