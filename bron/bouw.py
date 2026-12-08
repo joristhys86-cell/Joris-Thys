@@ -251,7 +251,8 @@ def raster():
         if i % 9 == 2 and i // 9 < len(FULL):
             out.append(tegel(FULL[i // 9]))
         tag = b.get("tag") or "illustratie"
-        size = (" groot" if b.get("groot") else "") + (" los" if b.get("stijl") == "los" else "")
+        vorm = b.get("vorm") or ("groot" if b.get("groot") else "vierkant")
+        size = (f" {vorm}" if vorm in ("groot", "liggend", "staand") else "") + (" los" if b.get("stijl") == "los" else "")
         titel = b.get("titel") or ""
         cap = (f"<strong>{E(titel)}</strong>" if titel else "") + f'<span class="tag tag-{tag}">{E(TAG_NAAM.get(tag, tag))}</span>'
         out.append(f'  <figure class="print{size}" data-groups="{tag}"><img loading="lazy" src="{img(b["beeld"], 1)}" alt="{E(titel)}"><figcaption>{cap}</figcaption></figure>')
@@ -354,10 +355,12 @@ home = f"""<div class="intro">
   <section class="merken" aria-label="Werkte voor">
     <div class="marquee"><ul>{merken}</ul><ul aria-hidden="true">{merken}</ul></div>
   </section>
+
+  <a class="scroll-pijl" href="#werk" aria-label="Scroll naar het werk">{ARROW_SVG}</a>
 </div>
 
 <section id="werk" class="werk wrap">
-  <h2 class="sec-title">Werk</h2>
+  <h2 class="visueel-verborgen">Werk</h2>
   <div class="cases">
 {chr(10).join(case_kaart(c) for c in CASES if c.get("op_home"))}
   </div>

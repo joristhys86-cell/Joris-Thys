@@ -95,7 +95,16 @@ content:
                 - { value: illustratie, label: Illustratie }
                 - { value: grafisch, label: Grafisch ontwerp }
                 - { value: branding, label: Branding }
-          - { name: groot, label: Groot vierkant, type: boolean }
+          - name: vorm
+            label: Vorm van het vak
+            type: select
+            default: vierkant
+            options:
+              values:
+                - { value: vierkant, label: "Vierkant (1 vak)" }
+                - { value: liggend, label: "Liggend (2 breed, 1 hoog)" }
+                - { value: staand, label: "Staand (1 breed, 2 hoog)" }
+                - { value: groot, label: "Groot vierkant (2 x 2)" }
           - name: stijl
             label: Stijl
             type: select
