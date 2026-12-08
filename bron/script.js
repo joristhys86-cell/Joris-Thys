@@ -158,7 +158,16 @@
     if (n === '1') delete html.dataset.palet; else html.dataset.palet = n;
     schuif.value = n;
     schuif.setAttribute('aria-valuetext', 'Palet ' + n);
+    pijlen.forEach(function (p) { p.disabled = (p.dataset.stap === '-1' && n === '1') || (p.dataset.stap === '1' && n === '3'); });
   }
+  var pijlen = document.querySelectorAll('.palet-pijl');
+  pijlen.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var n = String(Math.min(3, Math.max(1, +schuif.value + +p.dataset.stap)));
+      zet(n);
+      try { localStorage.setItem('palet', n); } catch (e) {}
+    });
+  });
   zet(html.dataset.palet || '1');
   schuif.addEventListener('input', function () {
     zet(schuif.value);

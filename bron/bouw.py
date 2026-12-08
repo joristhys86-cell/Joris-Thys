@@ -365,6 +365,10 @@ home = f"""<div class="intro">
         <span class="palet-stip" style="--k:0"></span><span class="palet-stip" style="--k:1"></span><span class="palet-stip" style="--k:2"></span>
         <input id="palet-schuif" class="palet-schuif" type="range" min="1" max="3" step="1" value="1" aria-valuetext="Palet 1">
       </div>
+      <div class="palet-pijlen">
+        <button type="button" class="palet-pijl" data-stap="-1" aria-label="Vorig kleurenpalet"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="palet-pijl" data-stap="1" aria-label="Volgend kleurenpalet"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
     <p>{E(HOME.get('tekst', ''))}</p>
     <div class="about-cta">
