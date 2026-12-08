@@ -88,6 +88,8 @@ FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 CSS = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
 JS = open(os.path.join(HERE, "script.js"), encoding="utf-8").read()
 PJS = open(os.path.join(HERE, "portret.js"), encoding="utf-8").read()
+import hashlib
+VER = hashlib.md5((CSS + JS + PJS).encode("utf-8")).hexdigest()[:8]   # nieuwe versie = browser laadt opnieuw
 
 HEADER = """<header class="top">
   <a class="wordmark" href="{r}index.html">Joris Thys</a>
@@ -103,8 +105,8 @@ def page(title, body, depth, desc=None, home=False):
     desc = desc or "Joris Thys — illustrator & grafisch ontwerper in Gent. Prentenboeken, campagnebeelden, boekvormgeving en branding."
     r = "../" * depth
     t = f"{title} — Joris Thys" if title else "Joris Thys — illustrator & grafisch ontwerper"
-    css = f"<style>{CSS}</style>" if PREVIEW else f'<link rel="stylesheet" href="{r}style.css">'
-    js = f"<script>{JS}</script>" if PREVIEW else f'<script src="{r}script.js"></script>'
+    css = f"<style>{CSS}</style>" if PREVIEW else f'<link rel="stylesheet" href="{r}style.css?v={VER}">'
+    js = f"<script>{JS}</script>" if PREVIEW else f'<script src="{r}script.js?v={VER}"></script>'
     leeuw = img(LEEUW, depth)
     tel = f'<a href="tel:{TEL_LINK}">{E(TEL)}</a>' if TEL else ""
     li = f'<a href="{E(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn ↗</a>' if LINKEDIN else ""
@@ -408,7 +410,7 @@ if INTERACTIEF:
     }
     laag = lambda veld, std: img(PORTRET.get(veld) or D + std, 1)
     knop = E(PORTRET.get("knop_tekst") or "Verander hemd")
-    pjs = f"<script>{PJS}</script>" if PREVIEW else '<script src="../portret.js"></script>'
+    pjs = f"<script>{PJS}</script>" if PREVIEW else f'<script src="../portret.js?v={VER}"></script>'
     portret_html = f"""<div class="jt-clip"><div class="jt-stage">
       <div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>
       <div class="jt-layer jt-mask jt-fill jt-clothes" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "hemd-vorm.webp", 1)}');mask-image:url('{img(D + "hemd-vorm.webp", 1)}')"></div>
