@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -24,6 +24,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Oude beelden omzetten (eenmalig)
+        run: |
+          python3 bron/omzetten.py
+          if [ -n "$(git status --porcelain content)" ]; then
+            git config user.name "website-bot"
+            git config user.email "website-bot@users.noreply.github.com"
+            git add content
+            git commit -m "Beelden omgezet naar nieuwe vorm"
+            git push
+          fi
       - run: python3 bron/bouw.py _site
       - uses: actions/upload-pages-artifact@v3
         with:

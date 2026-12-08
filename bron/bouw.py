@@ -25,10 +25,6 @@ SITE = lees("algemeen.json")
 HOME = lees("home.json")
 OVER = lees("over.json")
 MW = lees("meer-werk.json")
-try:
-    PORTRET = lees("portret.json")
-except FileNotFoundError:
-    PORTRET = {}
 
 CASES = []
 for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
@@ -36,7 +32,15 @@ for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
         c = lees(os.path.join("cases", f))
         c["slug"] = re.sub(r"[^a-z0-9-]+", "-", (c.get("slug") or f[:-5]).lower()).strip("-")
         c.setdefault("beelden", [])
-        c["beelden"] = [b for b in c["beelden"] if b]
+        blokken = []
+        for n, b in enumerate(c["beelden"]):
+            if isinstance(b, str):
+                b = {"beeld": b, "stijl": "tegel", "breedte": "vol" if n == 0 else "half"}
+            if b and b.get("beeld"):
+                b.setdefault("stijl", "tegel"); b.setdefault("breedte", "half")
+                blokken.append(b)
+        c["blokken"] = blokken
+        c["beelden"] = [b["beeld"] for b in blokken]
         c["cover"] = c.get("cover") or (c["beelden"][0] if c["beelden"] else "")
         c["tags"] = c.get("tags") or []
         c["credits"] = c.get("credits") or []
@@ -66,7 +70,6 @@ LEEUW = "/images/home/1-leeuw-transparante-achtergrond.png"
 LINKEDIN = SITE.get("linkedin", "")
 INSTAGRAM = SITE.get("instagram", "")
 MAIL = SITE.get("email", "info@joristhys.be")
-FORM_SLEUTEL = SITE.get("formulier_sleutel", "")
 TEL = SITE.get("telefoon", "")
 TEL_LINK = "+32" + re.sub(r"\D", "", TEL)[1:] if TEL.startswith("0") else re.sub(r"[^\d+]", "", TEL)
 
@@ -79,7 +82,6 @@ FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 
 CSS = open(os.path.join(HERE, "style.css"), encoding="utf-8").read()
 JS = open(os.path.join(HERE, "script.js"), encoding="utf-8").read()
-PJS = open(os.path.join(HERE, "portret.js"), encoding="utf-8").read()
 
 HEADER = """<header class="top">
   <a class="wordmark" href="{r}index.html">Joris Thys</a>
@@ -122,6 +124,7 @@ def page(title, body, depth, desc=None, home=False):
 <main id="inhoud">
 {body}
 </main>
+<div class="rider" aria-hidden="true"><img src="{leeuw}" alt=""></div>
 <footer class="foot">
   <img class="foot-leeuw" src="{leeuw}" alt="" loading="lazy">
   <p class="foot-big">{E(SITE.get("footer_tekst", ""))}<br><a href="mailto:{E(MAIL)}">{E(MAIL)}</a></p>
@@ -135,12 +138,11 @@ def page(title, body, depth, desc=None, home=False):
   <button class="dlg-close" type="button" aria-label="Sluiten">×</button>
   <h2 id="dlg-title">Samen<em>werken?</em></h2>
   <p class="contact-intro">Heb je een boek, campagne of huisstijl in gedachten? Vertel me er meer over, ik antwoord meestal binnen een paar dagen.</p>
-  <form action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="{E(FORM_SLEUTEL)}">
-    <input type="hidden" name="subject" value="Nieuw bericht via joristhys.be">
-    <input type="hidden" name="from_name" value="joristhys.be">
-    <input type="hidden" name="redirect" value="https://www.joristhys.be/bedankt/" data-bedankt="{r}bedankt/index.html">
-    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <form action="https://formsubmit.co/{E(MAIL)}" method="POST">
+    <input type="hidden" name="_subject" value="Nieuw bericht via joristhys.be">
+    <input type="hidden" name="_next" value="https://www.joristhys.be/bedankt/" data-bedankt="{r}bedankt/index.html">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row2">
       <label>Naam<input type="text" name="naam" autocomplete="name" required></label>
       <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
@@ -184,11 +186,24 @@ def groups(tags):
 for i, c in enumerate(CASES):
     nxt = CASES[(i + 1) % len(CASES)]
     s = c["slug"]
-    beelden = c["beelden"] or ([c["cover"]] if c["cover"] else [])
+    blokken = c["blokken"] or ([{"beeld": c["cover"], "stijl": "tegel", "breedte": "vol"}] if c["cover"] else [])
     cred = "\n".join(f'      <div><dt>{E(x.get("rol", ""))}</dt><dd>{E(x.get("naam", ""))}</dd></div>' for x in c["credits"])
     cred = f'    <dl class="cb-lijst">\n{cred}\n    </dl>' if cred else ""
-    lead = f'  <figure class="lead"><img src="{img(beelden[0], 1)}" alt=""></figure>' if beelden else ""
-    rest = "\n".join(f'  <figure><img loading="lazy" src="{img(u, 1)}" alt=""></figure>' for u in beelden[1:])
+    # elk beeld: stijl tegel / los (tekening zonder achtergrond) / roze (op een roze vlak), breedte vol / half
+    figs, open_half = [], 0
+    for n, b in enumerate(blokken):
+        stijl = b.get("stijl") if b.get("stijl") in ("tegel", "los", "roze") else "tegel"
+        breed = "vol" if b.get("breedte") == "vol" else "half"
+        if breed == "half":
+            open_half += 1
+            nxt_b = blokken[n + 1] if n + 1 < len(blokken) else None
+            if open_half % 2 == 1 and (nxt_b is None or nxt_b.get("breedte") == "vol"):
+                breed = "vol"          # een halve zonder partner wordt breed
+        else:
+            open_half = 0
+        lazy = "" if n == 0 else ' loading="lazy"'
+        figs.append(f'  <figure class="b-{stijl} b-{breed}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+    lead, rest = "", "\n".join(figs)
     body = f"""<section class="case-bento wrap">
   <div class="cb-tekst">
     <p class="kicker">{E(c.get('ondertitel', ''))}</p>
@@ -236,7 +251,7 @@ def raster():
         if i % 9 == 2 and i // 9 < len(FULL):
             out.append(tegel(FULL[i // 9]))
         tag = b.get("tag") or "illustratie"
-        size = " groot" if b.get("groot") else ""
+        size = (" groot" if b.get("groot") else "") + (" los" if b.get("stijl") == "los" else "")
         titel = b.get("titel") or ""
         cap = (f"<strong>{E(titel)}</strong>" if titel else "") + f'<span class="tag tag-{tag}">{E(TAG_NAAM.get(tag, tag))}</span>'
         out.append(f'  <figure class="print{size}" data-groups="{tag}"><img loading="lazy" src="{img(b["beeld"], 1)}" alt="{E(titel)}"><figcaption>{cap}</figcaption></figure>')
@@ -339,11 +354,10 @@ home = f"""<div class="intro">
   <section class="merken" aria-label="Werkte voor">
     <div class="marquee"><ul>{merken}</ul><ul aria-hidden="true">{merken}</ul></div>
   </section>
-  <a class="scroll-hint" href="#werk" aria-label="Scroll naar het werk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div>
 
 <section id="werk" class="werk wrap">
-  <h2 class="sr-only">Werk</h2>
+  <h2 class="sec-title">Werk</h2>
   <div class="cases">
 {chr(10).join(case_kaart(c) for c in CASES if c.get("op_home"))}
   </div>
@@ -356,42 +370,13 @@ write("index.html", page("", home, 0, home=True))
 
 # ---------------------------------------------------------------- over mij
 portret = OVER.get("portret", "")
-INTERACTIEF = bool(PORTRET.get("aan"))
-if INTERACTIEF:
-    D = "/images/portret/"
-    data = {
-        "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
-                   for h in PORTRET.get("hemden") or [] if h.get("beeld")],
-    }
-    laag = lambda veld, std: img(PORTRET.get(veld) or D + std, 1)
-    knop = E(PORTRET.get("knop_tekst") or "Verander hemd")
-    pjs = f"<script>{PJS}</script>" if PREVIEW else '<script src="../portret.js"></script>'
-    portret_html = f"""<div class="jt-clip"><div class="jt-stage">
-      <div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>
-      <div class="jt-layer jt-mask jt-fill jt-clothes" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "hemd-vorm.webp", 1)}');mask-image:url('{img(D + "hemd-vorm.webp", 1)}')"></div>
-      <div class="jt-layer jt-mask jt-pat jt-pattern" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "hemd-vorm.webp", 1)}');mask-image:url('{img(D + "hemd-vorm.webp", 1)}')"></div>
-      <div class="jt-layer jt-mask jt-pat jt-fill jt-scrib" data-depth="0.55" style="-webkit-mask-image:url('{img(D + "krabbels.webp", 1)}');mask-image:url('{img(D + "krabbels.webp", 1)}')"></div>
-      <div class="jt-layer jt-pat jt-eigen" data-depth="0.55"></div>
-      <div class="jt-layer" data-depth="0.55" style="background-image:url('{laag("tshirt", "t-shirt.webp")}')"></div>
-    </div></div>
-    <div class="jt-kop"><div class="jt-stage">
-      <div class="jt-layer jt-head" data-depth="0.95" style="background-image:url('{laag("hoofd", "hoofd.webp")}')"></div>
-    </div></div>
-    <button class="jt-knop" type="button" aria-label="{knop}: klik">
-      <svg class="jt-ster" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60.0,10.0 65.2,17.3 72.0,11.5 75.2,19.8 83.2,15.7 84.4,24.6 93.2,22.6 92.2,31.5 101.1,31.6 98.1,40.0 106.8,42.3 101.8,49.7 109.6,54.0 103.0,60.0 109.6,66.0 101.8,70.3 106.8,77.7 98.1,80.0 101.1,88.4 92.2,88.5 93.2,97.4 84.4,95.4 83.2,104.3 75.2,100.2 72.0,108.5 65.2,102.7 60.0,110.0 54.8,102.7 48.0,108.5 44.8,100.2 36.8,104.3 35.6,95.4 26.8,97.4 27.8,88.5 18.9,88.4 21.9,80.0 13.2,77.7 18.2,70.3 10.4,66.0 17.0,60.0 10.4,54.0 18.2,49.7 13.2,42.3 21.9,40.0 18.9,31.6 27.8,31.5 26.8,22.6 35.6,24.6 36.8,15.7 44.8,19.8 48.0,11.5 54.8,17.3"/></svg>
-      <span class="jt-tekst" aria-hidden="true"><small>{knop}</small><b>KLIK</b></span>
-    </button>
-    <script type="application/json" class="jt-data">{json.dumps(data, ensure_ascii=False)}</script>
-    {pjs}"""
-elif portret.lower().endswith((".mp4", ".webm", ".mov")):
+if portret.lower().endswith((".mp4", ".webm", ".mov")):
     portret_html = f'<video src="{img(portret, 1)}" autoplay muted loop playsinline></video>'
-elif portret.lower().endswith((".html", ".htm")):
-    portret_html = f'<iframe src="{img(portret, 1)}" title="Interactief zelfportret van Joris Thys" loading="lazy" scrolling="no"></iframe>'
 else:
     portret_html = f'<img src="{img(portret, 1)}" alt="Getekend zelfportret van Joris Thys">'
 
-write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt' if INTERACTIEF else ''}">
-  <figure class="o-portret{' jt' if INTERACTIEF else (' is-interactief' if portret.lower().endswith(('.html', '.htm')) else '')}" aria-label="Interactief zelfportret van Joris Thys">
+write("over/index.html", page("Over mij", f"""<section class="over wrap">
+  <figure class="o-portret">
     {portret_html}
   </figure>
 
@@ -445,7 +430,6 @@ write("404.html", page("Pagina niet gevonden", """<section class="phead wrap sol
 if not PREVIEW:
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(HERE, "script.js"), os.path.join(OUT, "script.js"))
-    shutil.copy(os.path.join(HERE, "portret.js"), os.path.join(OUT, "portret.js"))
     if os.path.isdir(os.path.join(ROOT, "images")):
         shutil.copytree(os.path.join(ROOT, "images"), os.path.join(OUT, "images"), dirs_exist_ok=True)
     write(".nojekyll", "")

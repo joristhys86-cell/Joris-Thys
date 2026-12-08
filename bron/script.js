@@ -133,11 +133,3 @@
     if (e.key === 'ArrowRight') show(i + 1);
   });
 })();
-
-/* scroll-icoontje op de homepagina: verdwijnt zodra je scrolt */
-(() => {
-  const h = document.querySelector('.scroll-hint');
-  if (!h) return;
-  const check = () => h.classList.toggle('weg', scrollY > 40);
-  addEventListener('scroll', check, { passive: true }); check();
-})();
