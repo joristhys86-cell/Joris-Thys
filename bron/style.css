@@ -267,7 +267,10 @@ nav a:hover { color: var(--orange); }
 .contact-dlg form { display: grid; gap: 14px; }
 .contact-dlg label { display: grid; gap: 6px; font: 500 15px var(--display); }
 .contact-dlg input, .contact-dlg textarea, .contact-dlg select { font: 17px var(--font); color: var(--ink); padding: 12px 16px; min-height: 50px; border: 1.5px solid #dcdad5; border-radius: 14px; background: var(--soft); width: 100%; }
-.contact-dlg input:focus, .contact-dlg textarea:focus, .contact-dlg select:focus { outline: none; border-color: var(--c-info); background: #fff; }
+.contact-dlg input:focus, .contact-dlg textarea:focus, .contact-dlg select:focus { outline: none; border-color: var(--ink); background: #fff; }
+/* automatisch ingevulde velden (Safari/Chrome) houden hun kader en kleur */
+.contact-dlg input:-webkit-autofill, .contact-c input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px var(--soft) inset; box-shadow: 0 0 0 40px var(--soft) inset; -webkit-text-fill-color: var(--ink); border: 1.5px solid #dcdad5; }
+.contact-dlg input:-webkit-autofill:focus, .contact-c input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 40px #fff inset; box-shadow: 0 0 0 40px #fff inset; border-color: var(--ink); }
 .btn-send { justify-self: start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 18px var(--display); cursor: pointer; }
 .btn-send:hover { background: var(--c-accent); }
 .contact-dlg .direct { text-align: left; }
@@ -521,3 +524,46 @@ nav a:hover { color: var(--orange); }
   .marquee { flex-wrap: wrap; width: auto; }
   .marquee ul[aria-hidden] { display: none; }
 }
+
+.o-portret iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.o-portret.is-interactief { min-height: 440px; background: #2F5C4E; }
+@media (max-width: 900px) { .o-portret.is-interactief { aspect-ratio: 1000 / 1198; min-height: 0; } }
+
+/* ---------------------------------------------------------------- interactief zelfportret (Over mij) */
+.over.has-jt { padding-top: calc(clamp(24px, 4vw, 56px) + 72px); }
+.o-portret.jt { overflow: visible; z-index: 2; min-height: 420px; transition: background-color .6s ease; }
+.jt-clip { position: absolute; inset: 0; clip-path: inset(-300px 0 0 0 round 0 0 28px 28px); }
+.jt-kop { position: absolute; inset: 0; pointer-events: none; }
+.jt-stage { position: absolute; left: 50%; bottom: 0; cursor: pointer; }
+.jt-layer { position: absolute; inset: -7%; will-change: transform; background-size: 100% 100%; background-repeat: no-repeat; }
+.jt-mask { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.jt-fill { transition: background-color .6s ease; }
+.jt-pat { transition: opacity .35s ease; }
+.jt-eigen { opacity: 0; }
+.jt-met-eigen .jt-clothes, .jt-met-eigen .jt-pattern, .jt-met-eigen .jt-scrib { display: none; }
+.jt-sil { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.jt-head { filter: drop-shadow(0 10px 16px rgba(0,0,0,.22)); }
+
+/* de knop: een getande sticker die op het hemd zweeft */
+.jt-knop { position: absolute; left: 6%; bottom: 8%; z-index: 3; width: 140px; height: 140px; padding: 0; border: 0; background: none;
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s ease; }
+.jt-knop:hover { transform: scale(1.08) rotate(-8deg); }
+.jt-knop:active { transform: scale(.94); }
+.jt-knop:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+.jt-ster { position: absolute; inset: 0; width: 100%; height: 100%; fill: #F6EFDF; filter: drop-shadow(0 8px 12px rgba(0,0,0,.3));
+  animation: jt-ster 24s linear infinite; }
+.jt-tekst { position: relative; transform: rotate(-8deg); display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: var(--display); }
+.jt-tekst small { font-size: 11px; font-weight: 600; letter-spacing: .01em; margin-bottom: 4px; white-space: nowrap; }
+.jt-tekst b { font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+.jt-knop.draai .jt-tekst { animation: jt-pop .45s ease; }
+.jt-knop.wiebel { animation: jt-wiebel .7s ease 2; }
+@keyframes jt-ster { to { transform: rotate(360deg); } }
+@keyframes jt-pop { 40% { transform: rotate(-8deg) scale(1.18); } }
+@keyframes jt-wiebel { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg) scale(1.06); } 75% { transform: rotate(10deg) scale(1.06); } }
+@media (max-width: 900px) {
+  .o-portret.jt { aspect-ratio: 1 / 1; min-height: 0; }
+  .jt-knop { left: 5%; bottom: 6%; width: 116px; height: 116px; }
+  .jt-tekst small { font-size: 9.5px; } .jt-tekst b { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .jt-ster, .jt-knop.wiebel { animation: none; } }
+
