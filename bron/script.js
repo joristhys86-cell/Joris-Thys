@@ -149,19 +149,20 @@
   });
 })();
 
-// Schuifknop: wissel tussen de twee kleurenpaletten
+// Kleurenpalet: drie bolletjes op een lijn
 (function () {
-  var knop = document.querySelector('[data-palet-knop]');
-  if (!knop) return;
+  var bollen = document.querySelectorAll('.palet-bol');
+  if (!bollen.length) return;
   var html = document.documentElement;
-  function zet(aan) {
-    if (aan) html.dataset.palet = '2'; else delete html.dataset.palet;
-    knop.setAttribute('aria-checked', aan ? 'true' : 'false');
+  function zet(n) {
+    if (n === '1') delete html.dataset.palet; else html.dataset.palet = n;
+    bollen.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.palet === n ? 'true' : 'false'); });
   }
-  zet(html.dataset.palet === '2');
-  knop.addEventListener('click', function () {
-    var aan = html.dataset.palet !== '2';
-    zet(aan);
-    try { localStorage.setItem('palet', aan ? '2' : '1'); } catch (e) {}
+  zet(html.dataset.palet || '1');
+  bollen.forEach(function (b) {
+    b.addEventListener('click', function () {
+      zet(b.dataset.palet);
+      try { localStorage.setItem('palet', b.dataset.palet); } catch (e) {}
+    });
   });
 })();

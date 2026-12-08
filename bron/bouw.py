@@ -123,7 +123,7 @@ def page(title, body, depth, desc=None, home=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caudex:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 {css}
-<script>try{{if(localStorage.getItem("palet")==="2")document.documentElement.dataset.palet="2"}}catch(e){{}}</script>
+<script>try{{var p=localStorage.getItem("palet");if(p==="2"||p==="3")document.documentElement.dataset.palet=p}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -357,7 +357,13 @@ home = f"""<div class="intro">
 
   <section class="about" id="over">
     <h1>{E(HOME.get('titel', ''))} <em>{E(HOME.get('titel_kleur', ''))}</em></h1>
-    <button class="palet-knop" type="button" role="switch" aria-checked="false" aria-label="Verander kleurenpalet" data-palet-knop><span class="palet-tekst">Kleurenpalet</span><span class="palet-baan" aria-hidden="true"><span class="palet-bol"></span></span></button>
+    <div class="palet" role="radiogroup" aria-label="Kleurenpalet">
+      <span class="palet-lijn" aria-hidden="true"></span>
+      <button class="palet-bol p1" type="button" role="radio" aria-checked="true" aria-label="Kleurenpalet 1" data-palet="1"></button>
+      <button class="palet-bol p2" type="button" role="radio" aria-checked="false" aria-label="Kleurenpalet 2" data-palet="2"></button>
+      <button class="palet-bol p3" type="button" role="radio" aria-checked="false" aria-label="Kleurenpalet 3" data-palet="3"></button>
+      <span class="palet-tekst">Kleurenpalet</span>
+    </div>
     <p>{E(HOME.get('tekst', ''))}</p>
     <div class="about-cta">
       <a class="btn btn-light" href="#werk">Bekijk het werk →</a>
