@@ -3,11 +3,11 @@
   "titel_kleur": "&  ontwerp",
   "tekst": "Ik woon en werk in Gent. Soms als illustrator, soms als vormgever en vaak als allebei tegelijk.",
   "kijker_label": "Nieuw prentenboek",
-  "kijker_beeld": "/images/moestuin-zonder-water.jpg",
+  "kijker_beeld": "/images/intro-vos-zonder-water.jpg",
   "kijker_lagen": [
-    "/images/water-1.png",
-    "/images/water-2.png",
-    "/images/water-3.png"
+    "/images/intro-water-1.png",
+    "/images/intro-water-2.png",
+    "/images/intro-water-3.png"
   ],
   "kijker_focus": "midden",
   "merken": [
