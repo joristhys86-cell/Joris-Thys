@@ -56,6 +56,19 @@
     try { if (location.protocol.indexOf('http') === 0) i.value = new URL(i.getAttribute('data-bedankt'), location.href).href; } catch (e) {}
   });
 
+  // animatie-lagen in het groene vlak: wissel de lagen af (bv. lopend water)
+  document.querySelectorAll('.spot-lagen').forEach(function (w) {
+    var l = w.children, i = 0;
+    if (!l.length) return;
+    l[0].classList.add('aan');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function () {
+      l[i].classList.remove('aan');
+      i = (i + 1) % l.length;
+      l[i].classList.add('aan');
+    }, parseInt(w.getAttribute('data-tempo'), 10) || 150);
+  });
+
   // filters op de archiefpagina (Alles / Illustratie / Grafisch ontwerp / Branding)
   function filter(f) {
     var chip = document.querySelector('.chip[data-filter="' + f + '"]');

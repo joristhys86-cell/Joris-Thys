@@ -127,6 +127,24 @@ content:
       - name: kijker_beeld
         label: Beeld van het groene vlak (leeg = cover van de case In de kijker)
         type: image
+      - name: kijker_lagen
+        label: Animatie over dat beeld (optioneel)
+        description: "Png's met doorzichtige achtergrond, even groot als het beeld. Ze wisselen elkaar af, bv. de waterstralen."
+        type: image
+        list: true
+      - name: kijker_tempo
+        label: Snelheid van de animatie (milliseconden per laag)
+        description: "150 is vlot, 300 is rustig."
+        type: number
+      - name: kijker_focus
+        label: Welk deel van het beeld moet zeker zichtbaar blijven?
+        type: select
+        default: midden
+        options:
+          values:
+            - { value: links, label: Links }
+            - { value: midden, label: Midden }
+            - { value: rechts, label: Rechts }
       - name: merken
         label: Logo's in de bewegende band
         type: object

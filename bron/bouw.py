@@ -320,6 +320,15 @@ def merk_li(m):
 merken = "".join(merk_li(m) for m in HOME.get("merken", []))
 kijker = next((c for c in CASES if c.get("in_de_kijker")), CASES[0] if CASES else None)
 kbeeld = HOME.get("kijker_beeld") or (kijker["cover"] if kijker else "")
+# animatie: png-lagen die na elkaar over het beeld wisselen (bv. lopend water)
+focus = {"links": "15% 50%", "midden": "50% 50%", "rechts": "85% 50%"}.get(HOME.get("kijker_focus") or "midden", "50% 50%")
+lagen = [l for l in (HOME.get("kijker_lagen") or []) if l]
+lagen_html = ""
+if lagen:
+    tempo = int(HOME.get("kijker_tempo") or 150)
+    lagen_html = (f'\n    <div class="spot-lagen" data-tempo="{tempo}" aria-hidden="true">'
+                  + "".join(f'<img src="{img(l, 0)}" alt="" style="object-position: {focus}">' for l in lagen)
+                  + "</div>")
 kijker_html = ""
 if kijker:
     kijker_html = f"""<div class="spot-info">
@@ -346,7 +355,7 @@ home = f"""<div class="intro">
   </section>
 
   <section class="spot" aria-label="Nieuw werk">
-    <img class="spot-bg" src="{img(kbeeld, 0)}" alt="">
+    <img class="spot-bg" src="{img(kbeeld, 0)}" alt="" style="object-position: {focus}">{lagen_html}
     <span class="spot-tag"><i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>Nieuw werk</span>
     <div class="spot-notch"><a class="spot-contact" href="#contact" data-contact><span class="mail">{MAIL_SVG}</span><span>Contact</span></a></div>
     {kijker_html}
