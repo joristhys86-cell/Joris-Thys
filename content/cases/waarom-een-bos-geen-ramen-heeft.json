@@ -9,9 +9,21 @@
   "credits": [],
   "cover": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
   "beelden": [
-    "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
-    "/images/waarom-een-bos-geen-ramen-heeft/waarom-4.png",
-    "/images/waarom-een-bos-geen-ramen-heeft/waarom-6.png"
+    {
+      "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
+      "stijl": "tegel",
+      "breedte": "vol"
+    },
+    {
+      "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-4.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-6.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    }
   ],
   "volgorde": 5,
   "op_home": false,

@@ -14,15 +14,51 @@
   ],
   "cover": "/images/refind/refind-socials-insta-1.jpg",
   "beelden": [
-    "/images/refind/winkel.png",
-    "/images/refind/hangtag-small.png",
-    "/images/refind/refind-insta.png",
-    "/images/refind/strepen.png",
-    "/images/refind/whatsapp-image-2025-07-07-at-22-01-28-1.jpeg",
-    "/images/refind/atelier-001b.png",
-    "/images/refind/img-7373.jpeg",
-    "/images/refind/bendito-mockup-lb25-w08-le-label-small.png",
-    "/images/refind/refind-insta-002.png"
+    {
+      "beeld": "/images/refind/winkel.png",
+      "stijl": "tegel",
+      "breedte": "vol"
+    },
+    {
+      "beeld": "/images/refind/hangtag-small.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/refind-insta.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/strepen.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/whatsapp-image-2025-07-07-at-22-01-28-1.jpeg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/atelier-001b.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/img-7373.jpeg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/bendito-mockup-lb25-w08-le-label-small.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/refind/refind-insta-002.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    }
   ],
   "volgorde": 7,
   "op_home": true,

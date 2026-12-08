@@ -22,7 +22,11 @@
   ],
   "cover": "/images/gorilla-is-moe/gorilla-4.png",
   "beelden": [
-    "/images/gorilla-is-moe/gorilla-4.png"
+    {
+      "beeld": "/images/gorilla-is-moe/gorilla-4.png",
+      "stijl": "tegel",
+      "breedte": "vol"
+    }
   ],
   "volgorde": 9,
   "op_home": false,

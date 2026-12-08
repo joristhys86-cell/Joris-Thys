@@ -9,7 +9,11 @@
   ],
   "uitleg": "Mijn nieuwste prentenboek.",
   "beelden": [
-    "/images/vos-en-de-zon-op-de-kast/vos-en-de-zon-op-de-kast-creche-001.jpeg"
+    {
+      "beeld": "/images/vos-en-de-zon-op-de-kast/vos-en-de-zon-op-de-kast-creche-001.jpeg",
+      "stijl": "tegel",
+      "breedte": "vol"
+    }
   ],
   "volgorde": 1,
   "op_home": false,

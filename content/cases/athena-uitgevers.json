@@ -15,17 +15,61 @@
   ],
   "cover": "/images/athena-uitgevers/inleiding.png",
   "beelden": [
-    "/images/athena-uitgevers/inleiding.png",
-    "/images/athena-uitgevers/athena-uitgevers-logo-zwart.png",
-    "/images/athena-uitgevers/aw-businesscard.png",
-    "/images/athena-uitgevers/imac.png",
-    "/images/athena-uitgevers/athena-uitgevers-branding22.png",
-    "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-001.jpg",
-    "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-0015.jpg",
-    "/images/athena-uitgevers/au-cursus.png",
-    "/images/athena-uitgevers/athena-uitgevers-logobeeld.jpg",
-    "/images/athena-uitgevers/athena-publishers-linkedin-posts-1.jpg",
-    "/images/athena-uitgevers/athena-publishers-linkedin-posts-5.jpg"
+    {
+      "beeld": "/images/athena-uitgevers/inleiding.png",
+      "stijl": "tegel",
+      "breedte": "vol"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-uitgevers-logo-zwart.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/aw-businesscard.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/imac.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-uitgevers-branding22.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-001.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-0015.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/au-cursus.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-uitgevers-logobeeld.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-1.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-5.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    }
   ],
   "volgorde": 8,
   "op_home": true,

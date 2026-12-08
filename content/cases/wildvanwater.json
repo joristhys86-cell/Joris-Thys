@@ -27,15 +27,51 @@
   ],
   "cover": "/images/wildvanwater/wild-van-water.png",
   "beelden": [
-    "/images/wildvanwater/spread-001.jpg",
-    "/images/wildvanwater/spread-003.jpg",
-    "/images/wildvanwater/insta-wildvanwater-www3.png",
-    "/images/wildvanwater/dsc-4619-small.png",
-    "/images/wildvanwater/spread-009.jpg",
-    "/images/wildvanwater/spread-002.jpg",
-    "/images/wildvanwater/insta-wildvanwater-www.png",
-    "/images/wildvanwater/spread-005.jpg",
-    "/images/wildvanwater/insta-wildvanwater-www2.png"
+    {
+      "beeld": "/images/wildvanwater/spread-001.jpg",
+      "stijl": "tegel",
+      "breedte": "vol"
+    },
+    {
+      "beeld": "/images/wildvanwater/spread-003.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/insta-wildvanwater-www3.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/dsc-4619-small.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/spread-009.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/spread-002.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/insta-wildvanwater-www.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/spread-005.jpg",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/wildvanwater/insta-wildvanwater-www2.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    }
   ],
   "volgorde": 4,
   "op_home": true,

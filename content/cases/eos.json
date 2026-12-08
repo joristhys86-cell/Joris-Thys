@@ -15,17 +15,61 @@
   ],
   "cover": "/images/eos/www-eos3.png",
   "beelden": [
-    "/images/eos/foto-002-vogel.png",
-    "/images/eos/384ad937-5483-48b3-b8a2-0d85ce4a4dc8.png",
-    "/images/eos/illustratie-003-vis.png",
-    "/images/eos/fauna-loop.gif",
-    "/images/eos/photoshop-001-hersenen.png",
-    "/images/eos/07-free-a4-a5-magazine-mockup.png",
-    "/images/eos/gezondheid-eos.gif",
-    "/images/eos/otter.png",
-    "/images/eos/astronaut-003.png",
-    "/images/eos/vulkaan.png",
-    "/images/eos/foto-001-vlieg.png"
+    {
+      "beeld": "/images/eos/foto-002-vogel.png",
+      "stijl": "tegel",
+      "breedte": "vol"
+    },
+    {
+      "beeld": "/images/eos/384ad937-5483-48b3-b8a2-0d85ce4a4dc8.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/illustratie-003-vis.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/fauna-loop.gif",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/photoshop-001-hersenen.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/07-free-a4-a5-magazine-mockup.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/gezondheid-eos.gif",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/otter.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/astronaut-003.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/vulkaan.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/eos/foto-001-vlieg.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    }
   ],
   "volgorde": 3,
   "op_home": true,
