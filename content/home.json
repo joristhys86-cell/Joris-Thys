@@ -1,25 +1,22 @@
 {
   "titel": "Ik teken",
-  "titel_kleur": "& ik ontwerp",
-  "tekst": "Ik maak prentenboeken, campagnebeelden en huisstijlen, en vaak teken én ontwerp ik hetzelfde boek.",
-  "kijker_label": "In de kijker · nieuw prentenboek",
-  "kijker_beeld": "/images/verder-dan-ver/zebra-zoekt-009.jpg",
+  "titel_kleur": "&  ontwerp",
+  "tekst": "Ik woon en werk in Gent. Soms als illustrator, soms als vormgever en vaak als allebei tegelijk.",
+  "kijker_label": "Nieuw prentenboek",
+  "kijker_beeld": "/images/Intro_Vos.png",
   "merken": [
     {
-      "naam": "Iedereen Leest",
-      "logo": ""
+      "naam": "Iedereen Leest"
     },
     {
       "naam": "Eos Wetenschap",
       "logo": "/images/merken/eos-wetenschap.svg"
     },
     {
-      "naam": "Uitgeverij De Eenhoorn",
-      "logo": ""
+      "naam": "Uitgeverij De Eenhoorn"
     },
     {
-      "naam": "Uitgeverij Mythras",
-      "logo": ""
+      "naam": "Uitgeverij Mythras"
     },
     {
       "naam": "Athena Uitgevers",
