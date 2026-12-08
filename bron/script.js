@@ -77,6 +77,8 @@
     document.querySelectorAll('.print').forEach(function (p) {
       p.hidden = f !== 'alles' && (' ' + p.dataset.groups + ' ').indexOf(' ' + f + ' ') === -1;
     });
+    var leeg = document.querySelector('.leeg-filter');
+    if (leeg) leeg.hidden = !!document.querySelector('.prints .print:not([hidden])');
     return true;
   }
   document.querySelectorAll('.chip').forEach(function (chip) {

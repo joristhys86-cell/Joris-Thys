@@ -394,6 +394,8 @@ nav a:hover { color: var(--orange); }
 .print .tag-illustratie { background: var(--c-spot); }
 .print .tag-grafisch { background: var(--c-go); color: #fff; }
 .print .tag-branding { background: var(--c-contact); }
+.print .tag-workshop { background: var(--c-bar); }
+.leeg-filter { margin: 40px 0 80px; text-align: center; color: var(--muted); font: 500 18px var(--display); }
 @media (hover: none) { .print figcaption { opacity: 1; padding: 28px 8px 8px; } .print figcaption strong { display: none; } }
 
 

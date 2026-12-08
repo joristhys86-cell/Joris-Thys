@@ -186,7 +186,8 @@ def groups(tags):
     t = set(tags)
     return " ".join(g for g, ok in (("illustratie", "Illustratie" in t),
                                     ("grafisch", bool(t & {"Vormgeving", "Grafisch ontwerp"})),
-                                    ("branding", "Branding" in t)) if ok)
+                                    ("branding", "Branding" in t),
+                                    ("workshop", "Workshop" in t)) if ok)
 
 
 # ---------------------------------------------------------------- case-pagina's
@@ -237,7 +238,7 @@ for i, c in enumerate(CASES):
 
 
 # ---------------------------------------------------------------- Meer werk
-TAG_NAAM = {"illustratie": "Illustratie", "grafisch": "Grafisch ontwerp", "branding": "Branding"}
+TAG_NAAM = {"illustratie": "Illustratie", "grafisch": "Grafisch ontwerp", "branding": "Branding", "workshop": "Workshop"}
 FULL = [c for c in CASES if c.get("full_case")]
 
 
@@ -281,8 +282,10 @@ write("werk/index.html", page("Al het werk", f"""<section class="wrap archief">
   <button class="chip" data-filter="illustratie">Illustratie</button>
   <button class="chip" data-filter="grafisch">Grafisch ontwerp</button>
   <button class="chip" data-filter="branding">Branding</button>
+  <button class="chip" data-filter="workshop">Workshop</button>
 </div>
 {raster()}
+<p class="leeg-filter" hidden>Hier komt binnenkort werk.</p>
 </section>""", 1))
 
 # oude adressen doorsturen naar Meer werk

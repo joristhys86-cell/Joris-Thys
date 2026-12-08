@@ -27,7 +27,7 @@ content:
         type: select
         options:
           multiple: true
-          values: [Illustratie, Vormgeving, Branding, Tekst, Grafisch ontwerp]
+          values: [Illustratie, Vormgeving, Branding, Tekst, Grafisch ontwerp, Workshop]
       - name: uitleg
         label: Uitleg
         description: Laat een lege regel tussen twee alinea's.
@@ -95,6 +95,7 @@ content:
                 - { value: illustratie, label: Illustratie }
                 - { value: grafisch, label: Grafisch ontwerp }
                 - { value: branding, label: Branding }
+                - { value: workshop, label: Workshop }
           - name: vorm
             label: Vorm van het vak
             type: select
