@@ -175,6 +175,38 @@ content:
       - { name: link_eenhoorn, label: Link De Eenhoorn, type: string }
       - { name: link_pelckmans, label: Link Pelckmans, type: string }
 
+  - name: portret
+    label: Zelfportret (interactief)
+    type: file
+    path: content/portret.json
+    format: json
+    fields:
+      - name: aan
+        label: Toon het interactieve portret op Over mij
+        description: Uit = dan staat het gewone zelfportret van Over mij er.
+        type: boolean
+      - { name: knop_tekst, label: Tekst op het ronde knopje, type: string }
+      - name: hemden
+        label: Hemden
+        description: "Elk hemd is een transparante PNG op het volle canvas (1488 × 1782 px, zie het sjabloon). Bij elke klik komt het volgende hemd. Geen hemden? Dan tekent de site zelf patronen in roze, groen en lichtblauw."
+        type: object
+        list: true
+        fields:
+          - { name: beeld, label: Hemd (transparante PNG), type: image }
+          - { name: achtergrond, label: "Achtergrondkleur (bv. #2F5C4E)", type: string }
+      - name: hoofd
+        label: Hoofd (transparante PNG, 1488 × 1782 px)
+        description: Leeg laten = het huidige potloodportret.
+        type: image
+      - name: silhouet
+        label: Silhouet achter je (transparante PNG)
+        description: Leeg laten = het huidige crèmekleurige silhouet.
+        type: image
+      - name: tshirt
+        label: T-shirt in de hals (transparante PNG)
+        description: Leeg laten = het huidige t-shirt.
+        type: image
+
   - name: algemeen
     label: Algemeen (contact en footer)
     type: file
@@ -186,3 +218,7 @@ content:
       - { name: instagram, label: Instagram-adres, type: string }
       - { name: linkedin, label: LinkedIn-adres, type: string }
       - { name: footer_tekst, label: Zin in de footer, type: string }
+      - name: formulier_sleutel
+        label: Sleutel van het contactformulier (Web3Forms)
+        description: "Komt van web3forms.com en stuurt de berichten naar je mailbox. Alleen aanpassen als je een nieuwe sleutel aanmaakt."
+        type: string
