@@ -171,8 +171,8 @@ nav a:hover { color: var(--orange); }
   --rand: clamp(20px, 3vw, 44px);              /* witte rand rond het introscherm */
   padding: var(--rand) var(--rand) clamp(72px, 9vh, 96px);   /* onderaan extra wit voor het scroll-pijltje */
   position: relative;
-  width: min(1480px, 100%); margin-inline: auto;
-  height: 100vh; height: 100svh; min-height: 640px; max-height: 1000px;
+  width: 100%; margin-inline: auto;
+  height: 100vh; height: 100svh; min-height: 640px;
 }
 .ibar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--c-bar); color: var(--ink); border-radius: var(--ri); padding: 0 12px 0 22px; }
