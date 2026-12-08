@@ -349,11 +349,11 @@ if kijker:
 home = f"""<div class="intro">
   <header class="ibar">
     <a class="ibar-name" href="index.html"><strong>Joris Thys</strong><span class="ib-role"> · illustrator &amp; grafisch ontwerper</span><span class="ib-city"> · Gent</span></a>
+    <button class="palet-knop" type="button" role="switch" aria-checked="false" aria-label="Verander kleurenpalet" data-palet-knop><span class="palet-tekst">Kleurenpalet</span><span class="palet-baan" aria-hidden="true"><span class="palet-bol"></span></span></button>
     <a class="ibar-btn" href="over/index.html">Over mij <span class="ibar-go">{ARROW_SVG}</span></a>
   </header>
 
   <section class="about" id="over">
-    <button class="palet-knop" type="button" role="switch" aria-checked="false" data-palet-knop><span class="palet-tekst">Verander kleurenpalet</span><span class="palet-baan" aria-hidden="true"><span class="palet-bol"></span></span></button>
     <h1>{E(HOME.get('titel', ''))} <em>{E(HOME.get('titel_kleur', ''))}</em></h1>
     <p>{E(HOME.get('tekst', ''))}</p>
     <div class="about-cta">
