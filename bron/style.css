@@ -545,6 +545,8 @@ html.portret-boven .o-portret.jt { z-index: 30; }   /* hoofd mag wat achter de b
 .o-portret.jt { overflow: visible; z-index: 2; min-height: 420px; transition: background-color .6s ease; }
 .jt-clip { position: absolute; inset: 0; clip-path: inset(-300px 0 0 0 round 0 0 28px 28px); }
 .jt-kop { position: absolute; inset: 0; pointer-events: none; }
+.o-portret.jt img, .jt-clip { pointer-events: none; }
+.o-portret.jt { cursor: pointer; }   /* wat boven de tegel uitsteekt, blokkeert de menubalk niet */
 .jt-stage { position: absolute; left: 50%; bottom: 0; cursor: pointer; }
 .jt-layer { position: absolute; inset: -7%; will-change: transform; background-size: 100% 100%; background-repeat: no-repeat; }
 .jt-mask { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }

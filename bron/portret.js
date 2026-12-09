@@ -79,7 +79,7 @@
     n++; toon(); kick = 1;
     knop.classList.remove('draai', 'wiebel'); void knop.offsetWidth; knop.classList.add('draai');
   });
-  stage.addEventListener('click', () => knop.click());
+  fig.addEventListener('click', e => { if (!e.target.closest('button, a')) knop.click(); });   // klik op de tegel = ander hemd
   setTimeout(() => knop.classList.add('wiebel'), 2500);
 
   /* ---------- maat: onderaan in het vak, hoofd steekt boven het kader uit ---------- */
