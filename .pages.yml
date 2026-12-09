@@ -222,3 +222,7 @@ content:
         label: Sleutel van het contactformulier (Web3Forms)
         description: "Komt van web3forms.com en stuurt de berichten naar je mailbox. Alleen aanpassen als je een nieuwe sleutel aanmaakt."
         type: string
+      - name: statistieken
+        label: Bezoekersstatistieken (GoatCounter-naam)
+        description: "Maak een gratis account op goatcounter.com. Vul hier de naam in die je koos (bv. joristhys als je adres joristhys.goatcounter.com is). Leeg = geen statistieken."
+        type: string

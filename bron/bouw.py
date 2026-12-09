@@ -76,6 +76,8 @@ INSTAGRAM = SITE.get("instagram", "")
 MAIL = SITE.get("email", "info@joristhys.be")
 TEL = SITE.get("telefoon", "")
 FORM_SLEUTEL = SITE.get("formulier_sleutel", "")
+GC = re.sub(r"[^a-z0-9-]", "", (SITE.get("statistieken") or "").strip().lower().replace(".goatcounter.com", "").replace("https://", ""))
+GC_HTML = f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GC else ""
 TEL_LINK = "+32" + re.sub(r"\D", "", TEL)[1:] if TEL.startswith("0") else re.sub(r"[^\d+]", "", TEL)
 
 IG_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
@@ -125,6 +127,7 @@ def page(title, body, depth, desc=None, home=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caudex:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 {css}
+{GC_HTML}
 <script>try{{var p=localStorage.getItem("palet");if(p==="2"||p==="3")document.documentElement.dataset.palet=p}}catch(e){{}}</script>
 </head>
 <body>
@@ -473,6 +476,11 @@ write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt
   <div class="o-schets">
     <canvas class="sb-doek" aria-label="Schetsblok: teken hier met je muis of vinger"></canvas>
     <span class="o-kicker sb-titel">Schetsblok</span>
+    <div class="sb-kleuren" role="group" aria-label="Kleur van je potlood">
+      <button type="button" class="sb-kleur" style="--k: var(--ink)" data-kleur="var(--ink)" aria-pressed="true" aria-label="Zwart"></button>
+      <button type="button" class="sb-kleur" style="--k: var(--c-accent)" data-kleur="var(--c-accent)" aria-pressed="false" aria-label="Accentkleur"></button>
+      <button type="button" class="sb-kleur" style="--k: #e8457a" data-kleur="#e8457a" aria-pressed="false" aria-label="Roze"></button>
+    </div>
     <button class="sb-wis" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Wissen</button>
   </div>
   <div class="o-volg">

@@ -182,7 +182,14 @@
   maat();
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(maat, 150); });
   function punt(e) { var r = doek.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  function kleur() { return getComputedStyle(document.documentElement).getPropertyValue('--c-accent').trim() || '#1d1e21'; }
+  var gekozen = blok.querySelector('.sb-kleur[aria-pressed="true"]');
+  function kleur() { return gekozen ? getComputedStyle(gekozen).backgroundColor : '#1d1e21'; }
+  blok.querySelectorAll('.sb-kleur').forEach(function (k) {
+    k.addEventListener('click', function () {
+      blok.querySelectorAll('.sb-kleur').forEach(function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+      gekozen = k;
+    });
+  });
   doek.addEventListener('pointerdown', function (e) {
     tekent = true; vorige = punt(e); blok.classList.add('bezig');
     doek.setPointerCapture(e.pointerId);
