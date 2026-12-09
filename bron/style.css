@@ -556,7 +556,7 @@ html.portret-boven .o-portret.jt { z-index: 30; }   /* hoofd mag wat achter de b
 .jt-pat { transition: opacity .35s ease; }
 .jt-eigen { opacity: 0; }
 .jt-met-eigen .jt-clothes, .jt-met-eigen .jt-pattern, .jt-met-eigen .jt-scrib { display: none; }
-.jt-sil { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.jt-sil { opacity: .4; }   /* beige silhouet zachter, zonder schaduw */
 .jt-head { filter: drop-shadow(0 10px 16px rgba(0,0,0,.22)); }
 
 /* de knop: een getande sticker die op het hemd zweeft */
