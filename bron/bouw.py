@@ -346,13 +346,13 @@ if lagen:
                   + "</div>")
 kijker_html = ""
 if kijker:
-    kijker_html = f"""<div class="info-notch"><div class="spot-info">
+    kijker_html = f"""<div class="spot-info">
       <div>
         <p class="spot-kicker">{E(HOME.get('kijker_label', ''))}</p>
         <h2>{E(kijker['titel'])}</h2>
       </div>
       <a class="spot-go" href="{kijker['slug']}/index.html" aria-label="Meer over {E(kijker['titel'])}">{ARROW_SVG}</a>
-    </div></div>"""
+    </div>"""
 
 home = f"""<div class="intro">
   <header class="ibar">

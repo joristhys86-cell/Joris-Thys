@@ -673,12 +673,3 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--dr)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .o-volg:hover .dans i { animation: none; } .spat { display: none; } }
 
-/* ---------- Nieuw werk: info als eigen bento-tegel, uitgespaard in de prent ---------- */
-.info-notch { position: absolute; left: 0; bottom: 0; z-index: 3; width: min(calc(560px + var(--g)), 78%);
-  padding: var(--g) var(--g) 0 0; background: var(--bg); border-top-right-radius: var(--kr); }
-.info-notch::before, .info-notch::after { content: ""; position: absolute; width: var(--kr); height: var(--kr);
-  background: radial-gradient(circle at 100% 0, transparent calc(var(--kr) - .5px), var(--bg) var(--kr)); }
-.info-notch::before { left: 0; top: calc(var(--kr) * -1); }
-.info-notch::after { right: calc(var(--kr) * -1); bottom: 0; }
-.info-notch .spot-info { position: static; max-width: none; background: var(--c-about); border-radius: var(--ri); }
-@media (max-width: 600px) { .info-notch { width: 88%; } }
