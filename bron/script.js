@@ -240,3 +240,17 @@
   function kijk() { document.documentElement.classList.toggle('portret-boven', window.scrollY <= 4); }
   kijk(); window.addEventListener('scroll', kijk, { passive: true });
 })();
+
+// gekleurd vlak met meer dan 3 beelden: verschuiven met de pijltjes
+document.querySelectorAll('.vlak-schuif').forEach(function (v) {
+  var rij = v.querySelector('.vlak-rij'), pijlen = v.querySelectorAll('.vlak-pijl');
+  function stap() { var it = rij.querySelector('.vlak-item'); return it ? it.getBoundingClientRect().width + parseFloat(getComputedStyle(rij).columnGap || 0) : rij.clientWidth; }
+  function check() {
+    pijlen[0].disabled = rij.scrollLeft < 4;
+    pijlen[1].disabled = rij.scrollLeft + rij.clientWidth > rij.scrollWidth - 4;
+  }
+  pijlen.forEach(function (p) {
+    p.addEventListener('click', function () { rij.scrollBy({ left: +p.dataset.stap * stap(), behavior: 'smooth' }); });
+  });
+  rij.addEventListener('scroll', check, { passive: true }); window.addEventListener('resize', check); check();
+});

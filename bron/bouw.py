@@ -237,7 +237,9 @@ for i, c in enumerate(CASES):
         if naast and stijl == "roze":
             reeks = [b["beeld"]] + naast
             imgs_html = "".join(f'<span class="vlak-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in reeks)
-            figs.append(f'  <figure class="b-roze b-{breed} b-meer" style="--n:{len(reeks)}"><div class="vlak-rij">{imgs_html}</div></figure>')
+            pijlen = ('<div class="vlak-pijlen"><button type="button" class="vlak-pijl" data-stap="-1" aria-label="Vorige beelden">←</button>'
+                      '<button type="button" class="vlak-pijl" data-stap="1" aria-label="Volgende beelden">→</button></div>') if len(reeks) > 3 else ""
+            figs.append(f'  <figure class="b-roze b-{breed} b-meer{" vlak-schuif" if len(reeks) > 3 else ""}" style="--n:{min(len(reeks), 3)}"><div class="vlak-rij">{imgs_html}</div>{pijlen}</figure>')
         elif extra:
             reeks = [b["beeld"]] + extra
             slides = "".join(f'<div class="cslide"><img loading="lazy" src="{img(x, 1)}" alt=""></div>' for x in reeks)
