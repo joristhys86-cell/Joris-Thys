@@ -30,28 +30,28 @@
       "breedte": "kwart"
     },
     {
+      "beeld": "/images/refind/img-7373.jpeg",
+      "stijl": "tegel",
+      "breedte": "half",
+      "carrousel": [
+        "/images/refind/refind-insta-002.png",
+        "/images/refind/bendito-mockup-lb25-w08-le-label-small.png"
+      ]
+    },
+    {
       "beeld": "/images/refind/strepen.png",
       "stijl": "tegel",
-      "breedte": "kwart"
+      "breedte": "half"
     },
     {
       "beeld": "/images/refind/whatsapp-image-2025-07-07-at-22-01-28-1.jpeg",
       "stijl": "tegel",
-      "breedte": "kwart"
+      "breedte": "half"
     },
     {
       "beeld": "/images/refind/atelier-001b.png",
       "stijl": "tegel",
       "breedte": "smal"
-    },
-    {
-      "beeld": "/images/refind/img-7373.jpeg",
-      "stijl": "tegel",
-      "breedte": "smal",
-      "carrousel": [
-        "/images/refind/refind-insta-002.png",
-        "/images/refind/bendito-mockup-lb25-w08-le-label-small.png"
-      ]
     }
   ],
   "volgorde": 7,

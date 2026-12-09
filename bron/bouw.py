@@ -208,6 +208,7 @@ for i, c in enumerate(CASES):
     WAARDE = {"half": 2, "kwart": 1}
     soorten = [b.get("breedte") if b.get("breedte") in ("vol", "half", "kwart", "scherm", "smal") else "half" for b in blokken]
     span = [4] * len(blokken)
+    gemengd = set()                   # rijen met kwarten: alle beelden even hoog
     k = 0
     while k < len(blokken):
         if soorten[k] not in WAARDE:
@@ -216,6 +217,8 @@ for i, c in enumerate(CASES):
         while k < len(blokken) and soorten[k] in WAARDE and som + WAARDE[soorten[k]] <= 4:
             rij.append(k); som += WAARDE[soorten[k]]; k += 1
         for r in rij: span[r] = WAARDE[soorten[r]]
+        if any(soorten[r] == "kwart" for r in rij) and len(rij) > 1:
+            for r in rij: gemengd.add(r)
         tekort = 4 - som
         if len(rij) == 1:
             span[rij[0]] = 4                 # alleen in de rij: volle breedte
@@ -233,11 +236,11 @@ for i, c in enumerate(CASES):
         if extra:
             reeks = [b["beeld"]] + extra
             slides = "".join(f'<div class="cslide"><img loading="lazy" src="{img(x, 1)}" alt=""></div>' for x in reeks)
-            figs.append(f'  <figure class="b-{stijl} b-{breed} b-car"><div class="carousel"><div class="ctrack">{slides}</div>'
+            figs.append(f'  <figure class="b-{stijl} b-{breed} b-car{" b-rij" if n in gemengd else ""}"><div class="carousel"><div class="ctrack">{slides}</div>'
                         f'<span class="ccount">1 / {len(reeks)}</span>'
                         f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>')
         else:
-            figs.append(f'  <figure class="b-{stijl} b-{breed}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+            figs.append(f'  <figure class="b-{stijl} b-{breed}{" b-rij" if n in gemengd else ""}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
     lead, rest = "", "\n".join(figs)
     body = f"""<section class="case-bento wrap">
   <div class="cb-tekst">
