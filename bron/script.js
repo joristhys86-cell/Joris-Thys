@@ -171,11 +171,11 @@
 (function () {
   var gl = document.querySelector('.gluur');
   if (!gl) return;
-  var pupillen = gl.querySelectorAll('.gl-pupil'), ogen = gl.querySelectorAll('.gl-oog');
+  var pupillen = gl.querySelectorAll('.gl-pupil'), ogen = gl.querySelectorAll('.gl-oog, .gl-oogpunt');
   window.addEventListener('pointermove', function (e) {
     ogen.forEach(function (oog, i) {
       var r = oog.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(6, d / 30);
+      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(oog.classList.contains('gl-oogpunt') ? r.width * .45 : 6, d / 30);
       pupillen[i].style.transform = 'translate(' + (dx / d * m) + 'px,' + (dy / d * m) + 'px)';
     });
   }, { passive: true });
