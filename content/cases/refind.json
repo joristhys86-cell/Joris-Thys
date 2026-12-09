@@ -34,9 +34,13 @@
       "stijl": "tegel",
       "breedte": "half",
       "carrousel": [
-        "/images/refind/refind-insta-002.png",
-        "/images/refind/bendito-mockup-lb25-w08-le-label-small.png"
+        "/images/refind/refind-insta-002.png"
       ]
+    },
+    {
+      "beeld": "/images/refind/bendito-mockup-lb25-w08-le-label-small.png",
+      "stijl": "roze",
+      "breedte": "vol"
     },
     {
       "beeld": "/images/refind/strepen.png",
