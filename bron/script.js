@@ -166,3 +166,58 @@
   });
   bol.firstChild.textContent = 'Palet ' + nu();
 })();
+
+// Over: de gluurder volgt je muis en zwaait bij de sociale knoppen
+(function () {
+  var gl = document.querySelector('.gluur');
+  if (!gl) return;
+  var pupillen = gl.querySelectorAll('.gl-pupil'), ogen = gl.querySelectorAll('.gl-oog');
+  window.addEventListener('pointermove', function (e) {
+    ogen.forEach(function (oog, i) {
+      var r = oog.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(6, d / 30);
+      pupillen[i].style.transform = 'translate(' + (dx / d * m) + 'px,' + (dy / d * m) + 'px)';
+    });
+  }, { passive: true });
+  document.querySelectorAll('.o-icons a').forEach(function (a) {
+    a.addEventListener('pointerenter', function () { gl.classList.add('zwaai'); });
+    a.addEventListener('pointerleave', function () { gl.classList.remove('zwaai'); });
+    a.addEventListener('focus', function () { gl.classList.add('zwaai'); });
+    a.addEventListener('blur', function () { gl.classList.remove('zwaai'); });
+  });
+})();
+
+// Over: schetsblok om in te tekenen
+(function () {
+  var blok = document.querySelector('.o-schets');
+  if (!blok) return;
+  var doek = blok.querySelector('.sb-doek'), cx = doek.getContext('2d'), tekent = false, vorige = null;
+  function maat() {
+    var r = doek.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    var oud = doek.width ? doek.toDataURL() : null, ow = doek.width;
+    doek.width = Math.round(r.width * dpr); doek.height = Math.round(r.height * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (oud && ow) { var im = new Image(); im.onload = function () { cx.drawImage(im, 0, 0, r.width, im.height * r.width / im.width); }; im.src = oud; }
+  }
+  maat();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(maat, 150); });
+  function punt(e) { var r = doek.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function kleur() { return getComputedStyle(document.documentElement).getPropertyValue('--c-accent').trim() || '#1d1e21'; }
+  doek.addEventListener('pointerdown', function (e) {
+    tekent = true; vorige = punt(e); blok.classList.add('bezig');
+    doek.setPointerCapture(e.pointerId);
+    cx.fillStyle = kleur(); cx.beginPath(); cx.arc(vorige.x, vorige.y, 1.6, 0, 7); cx.fill();
+  });
+  doek.addEventListener('pointermove', function (e) {
+    if (!tekent) return;
+    var p = punt(e);
+    cx.strokeStyle = kleur(); cx.lineWidth = 3.2; cx.lineCap = 'round'; cx.lineJoin = 'round';
+    cx.beginPath(); cx.moveTo(vorige.x, vorige.y); cx.lineTo(p.x, p.y); cx.stroke();
+    vorige = p;
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { doek.addEventListener(n, function () { tekent = false; }); });
+  blok.querySelector('.sb-knop').addEventListener('click', function () { blok.classList.add('bezig'); });
+  blok.querySelector('.sb-wis').addEventListener('click', function () {
+    cx.clearRect(0, 0, doek.width, doek.height); blok.classList.remove('bezig');
+  });
+})();
