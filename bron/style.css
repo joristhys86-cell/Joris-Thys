@@ -765,3 +765,5 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .vlak-pijl svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: butt; stroke-linejoin: miter; }
 .case-bento { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }   /* grijs vak smaller */
 @media (max-width: 900px) { .case-bento { grid-template-columns: 1fr; } }
+.cb-info { align-self: start; padding-bottom: 104px; }   /* grijs vak niet uitrekken: zo hoog als de inhoud (+ plaats voor Terug) */
+@media (max-width: 900px) { .cb-info { padding-bottom: clamp(28px, 3.5vw, 48px); } }
