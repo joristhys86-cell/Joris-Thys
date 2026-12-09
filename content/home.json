@@ -21,10 +21,7 @@
     },
     {
       "naam": "Uitgeverij De Eenhoorn",
-      "logo": "/images/Logo_DE.png"
-    },
-    {
-      "naam": "Uitgeverij Mythras"
+      "logo": "/images/De Eenhoorn.png"
     },
     {
       "naam": "Athena Uitgevers",
@@ -32,7 +29,15 @@
     },
     {
       "naam": "REFIND",
-      "logo": "/images/merken/refind.png"
+      "logo": "/images/refind.png"
+    },
+    {
+      "naam": "VLIZ",
+      "logo": "/images/Logo_VLIZ.png"
+    },
+    {
+      "naam": "BRAAI",
+      "logo": "/images/Logo_BRAAI_Volledig_Transparant_Zwart.png"
     }
   ]
 }
