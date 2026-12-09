@@ -12,14 +12,16 @@
   "kijker_focus": "midden",
   "merken": [
     {
-      "naam": "Iedereen Leest"
+      "naam": "Iedereen Leest",
+      "logo": "/images/Logo_IL.png"
     },
     {
       "naam": "Eos Wetenschap",
       "logo": "/images/merken/eos-wetenschap.svg"
     },
     {
-      "naam": "Uitgeverij De Eenhoorn"
+      "naam": "Uitgeverij De Eenhoorn",
+      "logo": "/images/Logo_DE.png"
     },
     {
       "naam": "Uitgeverij Mythras"
