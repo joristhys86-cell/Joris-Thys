@@ -731,3 +731,7 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-rij.b-car { aspect-ratio: 1 / 1; }
 .cb-beelden .b-car img { cursor: default; }
 @media (max-width: 900px) { .cb-beelden .b-rij.b-car { aspect-ratio: 1 / 1; } }
+/* kwarten naast een carrousel of halve: niet uitrekken, eigen verhouding, wit eronder mag */
+.cb-beelden .b-rij.b-kwart { align-self: start; }
+.cb-beelden .b-rij.b-kwart::before { display: none; }
+.cb-beelden .b-rij.b-kwart > img { position: static; height: auto; }
