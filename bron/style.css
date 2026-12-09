@@ -241,7 +241,7 @@ nav a:hover { color: var(--orange); }
 .spot-go:hover { transform: rotate(-45deg); background: var(--c-pink); }
 .spot-go svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-.spot-tag { position: absolute; left: calc(var(--g) + 6px); top: 26px; z-index: 1; padding: 7px 12px 6px; border-radius: 3px; color: var(--ink);
+.spot-tag { position: absolute; left: calc(var(--g) + 6px); top: 26px; z-index: 1; padding: 8px 14px 7px; border-radius: 10px; color: var(--ink);
   font: 700 12px/1 var(--display); text-transform: uppercase; letter-spacing: .14em; rotate: -5deg; pointer-events: none;
   box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 6px 14px rgba(0,0,0,.18);   /* sticker, geen knop */
   background: linear-gradient(110deg, #fff 35%, #ffe3ea 45%, #fff 55%) 0 0 / 300% 100%; animation: glans 3.2s ease-in-out infinite; }
