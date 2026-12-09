@@ -216,7 +216,6 @@
     vorige = p;
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { doek.addEventListener(n, function () { tekent = false; }); });
-  blok.querySelector('.sb-knop').addEventListener('click', function () { blok.classList.add('bezig'); });
   blok.querySelector('.sb-wis').addEventListener('click', function () {
     cx.clearRect(0, 0, doek.width, doek.height); blok.classList.remove('bezig');
   });

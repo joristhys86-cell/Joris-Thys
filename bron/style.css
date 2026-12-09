@@ -655,16 +655,10 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .o-schets { grid-area: s; position: relative; overflow: hidden; min-height: 260px; background-color: #fffdf8;
   background-image: linear-gradient(rgba(70,120,200,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(70,120,200,.18) 1px, transparent 1px);
   background-size: 18px 18px; background-position: -1px -1px; box-shadow: inset 0 0 0 1px rgba(29,30,33,.08); }
-.sb-doek { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.sb-doek { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%231d1e21%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%203l7%207L12%2027l-7%200%200-7z%22%20fill%3D%22%23ffc83d%22/%3E%3Cpath%20d%3D%22M22%203l7%207-3%203-7-7z%22%20fill%3D%22%23ff9ec7%22/%3E%3Cpath%20d%3D%22M5%2020l7%207-8%202z%22%20fill%3D%22%23f6dcb5%22/%3E%3C/g%3E%3Cpath%20d%3D%22M3%2029l2-5%203%203z%22%20fill%3D%22%231d1e21%22/%3E%3C/svg%3E") 3 29, crosshair; }
 .sb-titel { position: absolute; top: 16px; left: 18px; pointer-events: none; font: 600 14px var(--display) !important; font-style: normal !important; }
-.sb-knop { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; z-index: 2; padding: 0; border: 0; background: none;
-  color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s ease, opacity .3s ease; }
-.sb-knop:hover { transform: scale(1.08) rotate(-8deg); }
-.sb-knop .jt-tekst b { font-size: 26px; }
-.sb-ster { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--c-contact); filter: drop-shadow(0 6px 10px rgba(0,0,0,.2));
-  animation: jt-ster 24s linear infinite; }
-.o-schets.bezig .sb-knop { opacity: 0; transform: scale(.6); pointer-events: none; }
-.sb-wis { position: absolute; right: 12px; bottom: 12px; z-index: 2; height: 36px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 99px;
-  background: #fff; color: var(--ink); font: 600 14px var(--display); cursor: pointer; transition: background .15s, color .15s; }
-.sb-wis:hover { background: var(--ink); color: #fff; }
-@media (prefers-reduced-motion: reduce) { .sb-ster { animation: none; } .gluur.zwaai .gl-rechts { animation: none; transform: translate(14px,-46px); } }
+.sb-wis { position: absolute; right: 10px; bottom: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 8px;
+  border: 0; border-radius: 99px; background: none; color: var(--muted); font: 500 13px var(--display); cursor: pointer; opacity: .7; transition: opacity .15s, background .15s; }
+.sb-wis svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sb-wis:hover { opacity: 1; background: rgba(255,255,255,.8); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .gluur.zwaai .gl-rechts { animation: none; transform: translate(14px,-46px); } }
