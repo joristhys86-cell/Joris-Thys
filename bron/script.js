@@ -149,28 +149,20 @@
   });
 })();
 
-// Kleurenpalet: schuifje met drie standen
+// Kleurenpalet: pijltjes links en rechts, het bolletje toont het palet
 (function () {
-  var schuif = document.getElementById('palet-schuif');
-  if (!schuif) return;
+  var bol = document.querySelector('.palet-bol');
+  if (!bol) return;
   var html = document.documentElement;
+  function nu() { return +(html.dataset.palet || 1); }
   function zet(n) {
-    if (n === '1') delete html.dataset.palet; else html.dataset.palet = n;
-    schuif.value = n;
-    schuif.setAttribute('aria-valuetext', 'Palet ' + n);
-    pijlen.forEach(function (p) { p.disabled = (p.dataset.stap === '-1' && n === '1') || (p.dataset.stap === '1' && n === '3'); });
+    if (n === 1) delete html.dataset.palet; else html.dataset.palet = String(n);
+    bol.firstChild.textContent = 'Palet ' + n;
+    bol.classList.remove('wissel'); void bol.offsetWidth; bol.classList.add('wissel');
+    try { localStorage.setItem('palet', String(n)); } catch (e) {}
   }
-  var pijlen = document.querySelectorAll('.palet-pijl');
-  pijlen.forEach(function (p) {
-    p.addEventListener('click', function () {
-      var n = String(Math.min(3, Math.max(1, +schuif.value + +p.dataset.stap)));
-      zet(n);
-      try { localStorage.setItem('palet', n); } catch (e) {}
-    });
+  document.querySelectorAll('.palet-pijl').forEach(function (p) {
+    p.addEventListener('click', function () { zet((nu() - 1 + +p.dataset.stap + 3) % 3 + 1); });
   });
-  zet(html.dataset.palet || '1');
-  schuif.addEventListener('input', function () {
-    zet(schuif.value);
-    try { localStorage.setItem('palet', schuif.value); } catch (e) {}
-  });
+  bol.firstChild.textContent = 'Palet ' + nu();
 })();

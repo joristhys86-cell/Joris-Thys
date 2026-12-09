@@ -360,13 +360,10 @@ home = f"""<div class="intro">
   <section class="about" id="over">
     <h1>{E(HOME.get('titel', ''))} <em>{E(HOME.get('titel_kleur', ''))}</em></h1>
     <div class="palet">
-      <label class="palet-tekst" for="palet-schuif">Verander kleurenpalet</label>
-      <div class="palet-baan">
-        <span class="palet-stip" style="--k:0"></span><span class="palet-stip" style="--k:1"></span><span class="palet-stip" style="--k:2"></span>
-        <input id="palet-schuif" class="palet-schuif" type="range" min="1" max="3" step="1" value="1" aria-valuetext="Palet 1">
-      </div>
-      <div class="palet-pijlen">
+      <p class="palet-tekst" id="palet-titel">Verander kleurenpalet</p>
+      <div class="palet-rij" role="group" aria-labelledby="palet-titel">
         <button type="button" class="palet-pijl" data-stap="-1" aria-label="Vorig kleurenpalet"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="palet-bol" role="status" aria-live="polite"><span class="visueel-verborgen">Palet 1</span></span>
         <button type="button" class="palet-pijl" data-stap="1" aria-label="Volgend kleurenpalet"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
