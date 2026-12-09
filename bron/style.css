@@ -166,9 +166,7 @@ nav a:hover { color: var(--orange); }
   --ri: 22px;                                   /* hoek van de vlakken */
   --kr: calc(var(--ri) + var(--g));             /* hoek van de uitsparing: loopt gelijk */
   display: grid;
-  /* beeldvak zo breed dat het vierkante beeld + klantenband net op het scherm passen */
-  grid-template-columns: minmax(0, 1fr) min(calc((100% - var(--g)) * .6), calc(100% - var(--g) - 460px), max(380px, calc(100svh - var(--rand) - var(--g) - 76px - 24px)));
-  /* tekstvak wordt nooit smaller dan ±460px, anders past de tekst niet naast het beeld */
+  grid-template-columns: minmax(440px, 2fr) minmax(0, 3fr);   /* tekstvak nooit smaller dan 440px */
   grid-template-rows: 64px minmax(0, 1fr) 76px;
   grid-template-areas: "bar spot" "about spot" "band band";
   gap: var(--g);
@@ -176,6 +174,8 @@ nav a:hover { color: var(--orange); }
   padding: var(--rand) var(--rand) clamp(72px, 9vh, 96px);   /* onderaan extra wit voor het scroll-pijltje */
   position: relative;
   width: min(1480px, 100%); margin-inline: auto;   /* beeld bepaalt de hoogte: nooit bijsnijden */
+  /* op lage schermen wordt het geheel smaller, zodat beeld + klantenband net op het scherm passen */
+  max-width: max(1100px, calc((100vh - 170px) * 1.667 + 110px));
 }
 .ibar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--c-bar); color: var(--ink); border-radius: var(--ri); padding: 0 12px 0 22px; }
@@ -211,10 +211,10 @@ nav a:hover { color: var(--orange); }
 .btn-dark { background: var(--ink); color: #fff; min-height: 58px; padding: 0 34px; font-size: 19px; }
 
 .spot { grid-area: spot; position: relative; z-index: 2; border-radius: var(--ri); background: var(--c-spot); }
-.spot-bg { display: block; width: 100%; height: auto; border-radius: var(--ri); }
+.spot-bg { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--ri); }   /* normaal past het precies; alleen als de tekst hoger is, wordt er minimaal bijgesneden */
 /* animatie-lagen over het beeld (bv. lopend water): telkens één laag zichtbaar */
 .spot-lagen { position: absolute; inset: 0; border-radius: var(--ri); overflow: hidden; pointer-events: none; }
-.spot-lagen img { position: absolute; top: 0; left: 0; width: 100%; height: auto; opacity: 0; }
+.spot-lagen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .spot-lagen img.aan { opacity: 1; }
 /* uitsparing rechtsboven met het gele contactvlak */
 .spot-notch { position: absolute; top: 0; right: 0; z-index: 2; padding: 0 0 var(--g) var(--g); background: var(--bg); border-bottom-left-radius: var(--kr); }
@@ -537,9 +537,12 @@ nav a:hover { color: var(--orange); }
 @media (max-width: 900px) { .o-portret.is-interactief { aspect-ratio: 1000 / 1198; min-height: 0; } }
 
 /* ---------------------------------------------------------------- interactief zelfportret (Over mij) */
-.over.has-jt { padding-top: clamp(56px, 5vw, 72px); }
-html.gescrold .o-portret.jt { z-index: 2; }   /* bovenaan staat je hoofd vóór de balk, bij scrollen weer erachter */   /* hoofd mag wat achter de bovenbalk schuiven */
-.o-portret.jt { overflow: visible; z-index: 25; min-height: 420px; transition: background-color .6s ease; }
+.over.has-jt { padding-top: clamp(30px, 3vw, 44px); }   /* hoofd steekt bovenaan over de navigatiebalk */
+@media (max-width: 700px) { .over.has-jt { padding-top: 72px; } }   /* op de gsm mag het hoofd het menu niet bedekken */
+/* bovenaan staat je hoofd vóór de balk, bij scrollen schuift het er weer achter */
+html.portret-boven .top { z-index: 1; }
+html.portret-boven .o-portret.jt { z-index: 30; }   /* hoofd mag wat achter de bovenbalk schuiven */
+.o-portret.jt { overflow: visible; z-index: 2; min-height: 420px; transition: background-color .6s ease; }
 .jt-clip { position: absolute; inset: 0; clip-path: inset(-300px 0 0 0 round 0 0 28px 28px); }
 .jt-kop { position: absolute; inset: 0; pointer-events: none; }
 .jt-stage { position: absolute; left: 50%; bottom: 0; cursor: pointer; }
