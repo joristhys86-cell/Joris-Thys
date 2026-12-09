@@ -124,7 +124,7 @@ nav a:hover { color: var(--orange); }
 .more-btn .pill { min-height: 56px; padding: 0 32px; font-size: 19px; }
 
 /* ---------- cases op de homepagina (met beeldslider zoals stans.be) ---------- */
-.werk { padding-top: clamp(16px, 2vw, 32px); scroll-margin-top: 24px; }
+.werk { padding-top: clamp(48px, 6vw, 96px); scroll-margin-top: 24px; }
 /* scroll-pijltje onder het introscherm */
 .scroll-pijl { position: absolute; left: 50%; bottom: clamp(16px, 2.6vh, 26px); translate: -50% 0; display: grid; place-items: center;
   width: 46px; height: 46px; border-radius: 50%; background: var(--c-band); color: var(--ink); text-decoration: none;
