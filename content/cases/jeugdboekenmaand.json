@@ -1,7 +1,7 @@
 {
   "titel": "Jeugdboekenmaand",
   "slug": "jeugdboekenmaand",
-  "ondertitel": "Iedereen Leest",
+  "ondertitel": "Campagnebeeld",
   "tags": [
     "Illustratie"
   ],
@@ -10,6 +10,10 @@
   "illustratie": "Joris Thys",
   "vormgeving": "Kris Demey",
   "cover": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_001.png",
+  "home_beelden": [
+    "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
+    "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_022.png"
+  ],
   "beelden": [
     {
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
