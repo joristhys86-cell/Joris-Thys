@@ -605,33 +605,29 @@ html[data-palet="3"] {
 
 /* ingewerkte tegel rechtsboven in het tekstvlak */
 .about { position: relative; }
-.about-notch { position: absolute; top: 0; right: 0; z-index: 2; padding: 0 0 var(--g) var(--g); background: var(--bg); border-bottom-left-radius: var(--kr); }
+.about-notch { --kr: 26px; position: absolute; top: 0; right: 0; z-index: 2; padding: 0 0 var(--g) var(--g); background: var(--bg); border-bottom-left-radius: var(--kr); }
 .about-notch::before, .about-notch::after { content: ""; position: absolute; width: var(--kr); height: var(--kr);
   background: radial-gradient(circle at 0 100%, transparent calc(var(--kr) - .5px), var(--bg) var(--kr)); }
 .about-notch::before { top: 0; left: calc(var(--kr) * -1); }
 .about-notch::after { bottom: calc(var(--kr) * -1); right: 0; }
-.palet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  padding: 16px 14px 12px; background: var(--soft); border-radius: var(--ri); }
+.palet { display: flex; align-items: center; justify-content: center;
+  padding: 4px 4px; background: var(--soft); border-radius: 99px; }
 .about .palet-tekst { margin: 0; padding: 0; max-width: none; color: var(--ink); font: 600 13px/1.2 var(--display); text-align: center; }
-.palet-rij { display: flex; align-items: center; gap: 4px; }
-.palet-pijl { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none;
+.palet-rij { display: flex; align-items: center; gap: 0; }
+.palet-pijl { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none;
   color: var(--muted); cursor: pointer; transition: color .15s, transform .15s; }
-.palet-pijl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.palet-pijl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .palet-pijl:hover { color: var(--ink); }
 .palet-pijl[data-stap="-1"]:hover { transform: translateX(-3px); }
 .palet-pijl[data-stap="1"]:hover { transform: translateX(3px); }
 .palet-pijl:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
-.palet-bol { width: 26px; height: 26px; border-radius: 50%; background: var(--duim); border: 3px solid #fff;
+.palet-bol { width: 20px; height: 20px; border-radius: 50%; background: var(--duim); border: 2px solid #fff;
   box-shadow: 0 1px 6px rgba(0,0,0,.18); transition: background .3s; }
 .palet-bol.wissel { animation: bolwissel .35s cubic-bezier(.5,1.6,.5,1); }
 @keyframes bolwissel { from { transform: scale(.6); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .palet-bol.wissel { animation: none; } }
 @media (max-width: 600px) {
-  .about-notch { padding: 0 0 10px 10px; }
-  .palet { padding: 12px 8px 8px; gap: 6px; }
-  .about .palet-tekst { font-size: 12px; }
-  .palet-pijl { width: 28px; height: 28px; }
-  .palet-bol { width: 22px; height: 22px; }
+  .about-notch { padding: 0 0 8px 8px; }
 }
 :root { --duim: linear-gradient(135deg, #ffb8e3 0 50%, #ffc83d 50% 100%); }
 html[data-palet="2"] { --duim: linear-gradient(135deg, #ffc6a8 0 50%, #9ad3ff 50% 100%); }
