@@ -751,7 +751,7 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .vlak-schuif { display: block; }
 .cb-beelden .vlak-schuif .vlak-rij { display: grid; grid-auto-flow: column; grid-template-columns: none;
   grid-auto-columns: calc((100% - 2 * clamp(14px, 2.5vw, 40px)) / 3); overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; padding-bottom: 24px; margin-bottom: -24px; }
+  scrollbar-width: none; padding-bottom: 56px; margin-bottom: -56px; }
 .cb-beelden .vlak-schuif .vlak-rij::-webkit-scrollbar { display: none; }
 .cb-beelden .vlak-schuif .vlak-item { scroll-snap-align: start; }
 .vlak-pijlen { display: flex; justify-content: center; gap: 18px; margin-top: clamp(20px, 3vw, 36px); }
