@@ -741,3 +741,7 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-meer .vlak-rij img { width: 100%; height: auto; max-height: 72vh; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
 .cb-beelden .b-meer:not(.b-vol) .vlak-rij { width: 100%; }
 @media (max-width: 700px) { .cb-beelden .b-meer .vlak-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* beelden op een vlak: allemaal even groot (staand 3:4), band wat lager */
+.cb-beelden .b-meer .vlak-rij { width: min(100%, 1040px); }
+.cb-beelden .b-meer .vlak-rij img { aspect-ratio: 3 / 4; height: auto; max-height: none; object-fit: cover; }
+.cb-beelden .b-roze.b-vol.b-meer { padding-block: clamp(32px, 5vw, 72px); }
