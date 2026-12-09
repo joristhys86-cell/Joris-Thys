@@ -6,20 +6,7 @@
     "Illustratie"
   ],
   "uitleg": "Iedereen Leest vroeg me om mee te werken aan het campagnebeeld voor de Jeugdboekenmaand 2026.\n\nOnder het thema ‘dieren’ en de slogan “Lees, Brul, Grom” werkte ik samen met vormgever Kris Demey aan de affichecampagne die over heel Vlaanderen werd verspreid, aangevuld met verschillende afgeleiden zoals stickervellen, vlaggetjes en ander promomateriaal.",
-  "credits": [
-    {
-      "rol": "Klant",
-      "naam": "Iedereen Leest"
-    },
-    {
-      "rol": "Illustratie",
-      "naam": "Joris Thys"
-    },
-    {
-      "rol": "Vormgeving",
-      "naam": "Kris Demey"
-    }
-  ],
+  "credits": [],
   "cover": "/images/jeugdboekenmaand/jeugdboekenmaand-online-insta-001.png",
   "beelden": [
     {
@@ -91,5 +78,10 @@
   "volgorde": 2,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "klant": "Iedereen Leest",
+  "illustratie": "Joris Thys",
+  "vormgeving": "Kris Demey",
+  "uitgeverij": "",
+  "tekst": ""
 }

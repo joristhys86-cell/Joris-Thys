@@ -7,12 +7,7 @@
     "Vormgeving"
   ],
   "uitleg": "De volledige branding voor Athena Uitgevers, een nieuwe uitgeverij voor studenten en professionals.",
-  "credits": [
-    {
-      "rol": "Functie",
-      "naam": "Grafisch ontwerp · Lay-out · Illustratie"
-    }
-  ],
+  "credits": [],
   "cover": "/images/athena-uitgevers/inleiding.png",
   "beelden": [
     {
@@ -74,5 +69,10 @@
   "volgorde": 8,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "klant": "",
+  "uitgeverij": "",
+  "tekst": "",
+  "illustratie": "",
+  "vormgeving": ""
 }

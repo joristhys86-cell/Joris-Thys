@@ -23,7 +23,8 @@ content:
         required: true
       - { name: ondertitel, label: Ondertitel (bv. uitgeverij of klant), type: string }
       - name: tags
-        label: Functies
+        label: Functie (vink aan wat je deed)
+        description: "Verschijnt in het grijze vak als 'Functie' en als filter in Meer werk."
         type: select
         options:
           multiple: true
@@ -32,8 +33,14 @@ content:
         label: Uitleg
         description: Laat een lege regel tussen twee alinea's.
         type: text
+      - { name: klant, label: "Grijs vak: Klant", type: string }
+      - { name: uitgeverij, label: "Grijs vak: Uitgeverij (bij boeken)", type: string }
+      - { name: tekst, label: "Grijs vak: Tekst", type: string }
+      - { name: illustratie, label: "Grijs vak: Illustratie", type: string }
+      - { name: vormgeving, label: "Grijs vak: Vormgeving", type: string }
       - name: credits
-        label: Credits (rechts naast de uitleg)
+        label: "Grijs vak: extra regels (optioneel, bv. Fotografie)"
+        description: "Klant, Uitgeverij, Functie, Tekst, Illustratie en Vormgeving staan al hierboven. Lege velden worden niet getoond."
         type: object
         list: true
         fields:

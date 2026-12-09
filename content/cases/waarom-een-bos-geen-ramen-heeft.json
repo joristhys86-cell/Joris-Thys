@@ -28,5 +28,10 @@
   "volgorde": 5,
   "op_home": false,
   "full_case": false,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "klant": "",
+  "uitgeverij": "",
+  "tekst": "",
+  "illustratie": "",
+  "vormgeving": ""
 }

@@ -7,12 +7,7 @@
     "Vormgeving"
   ],
   "uitleg": "Samen met Eos Wetenschap werkte ik aan De Jonge Uitdagers: een splinternieuw weet- en doeboek voor nieuwsgierige kids van 8 tot 12. Ik zorgde voor de vormgeving, de lay-out én een flinke portie illustraties. Vol wetenschap, toffe proefjes en leuke puzzels!",
-  "credits": [
-    {
-      "rol": "Functie",
-      "naam": "Grafisch ontwerp · Lay-out · Illustratie"
-    }
-  ],
+  "credits": [],
   "cover": "/images/eos/www-eos3.png",
   "beelden": [
     {
@@ -74,5 +69,10 @@
   "volgorde": 3,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "klant": "",
+  "uitgeverij": "",
+  "tekst": "",
+  "illustratie": "",
+  "vormgeving": ""
 }

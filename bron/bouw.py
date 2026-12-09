@@ -200,7 +200,10 @@ for i, c in enumerate(CASES):
     nxt = CASES[(i + 1) % len(CASES)]
     s = c["slug"]
     blokken = c["blokken"] or ([{"beeld": c["cover"], "stijl": "tegel", "breedte": "vol"}] if c["cover"] else [])
-    cred = "\n".join(f'      <div><dt>{E(x.get("rol", ""))}</dt><dd>{E(x.get("naam", ""))}</dd></div>' for x in c["credits"])
+    regels = [("Klant", c.get("klant")), ("Uitgeverij", c.get("uitgeverij")), ("Functie", " · ".join(c.get("tags") or [])),
+              ("Tekst", c.get("tekst")), ("Illustratie", c.get("illustratie")), ("Vormgeving", c.get("vormgeving"))]
+    regels += [(x.get("rol", ""), x.get("naam", "")) for x in c["credits"]]
+    cred = "\n".join(f'      <div><dt>{E(r)}</dt><dd>{E(n)}</dd></div>' for r, n in regels if (n or "").strip())
     cred = f'    <dl class="cb-lijst">\n{cred}\n    </dl>' if cred else ""
     # elk beeld: stijl tegel / los (tekening zonder achtergrond) / roze (op een roze vlak), breedte vol / half
     # breedtes op een raster van 4 kolommen: vol/scherm/smal = 4, half = 2, kwart = 1.
