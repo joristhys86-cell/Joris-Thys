@@ -508,8 +508,8 @@ write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt
     <span class="o-kicker sb-titel">Schetsblok</span>
     <div class="sb-kleuren" role="group" aria-label="Kleur van je potlood">
       <button type="button" class="sb-kleur" style="--k: var(--ink)" data-kleur="var(--ink)" aria-pressed="true" aria-label="Zwart"></button>
-      <button type="button" class="sb-kleur" style="--k: var(--c-accent)" data-kleur="var(--c-accent)" aria-pressed="false" aria-label="Accentkleur"></button>
-      <button type="button" class="sb-kleur" style="--k: #e8457a" data-kleur="#e8457a" aria-pressed="false" aria-label="Roze"></button>
+      <button type="button" class="sb-kleur" style="--k: #2e9b62" data-kleur="#2e9b62" aria-pressed="false" aria-label="Groen"></button>
+      <button type="button" class="sb-kleur" style="--k: #f4b400" data-kleur="#f4b400" aria-pressed="false" aria-label="Geel"></button>
     </div>
     <button class="sb-wis" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Wissen</button>
   </div>
