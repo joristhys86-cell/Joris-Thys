@@ -675,3 +675,17 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--dr)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .o-volg:hover .dans i { animation: none; } .spat { display: none; } }
 
+
+/* ---------- case-pagina: meer lucht ---------- */
+.case-bento.wrap, .cb-beelden.wrap, .next.wrap { width: min(1180px, 100% - clamp(40px, 14vw, 280px)); }
+.case-bento { padding-top: clamp(32px, 5vw, 80px); }
+.cb-tekst { padding: clamp(32px, 5vw, 80px); }
+.cb-tekst h1 { margin-bottom: 24px; }
+.cb-info { padding: clamp(28px, 3.5vw, 48px); }
+.cb-beelden { gap: clamp(24px, 3.5vw, 56px); margin-top: clamp(40px, 6vw, 96px); }
+.cb-beelden .b-roze.b-vol { margin-block: clamp(16px, 3vw, 40px); }
+.next.wrap { margin-top: clamp(56px, 8vw, 120px); }
+@media (max-width: 600px) {
+  .case-bento.wrap, .cb-beelden.wrap, .next.wrap { width: calc(100% - 32px); }
+  .cb-tekst { padding: 28px 24px; }
+}

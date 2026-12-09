@@ -221,7 +221,7 @@ for i, c in enumerate(CASES):
   <div class="cb-tekst">
     <p class="kicker">{E(c.get('ondertitel', ''))}</p>
     <h1>{E(c['titel'])}</h1>
-    <div class="tags">{tags_html(c['tags'])}</div>
+    {'' if [t.strip().lower() for t in c['tags']] == [(c.get('ondertitel') or '').strip().lower()] else f'<div class="tags">{tags_html(c["tags"])}</div>'}
 {alinea(c.get('uitleg'))}
   </div>
   <aside class="cb-info">
