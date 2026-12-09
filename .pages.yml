@@ -69,6 +69,11 @@ content:
                 - { value: kwart, label: "Kwart breedte (vier naast elkaar)" }
                 - { value: scherm, label: "Schermvullend (van rand tot rand)" }
                 - { value: smal, label: "Klein, met veel wit errond" }
+          - name: naast
+            label: Extra beelden naast elkaar (op het gekleurde vlak)
+            description: "Alleen bij stijl 'Op een roze vlak': deze beelden komen naast het beeld hierboven op hetzelfde vlak, bv. 3 of 4 affiches op een rij."
+            type: image
+            list: true
           - name: carrousel
             label: Extra beelden (carrousel)
             description: "Voeg hier beelden toe om van dit vak een carrousel te maken: het beeld hierboven komt eerst, daarna deze."

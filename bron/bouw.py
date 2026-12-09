@@ -233,7 +233,12 @@ for i, c in enumerate(CASES):
         if soorten[n] in WAARDE and span[n] == 3: breed = "driekwart"
         lazy = "" if n == 0 else ' loading="lazy"'
         extra = [x for x in (b.get("carrousel") or []) if x]
-        if extra:
+        naast = [x for x in (b.get("naast") or []) if x]
+        if naast and stijl == "roze":
+            reeks = [b["beeld"]] + naast
+            imgs_html = "".join(f'<img loading="lazy" src="{img(x, 1)}" alt="">' for x in reeks)
+            figs.append(f'  <figure class="b-roze b-{breed} b-meer" style="--n:{len(reeks)}"><div class="vlak-rij">{imgs_html}</div></figure>')
+        elif extra:
             reeks = [b["beeld"]] + extra
             slides = "".join(f'<div class="cslide"><img loading="lazy" src="{img(x, 1)}" alt=""></div>' for x in reeks)
             figs.append(f'  <figure class="b-{stijl} b-{breed} b-car{" b-rij" if n in gemengd else ""}"><div class="carousel"><div class="ctrack">{slides}</div>'

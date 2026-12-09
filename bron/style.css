@@ -734,3 +734,10 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 /* kwarten naast een carrousel of halve: niet uitrekken, eigen verhouding, wit eronder mag */
 .cb-beelden .b-rij.b-kwart { align-self: start; aspect-ratio: 3 / 4; }   /* alle kwarten even groot */
 .cb-beelden .b-rij.b-kwart::before { display: none; }
+
+/* gekleurd vlak met meerdere beelden naast elkaar (bv. affiches) */
+.cb-beelden .b-meer .vlak-rij { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 40px);
+  align-items: center; width: min(100%, 1240px); margin-inline: auto; }
+.cb-beelden .b-meer .vlak-rij img { width: 100%; height: auto; max-height: 72vh; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.cb-beelden .b-meer:not(.b-vol) .vlak-rij { width: 100%; }
+@media (max-width: 700px) { .cb-beelden .b-meer .vlak-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
