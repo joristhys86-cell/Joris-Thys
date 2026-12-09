@@ -167,7 +167,8 @@ nav a:hover { color: var(--orange); }
   --kr: calc(var(--ri) + var(--g));             /* hoek van de uitsparing: loopt gelijk */
   display: grid;
   /* beeldvak zo breed dat het vierkante beeld + klantenband net op het scherm passen */
-  grid-template-columns: minmax(0, 1fr) min(calc((100% - var(--g)) * .6), max(420px, calc(100svh - var(--rand) - var(--g) - 76px - 24px)));
+  grid-template-columns: minmax(0, 1fr) min(calc((100% - var(--g)) * .6), calc(100% - var(--g) - 460px), max(380px, calc(100svh - var(--rand) - var(--g) - 76px - 24px)));
+  /* tekstvak wordt nooit smaller dan ±460px, anders past de tekst niet naast het beeld */
   grid-template-rows: 64px minmax(0, 1fr) 76px;
   grid-template-areas: "bar spot" "about spot" "band band";
   gap: var(--g);
@@ -536,8 +537,9 @@ nav a:hover { color: var(--orange); }
 @media (max-width: 900px) { .o-portret.is-interactief { aspect-ratio: 1000 / 1198; min-height: 0; } }
 
 /* ---------------------------------------------------------------- interactief zelfportret (Over mij) */
-.over.has-jt { padding-top: clamp(56px, 5vw, 72px); }   /* hoofd mag wat achter de bovenbalk schuiven */
-.o-portret.jt { overflow: visible; z-index: 2; min-height: 420px; transition: background-color .6s ease; }
+.over.has-jt { padding-top: clamp(56px, 5vw, 72px); }
+html.gescrold .o-portret.jt { z-index: 2; }   /* bovenaan staat je hoofd vóór de balk, bij scrollen weer erachter */   /* hoofd mag wat achter de bovenbalk schuiven */
+.o-portret.jt { overflow: visible; z-index: 25; min-height: 420px; transition: background-color .6s ease; }
 .jt-clip { position: absolute; inset: 0; clip-path: inset(-300px 0 0 0 round 0 0 28px 28px); }
 .jt-kop { position: absolute; inset: 0; pointer-events: none; }
 .jt-stage { position: absolute; left: 50%; bottom: 0; cursor: pointer; }

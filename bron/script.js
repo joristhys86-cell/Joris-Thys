@@ -233,3 +233,10 @@
     });
   });
 })();
+
+// Over: bovenaan steekt je hoofd boven de navigatiebalk uit, bij scrollen schuift het erachter
+(function () {
+  if (!document.querySelector('.o-portret.jt')) return;
+  function kijk() { document.documentElement.classList.toggle('gescrold', window.scrollY > 4); }
+  kijk(); window.addEventListener('scroll', kijk, { passive: true });
+})();
