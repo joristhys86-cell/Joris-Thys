@@ -591,9 +591,17 @@ html[data-palet="3"] {
 .ibar, .about, .spot-contact, .spot-go, .about h1 em, .roze, .b-roze, .cb-notch a {
   transition: background-color .5s ease, color .5s ease; }
 
-.palet { align-self: flex-start; display: flex; flex-direction: column; gap: 10px; margin: clamp(22px, 2.4vw, 32px) 0 10px; }
-.about .palet-tekst { margin: 0; padding: 0; max-width: none; color: var(--ink); font: 600 14px/1 var(--display); }
-.palet-rij { display: flex; align-items: center; gap: 6px; margin-left: -6px; }
+/* ingewerkte tegel rechtsboven in het tekstvlak */
+.about { position: relative; }
+.about-notch { position: absolute; top: 0; right: 0; z-index: 2; padding: 0 0 var(--g) var(--g); background: var(--bg); border-bottom-left-radius: var(--kr); }
+.about-notch::before, .about-notch::after { content: ""; position: absolute; width: var(--kr); height: var(--kr);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--kr) - .5px), var(--bg) var(--kr)); }
+.about-notch::before { top: 0; left: calc(var(--kr) * -1); }
+.about-notch::after { bottom: calc(var(--kr) * -1); right: 0; }
+.palet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 14px 12px; background: var(--soft); border-radius: var(--ri); }
+.about .palet-tekst { margin: 0; padding: 0; max-width: none; color: var(--ink); font: 600 13px/1.2 var(--display); text-align: center; }
+.palet-rij { display: flex; align-items: center; gap: 4px; }
 .palet-pijl { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none;
   color: var(--muted); cursor: pointer; transition: color .15s, transform .15s; }
 .palet-pijl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -606,6 +614,14 @@ html[data-palet="3"] {
 .palet-bol.wissel { animation: bolwissel .35s cubic-bezier(.5,1.6,.5,1); }
 @keyframes bolwissel { from { transform: scale(.6); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .palet-bol.wissel { animation: none; } }
+@media (min-width: 601px) and (max-width: 900px) { .about h1 { margin-right: 150px; } }
+@media (max-width: 600px) {
+  .about-notch { padding: 0 0 10px 10px; }
+  .palet { padding: 12px 8px 8px; gap: 6px; }
+  .about .palet-tekst { font-size: 12px; }
+  .palet-pijl { width: 28px; height: 28px; }
+  .palet-bol { width: 22px; height: 22px; }
+}
 :root { --duim: linear-gradient(135deg, #ffb8e3 0 50%, #ffc83d 50% 100%); }
 html[data-palet="2"] { --duim: linear-gradient(135deg, #ffc6a8 0 50%, #9ad3ff 50% 100%); }
 html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50% 100%); }
