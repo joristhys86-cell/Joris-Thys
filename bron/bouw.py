@@ -437,32 +437,6 @@ else:
     portret_html = f'<img src="{img(portret, 1)}" alt="Getekend zelfportret van Joris Thys">'
 
 
-# gluurder in 'Volg mijn werk': eigen beeld uit het CMS, anders het getekende figuurtje
-_gl = OVER.get("gluurder") or {}
-def _getal(v, std):
-    try: return float(v) if v not in (None, "") else std
-    except (TypeError, ValueError): return std
-if _gl.get("beeld"):
-    _pup = _getal(_gl.get("pupil"), 9)
-    _ogen = ""
-    for _k in ("oog_links", "oog_rechts"):
-        _o = _gl.get(_k) or {}
-        if _o.get("x") not in (None, "") and _o.get("y") not in (None, ""):
-            _ogen += f'<span class="gl-oogpunt" style="left:{_getal(_o["x"],0)}%;top:{_getal(_o["y"],0)}%;width:{_pup}%"><i class="gl-pupil"></i></span>'
-    GLUUR = (f'    <span class="gluur gluur-eigen" aria-hidden="true" style="width:{_getal(_gl.get("breedte"), 110)}px">'
-             f'<img src="{img(_gl["beeld"], 1)}" alt="">{_ogen}</span>')
-else:
-    GLUUR = """    <span class="gluur" aria-hidden="true"><svg viewBox="0 0 120 110">
-      <g class="gl-hoofd">
-        <path class="gl-oor" d="M24 46 L18 6 L50 30 Z"/><path class="gl-oor" d="M96 46 L102 6 L70 30 Z"/>
-        <ellipse class="gl-kop" cx="60" cy="70" rx="46" ry="42"/>
-        <circle class="gl-oog" cx="42" cy="62" r="13"/><circle class="gl-oog" cx="78" cy="62" r="13"/>
-        <circle class="gl-pupil" cx="42" cy="62" r="5.5"/><circle class="gl-pupil" cx="78" cy="62" r="5.5"/>
-        <path class="gl-mond" d="M52 86 Q60 93 68 86"/>
-      </g>
-      <g class="gl-hand gl-links"><ellipse cx="18" cy="104" rx="13" ry="9"/></g>
-      <g class="gl-hand gl-rechts"><ellipse cx="102" cy="104" rx="13" ry="9"/></g>
-    </svg></span>"""
 
 write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt' if INTERACTIEF else ''}">
   <figure class="o-portret{' jt' if INTERACTIEF else (' is-interactief' if portret.lower().endswith(('.html', '.htm')) else '')}" aria-label="Zelfportret van Joris Thys">
@@ -502,7 +476,6 @@ write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt
     <button class="sb-wis" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Wissen</button>
   </div>
   <div class="o-volg">
-{GLUUR}
     <span class="o-kicker">Volg mijn werk</span>
     <span class="o-icons">
       <a href="{E(INSTAGRAM)}" target="_blank" rel="noopener" aria-label="Instagram">{IG_SVG}</a>

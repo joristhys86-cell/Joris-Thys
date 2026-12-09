@@ -631,26 +631,6 @@ html[data-palet="2"] { --duim: linear-gradient(135deg, #ffc6a8 0 50%, #9ad3ff 50
 html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50% 100%); }
 
 
-/* ---------- Over: gluurder in 'Volg mijn werk' ---------- */
-.gluur { position: absolute; right: 150px; bottom: -22px; width: 92px; z-index: 1; pointer-events: none;
-  transition: transform .35s cubic-bezier(.5,1.6,.5,1); }
-.gluur svg { display: block; width: 100%; overflow: visible; }
-.o-volg:hover .gluur { transform: translateY(-12px); }
-.gl-kop, .gl-oor { fill: var(--c-contact); stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
-.gl-oog { fill: #fff; }
-.gl-pupil { fill: var(--ink); transition: transform .08s linear; }
-.gl-mond { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.gl-hand ellipse { fill: var(--c-contact); stroke: #fff; stroke-width: 3; }
-.gl-hand { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s ease; }
-.gluur.zwaai .gl-rechts { animation: zwaai .9s ease-in-out infinite; }
-@keyframes zwaai { 0%,100% { transform: translate(14px,-46px) rotate(0); } 25% { transform: translate(14px,-46px) rotate(-25deg); } 75% { transform: translate(14px,-46px) rotate(20deg); } }
-.gluur-eigen img { display: block; width: 100%; height: auto; }
-.gl-oogpunt { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.gl-oogpunt .gl-pupil { position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
-.gluur-eigen.zwaai { animation: wiebel .8s ease-in-out infinite; transform-origin: 50% 100%; }
-@keyframes wiebel { 0%,100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
-@media (max-width: 600px) { .gluur { right: 128px; width: 74px; bottom: -18px; } }
-
 /* ---------- Over: schetsblok ---------- */
 .o-schets { grid-area: s; position: relative; overflow: hidden; min-height: 260px; background-color: #fffdf8;
   background-image: linear-gradient(rgba(70,120,200,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(70,120,200,.18) 1px, transparent 1px);
@@ -661,4 +641,3 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   border: 0; border-radius: 99px; background: none; color: var(--muted); font: 500 13px var(--display); cursor: pointer; opacity: .7; transition: opacity .15s, background .15s; }
 .sb-wis svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sb-wis:hover { opacity: 1; background: rgba(255,255,255,.8); color: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .gluur.zwaai .gl-rechts { animation: none; transform: translate(14px,-46px); } }
