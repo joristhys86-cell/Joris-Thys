@@ -28,15 +28,15 @@
       "logo": "/images/merken/athena-uitgevers.png"
     },
     {
-      "naam": "REFIND"
+      "naam": "REFIND",
+      "logo": "/images/Refind_logo.png"
     },
     {
       "naam": "VLIZ",
       "logo": "/images/Logo_VLIZ.png"
     },
     {
-      "naam": "BRAAI",
-      "logo": "/images/Logo_BRAAI_Volledig_Transparant_Zwart.png"
+      "naam": "BRAAI"
     }
   ]
 }
