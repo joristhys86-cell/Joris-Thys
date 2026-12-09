@@ -374,6 +374,7 @@ home = f"""<div class="intro">
     <div class="about-cta">
       <a class="btn btn-light" href="#werk">Bekijk het werk →</a>
       <a class="btn btn-line" href="#contact" data-contact>Samenwerken?</a>
+      <span class="palet-hint" aria-hidden="true">kleur <svg viewBox="0 0 40 16"><path d="M2 9 C 12 3, 24 3, 36 8 M30 3 L37 8 L30 13"/></svg></span>
     </div>
   </section>
 
