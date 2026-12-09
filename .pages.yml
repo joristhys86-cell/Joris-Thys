@@ -38,9 +38,10 @@ content:
       - { name: tekst, label: "Grijs vak: Tekst", type: string }
       - { name: illustratie, label: "Grijs vak: Illustratie", type: string }
       - { name: vormgeving, label: "Grijs vak: Vormgeving", type: string }
+      - { name: samenwerking, label: "Grijs vak: Samenwerking", type: string }
       - name: credits
         label: "Grijs vak: extra regels (optioneel, bv. Fotografie)"
-        description: "Klant, Uitgeverij, Functie, Tekst, Illustratie en Vormgeving staan al hierboven. Lege velden worden niet getoond."
+        description: "Klant, Uitgeverij, Functie, Tekst, Illustratie, Vormgeving en Samenwerking staan al hierboven. Lege velden worden niet getoond."
         type: object
         list: true
         fields:

@@ -763,3 +763,5 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 @media (max-width: 700px) { .cb-beelden .vlak-schuif .vlak-rij { grid-auto-columns: calc((100% - clamp(14px, 2.5vw, 40px)) / 2); } }
 .vlak-pijl { display: grid; place-items: center; }
 .vlak-pijl svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: butt; stroke-linejoin: miter; }
+.case-bento { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }   /* grijs vak smaller */
+@media (max-width: 900px) { .case-bento { grid-template-columns: 1fr; } }

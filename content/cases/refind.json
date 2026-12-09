@@ -53,9 +53,10 @@
   "op_home": true,
   "full_case": true,
   "in_de_kijker": false,
-  "klant": "",
+  "klant": "REFIND",
   "uitgeverij": "",
   "tekst": "",
   "illustratie": "",
-  "vormgeving": ""
+  "vormgeving": "",
+  "samenwerking": "3-4-3"
 }

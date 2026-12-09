@@ -201,7 +201,8 @@ for i, c in enumerate(CASES):
     s = c["slug"]
     blokken = c["blokken"] or ([{"beeld": c["cover"], "stijl": "tegel", "breedte": "vol"}] if c["cover"] else [])
     regels = [("Klant", c.get("klant")), ("Uitgeverij", c.get("uitgeverij")), ("Functie", " · ".join(c.get("tags") or [])),
-              ("Tekst", c.get("tekst")), ("Illustratie", c.get("illustratie")), ("Vormgeving", c.get("vormgeving"))]
+              ("Tekst", c.get("tekst")), ("Illustratie", c.get("illustratie")), ("Vormgeving", c.get("vormgeving")),
+              ("Samenwerking", c.get("samenwerking"))]
     regels += [(x.get("rol", ""), x.get("naam", "")) for x in c["credits"]]
     cred = "\n".join(f'      <div><dt>{E(r)}</dt><dd>{E(n)}</dd></div>' for r, n in regels if (n or "").strip())
     cred = f'    <dl class="cb-lijst">\n{cred}\n    </dl>' if cred else ""
