@@ -200,3 +200,29 @@
     cx.clearRect(0, 0, doek.width, doek.height); blok.classList.remove('bezig');
   });
 })();
+
+// Over: sterretjes spatten uit Instagram en LinkedIn
+(function () {
+  var tegel = document.querySelector('.o-volg');
+  if (!tegel || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var kleuren = ['--c-bar', '--c-contact', '--c-go', '--c-about', '#fff'];
+  tegel.querySelectorAll('.o-icons a').forEach(function (a) {
+    a.addEventListener('pointerenter', function () {
+      var t = tegel.getBoundingClientRect(), r = a.getBoundingClientRect();
+      var x = r.left + r.width / 2 - t.left, y = r.top + r.height / 2 - t.top;
+      for (var n = 0; n < 9; n++) {
+        var s = document.createElement('span'), hoek = Math.random() * Math.PI * 2, af = 38 + Math.random() * 34;
+        var k = kleuren[n % kleuren.length];
+        s.className = 'spat'; s.textContent = '✦';
+        s.style.left = x + 'px'; s.style.top = y + 'px';
+        s.style.setProperty('--kl', k.charAt(0) === '-' ? 'var(' + k + ')' : k);
+        s.style.setProperty('--dx', Math.cos(hoek) * af + 'px');
+        s.style.setProperty('--dy', Math.sin(hoek) * af + 'px');
+        s.style.setProperty('--dr', (Math.random() * 180 - 90) + 'deg');
+        s.style.fontSize = (10 + Math.random() * 10) + 'px';
+        tegel.appendChild(s);
+        s.addEventListener('animationend', function () { this.remove(); });
+      }
+    });
+  });
+})();

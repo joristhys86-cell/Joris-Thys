@@ -641,3 +641,17 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   border: 0; border-radius: 99px; background: none; color: var(--muted); font: 500 13px var(--display); cursor: pointer; opacity: .7; transition: opacity .15s, background .15s; }
 .sb-wis svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sb-wis:hover { opacity: 1; background: rgba(255,255,255,.8); color: var(--ink); }
+
+/* ---------- Over: dansende letters en sterretjes in 'Volg mijn werk' ---------- */
+.dans i { display: inline-block; font-style: normal; white-space: pre; }
+.o-volg:hover .dans i { animation: dans .55s cubic-bezier(.3,1.6,.5,1) calc(var(--i) * 35ms) both; }
+.dans i:nth-child(4n+1) { --kl: var(--c-bar); }
+.dans i:nth-child(4n+2) { --kl: var(--c-contact); }
+.dans i:nth-child(4n+3) { --kl: var(--c-go); }
+.dans i:nth-child(4n)   { --kl: var(--c-about); }
+@keyframes dans { 0% { transform: none; color: #fff; } 40% { transform: translateY(-9px) rotate(-6deg); color: var(--kl); } 70% { color: var(--kl); } 100% { transform: none; color: #fff; } }
+.spat { position: absolute; z-index: 3; pointer-events: none; font-size: 16px; line-height: 1; color: var(--kl);
+  animation: spat .8s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes spat { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 1; } 60% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--dr)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .o-volg:hover .dans i { animation: none; } .spat { display: none; } }

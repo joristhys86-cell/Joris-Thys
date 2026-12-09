@@ -476,7 +476,7 @@ write("over/index.html", page("Over mij", f"""<section class="over wrap{' has-jt
     <button class="sb-wis" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Wissen</button>
   </div>
   <div class="o-volg">
-    <span class="o-kicker">Volg mijn werk</span>
+    <span class="o-kicker dans" aria-label="Volg mijn werk"><span aria-hidden="true"><i style="--i:0">V</i><i style="--i:1">o</i><i style="--i:2">l</i><i style="--i:3">g</i><i class="spatie"> </i><i style="--i:5">m</i><i style="--i:6">i</i><i style="--i:7">j</i><i style="--i:8">n</i><i class="spatie"> </i><i style="--i:10">w</i><i style="--i:11">e</i><i style="--i:12">r</i><i style="--i:13">k</i></span></span>
     <span class="o-icons">
       <a href="{E(INSTAGRAM)}" target="_blank" rel="noopener" aria-label="Instagram">{IG_SVG}</a>
       <a href="{E(LINKEDIN)}" target="_blank" rel="noopener" aria-label="LinkedIn">{LI_SVG}</a>
