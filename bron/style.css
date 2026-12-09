@@ -701,3 +701,17 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-car.b-half .carousel { aspect-ratio: 4 / 5; }
 .cb-beelden .b-car.b-scherm .carousel { aspect-ratio: 16 / 9; border-radius: 0; }
 .cb-beelden .b-car .cslide img { height: 100%; }
+
+/* ---------- case-pagina: raster van 4 kolommen (vol, half, kwart) ---------- */
+.cb-beelden { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cb-beelden figure { grid-column: span 2; }
+.cb-beelden .b-vol, .cb-beelden .b-scherm, .cb-beelden .b-smal { grid-column: 1 / -1; }
+.cb-beelden .b-kwart { grid-column: span 1; }
+.cb-beelden .b-driekwart { grid-column: span 3; }
+.cb-beelden .b-kwart { border-radius: 20px; }
+.cb-beelden .b-car.b-kwart .carousel { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) {
+  .cb-beelden { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cb-beelden .b-half, .cb-beelden .b-driekwart { grid-column: 1 / -1; }
+  .cb-beelden .b-kwart { grid-column: span 1; }
+}

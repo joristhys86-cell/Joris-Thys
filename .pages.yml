@@ -66,6 +66,7 @@ content:
               values:
                 - { value: vol, label: "Volle breedte" }
                 - { value: half, label: "Halve breedte (twee naast elkaar)" }
+                - { value: kwart, label: "Kwart breedte (vier naast elkaar)" }
                 - { value: scherm, label: "Schermvullend (van rand tot rand)" }
                 - { value: smal, label: "Klein, met veel wit errond" }
           - name: carrousel

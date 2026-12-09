@@ -203,17 +203,31 @@ for i, c in enumerate(CASES):
     cred = "\n".join(f'      <div><dt>{E(x.get("rol", ""))}</dt><dd>{E(x.get("naam", ""))}</dd></div>' for x in c["credits"])
     cred = f'    <dl class="cb-lijst">\n{cred}\n    </dl>' if cred else ""
     # elk beeld: stijl tegel / los (tekening zonder achtergrond) / roze (op een roze vlak), breedte vol / half
-    figs, open_half = [], 0
+    # breedtes op een raster van 4 kolommen: vol/scherm/smal = 4, half = 2, kwart = 1.
+    # Een rij die niet vol raakt, wordt opgevuld door de laatste beelden van die rij breder te maken.
+    WAARDE = {"half": 2, "kwart": 1}
+    soorten = [b.get("breedte") if b.get("breedte") in ("vol", "half", "kwart", "scherm", "smal") else "half" for b in blokken]
+    span = [4] * len(blokken)
+    k = 0
+    while k < len(blokken):
+        if soorten[k] not in WAARDE:
+            k += 1; continue
+        rij, som = [], 0
+        while k < len(blokken) and soorten[k] in WAARDE and som + WAARDE[soorten[k]] <= 4:
+            rij.append(k); som += WAARDE[soorten[k]]; k += 1
+        for r in rij: span[r] = WAARDE[soorten[r]]
+        tekort = 4 - som
+        if len(rij) == 1:
+            span[rij[0]] = 4                 # alleen in de rij: volle breedte
+        else:
+            while tekort > 0:                # anders de kleinste (laatste) beelden ophogen
+                r = min(reversed(rij), key=lambda x: span[x])
+                span[r] += 1; tekort -= 1
+    figs = []
     for n, b in enumerate(blokken):
         stijl = b.get("stijl") if b.get("stijl") in ("tegel", "los", "roze") else "tegel"
-        breed = b.get("breedte") if b.get("breedte") in ("vol", "half", "scherm", "smal") else "half"
-        if breed == "half":
-            open_half += 1
-            nxt_b = blokken[n + 1] if n + 1 < len(blokken) else None
-            if open_half % 2 == 1 and (nxt_b is None or nxt_b.get("breedte") == "vol"):
-                breed = "vol"          # een halve zonder partner wordt breed
-        else:
-            open_half = 0
+        breed = soorten[n] if soorten[n] in ("scherm", "smal") else {4: "vol", 2: "half", 1: "kwart"}.get(span[n], "half")
+        if soorten[n] in WAARDE and span[n] == 3: breed = "driekwart"
         lazy = "" if n == 0 else ' loading="lazy"'
         extra = [x for x in (b.get("carrousel") or []) if x]
         if extra:
