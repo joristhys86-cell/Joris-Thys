@@ -50,6 +50,11 @@ content:
       - name: cover
         label: Coverbeeld (op home en als kader in Meer werk)
         type: image
+      - name: home_beelden
+        label: "Extra beelden op de homepage (beeld 2, 3, ...)"
+        description: "Om door te bladeren op de homepage, na het coverbeeld. Liefst 5:4, bv. 1500 x 1200 px. Leeg laten = de eerste beelden van de case-pagina."
+        type: image
+        list: true
       - name: beelden
         label: Beelden op de case-pagina
         description: "Per beeld kies je de stijl en de breedte. Sleep om de volgorde te wijzigen."

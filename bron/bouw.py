@@ -337,8 +337,12 @@ for oud in ("illustratie", "grafisch", "infographics"):
 # ---------------------------------------------------------------- home
 def case_kaart(c):
     s = c["slug"]
-    imgs = ([c["cover"]] if c["cover"] else []) + [u for u in c["beelden"] if u != c["cover"]]
-    imgs = imgs[:3]
+    eigen = [x for x in (c.get("home_beelden") or []) if x]
+    if eigen:                         # eigen beelden voor de homepage (CMS), na de cover
+        imgs = ([c["cover"]] if c["cover"] else []) + eigen
+    else:                             # anders: cover + de eerste beelden van de case-pagina
+        imgs = ([c["cover"]] if c["cover"] else []) + [u for u in c["beelden"] if u != c["cover"]]
+        imgs = imgs[:3]
     slides = "\n".join(f'        <div class="cslide"><img loading="lazy" src="{img(u, 0)}" alt="{E(c["titel"])}, beeld {i + 1}"></div>' for i, u in enumerate(imgs))
     ctrl = ""
     if len(imgs) > 1:
