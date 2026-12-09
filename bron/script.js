@@ -132,7 +132,7 @@
   var box = document.querySelector('.lightbox');
   if (!box) return;
   var big = box.querySelector('img');
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.gallery img, .cb-beelden img, .print:not([hidden]):not(.tegel) img'));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.gallery img, .cb-beelden figure:not(.b-car) img, .print:not([hidden]):not(.tegel) img'));
   var i = 0;
   function show(n) { i = (n + imgs.length) % imgs.length; big.src = imgs[i].currentSrc || imgs[i].src; }
   function close() { box.hidden = true; big.removeAttribute('src'); }
