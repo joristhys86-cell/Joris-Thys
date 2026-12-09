@@ -236,7 +236,7 @@ for i, c in enumerate(CASES):
         naast = [x for x in (b.get("naast") or []) if x]
         if naast and stijl == "roze":
             reeks = [b["beeld"]] + naast
-            imgs_html = "".join(f'<img loading="lazy" src="{img(x, 1)}" alt="">' for x in reeks)
+            imgs_html = "".join(f'<span class="vlak-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in reeks)
             figs.append(f'  <figure class="b-roze b-{breed} b-meer" style="--n:{len(reeks)}"><div class="vlak-rij">{imgs_html}</div></figure>')
         elif extra:
             reeks = [b["beeld"]] + extra
