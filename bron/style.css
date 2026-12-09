@@ -715,3 +715,5 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   .cb-beelden .b-half, .cb-beelden .b-driekwart { grid-column: 1 / -1; }
   .cb-beelden .b-kwart { grid-column: span 1; }
 }
+.cb-beelden .b-car.b-smal { width: min(100%, 620px); }
+.cb-beelden .b-car.b-smal .carousel { aspect-ratio: 4 / 5; }
