@@ -206,7 +206,7 @@ for i, c in enumerate(CASES):
     figs, open_half = [], 0
     for n, b in enumerate(blokken):
         stijl = b.get("stijl") if b.get("stijl") in ("tegel", "los", "roze") else "tegel"
-        breed = "vol" if b.get("breedte") == "vol" else "half"
+        breed = b.get("breedte") if b.get("breedte") in ("vol", "half", "scherm", "smal") else "half"
         if breed == "half":
             open_half += 1
             nxt_b = blokken[n + 1] if n + 1 < len(blokken) else None
@@ -215,7 +215,15 @@ for i, c in enumerate(CASES):
         else:
             open_half = 0
         lazy = "" if n == 0 else ' loading="lazy"'
-        figs.append(f'  <figure class="b-{stijl} b-{breed}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+        extra = [x for x in (b.get("carrousel") or []) if x]
+        if extra:
+            reeks = [b["beeld"]] + extra
+            slides = "".join(f'<div class="cslide"><img loading="lazy" src="{img(x, 1)}" alt=""></div>' for x in reeks)
+            figs.append(f'  <figure class="b-{stijl} b-{breed} b-car"><div class="carousel"><div class="ctrack">{slides}</div>'
+                        f'<span class="ccount">1 / {len(reeks)}</span>'
+                        f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>')
+        else:
+            figs.append(f'  <figure class="b-{stijl} b-{breed}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
     lead, rest = "", "\n".join(figs)
     body = f"""<section class="case-bento wrap">
   <div class="cb-tekst">

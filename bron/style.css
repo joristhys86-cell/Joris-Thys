@@ -689,3 +689,15 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   .case-bento.wrap, .cb-beelden.wrap, .next.wrap { width: calc(100% - 32px); }
   .cb-tekst { padding: 28px 24px; }
 }
+
+/* ---------- case-pagina: schermvullend, klein en carrousel ---------- */
+.cb-beelden .b-scherm, .cb-beelden .b-smal { grid-column: 1 / -1; }
+.cb-beelden .b-scherm { margin-inline: calc(50% - 50vw); border-radius: 0; }
+.cb-beelden .b-scherm img { height: auto; }
+.cb-beelden .b-smal { justify-self: center; width: min(100%, 760px); margin-block: clamp(24px, 5vw, 80px); }
+.cb-beelden .b-smal img { height: auto; }
+.cb-beelden .b-car { background: none; }
+.cb-beelden .b-car .carousel { border-radius: inherit; aspect-ratio: 3 / 2; }
+.cb-beelden .b-car.b-half .carousel { aspect-ratio: 4 / 5; }
+.cb-beelden .b-car.b-scherm .carousel { aspect-ratio: 16 / 9; border-radius: 0; }
+.cb-beelden .b-car .cslide img { height: 100%; }

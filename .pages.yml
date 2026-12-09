@@ -66,6 +66,13 @@ content:
               values:
                 - { value: vol, label: "Volle breedte" }
                 - { value: half, label: "Halve breedte (twee naast elkaar)" }
+                - { value: scherm, label: "Schermvullend (van rand tot rand)" }
+                - { value: smal, label: "Klein, met veel wit errond" }
+          - name: carrousel
+            label: Extra beelden (carrousel)
+            description: "Voeg hier beelden toe om van dit vak een carrousel te maken: het beeld hierboven komt eerst, daarna deze."
+            type: image
+            list: true
       - name: volgorde
         label: Volgorde (1 = eerst)
         type: number
