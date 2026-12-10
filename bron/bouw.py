@@ -434,7 +434,7 @@ home = f"""<div class="intro">
 <section id="werk" class="werk wrap">
   <h2 class="visueel-verborgen">Werk</h2>
   <div class="cases">
-{chr(10).join(case_kaart(c) for c in CASES if c.get("op_home"))}
+{chr(10).join(case_kaart(c) for c in [c for c in CASES if c.get("op_home")][:4])}
   </div>
 </section>
 

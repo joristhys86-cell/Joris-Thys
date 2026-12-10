@@ -95,7 +95,7 @@ content:
       - name: volgorde
         label: Volgorde (1 = eerst)
         type: number
-      - { name: op_home, label: Toon bij Werk op de homepagina, type: boolean }
+      - { name: op_home, label: "Toon bij Werk op de homepagina (maximaal 4: de eerste volgens de volgorde)", type: boolean }
       - { name: full_case, label: Toon bij Full cases op Meer werk, type: boolean }
       - { name: in_de_kijker, label: In de kijker op de homepagina (groot groen vlak), type: boolean }
 
