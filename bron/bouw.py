@@ -335,6 +335,12 @@ for oud in ("illustratie", "grafisch", "infographics"):
 
 
 # ---------------------------------------------------------------- home
+try:
+    WERK_AANTAL = int(HOME.get("werk_aantal") or 4)
+except (TypeError, ValueError):
+    WERK_AANTAL = 4
+if WERK_AANTAL not in (2, 4, 6): WERK_AANTAL = 4
+
 def case_kaart(c):
     s = c["slug"]
     eigen = [x for x in (c.get("home_beelden") or []) if x]
@@ -434,7 +440,7 @@ home = f"""<div class="intro">
 <section id="werk" class="werk wrap">
   <h2 class="visueel-verborgen">Werk</h2>
   <div class="cases">
-{chr(10).join(case_kaart(c) for c in [c for c in CASES if c.get("op_home")][:4])}
+{chr(10).join(case_kaart(c) for c in [c for c in CASES if c.get("op_home")][:WERK_AANTAL])}
   </div>
 </section>
 
