@@ -8,7 +8,10 @@
     "Vormgeving"
   ],
   "uitleg": "Het pad naar het geluk verloopt niet zonder hindernissen of obstakels, maar de reis is meer dan de moeite waard.\n\nGepubliceerd bij Uitgeverij De Eenhoorn.",
-  "credits": [],
+  "uitgeverij": "Uitgeverij De Eenhoorn",
+  "tekst": "Joris Thys",
+  "illustratie": "Joris Thys",
+  "vormgeving": "Joris Thys",
   "cover": "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
   "beelden": [
     {
@@ -52,14 +55,8 @@
       "breedte": "half"
     }
   ],
-  "volgorde": 6,
+  "volgorde": 4,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false,
-  "uitgeverij": "Uitgeverij De Eenhoorn",
-  "tekst": "Joris Thys",
-  "illustratie": "Joris Thys",
-  "vormgeving": "Joris Thys",
-  "klant": "",
-  "samenwerking": ""
+  "in_de_kijker": false
 }
