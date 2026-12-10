@@ -1,13 +1,19 @@
 {
   "titel": "REFIND",
   "slug": "refind",
-  "ondertitel": "Branding",
+  "ondertitel": "Stories Revived",
   "tags": [
-    "Branding"
+    "Branding",
+    "Vormgeving"
   ],
-  "uitleg": "In 2025 opende REFIND zijn deuren op de Vrijdagsmarkt in Gent. Samen met 3-4-3 hielp ik mee aan de uitwerking van de branding voor dit nieuwe circulaire modeconcept dat pre-owned kostuums een tweede leven geeft!",
-  "credits": [],
+  "uitleg": "In 2025 opende REFIND zijn deuren op de Vrijdagsmarkt in Gent. Samen met Jeroen Migneaux van 3-4-3 hielp ik mee aan de uitwerking van de branding voor dit nieuwe circulaire modeconcept dat pre-owned kostuums een tweede leven geeft!",
+  "klant": "REFIND",
+  "samenwerking": "www.3-4-3.be",
   "cover": "/images/refind/refind-socials-insta-1.jpg",
+  "home_beelden": [
+    "/images/refind/winkel.png",
+    "/images/refind/bendito-mockup-lb25-w08-le-label-small.png"
+  ],
   "beelden": [
     {
       "beeld": "/images/refind/winkel.png",
@@ -49,14 +55,8 @@
       "breedte": "smal"
     }
   ],
-  "volgorde": 7,
+  "volgorde": 2,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false,
-  "klant": "REFIND",
-  "uitgeverij": "",
-  "tekst": "",
-  "illustratie": "",
-  "vormgeving": "",
-  "samenwerking": "3-4-3"
+  "in_de_kijker": false
 }
