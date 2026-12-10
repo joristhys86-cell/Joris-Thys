@@ -7,8 +7,11 @@
     "Vormgeving"
   ],
   "uitleg": "De volledige branding voor Athena Uitgevers, een nieuwe uitgeverij voor studenten en professionals.",
-  "credits": [],
   "cover": "/images/athena-uitgevers/inleiding.png",
+  "home_beelden": [
+    "/images/athena-uitgevers/au-cursus.png",
+    "/images/athena-uitgevers/athena-uitgevers-branding22.png"
+  ],
   "beelden": [
     {
       "beeld": "/images/athena-uitgevers/inleiding.png",
@@ -66,14 +69,8 @@
       "breedte": "half"
     }
   ],
-  "volgorde": 8,
+  "volgorde": 3,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false,
-  "klant": "",
-  "uitgeverij": "",
-  "tekst": "",
-  "illustratie": "",
-  "vormgeving": "",
-  "samenwerking": ""
+  "in_de_kijker": false
 }
