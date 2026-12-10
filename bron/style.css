@@ -255,7 +255,7 @@ nav a:hover { color: var(--orange); }
 
 /* bewegende klantenband */
 .merken { grid-area: band; position: relative; z-index: 1; background: var(--c-band); border-radius: var(--ri); overflow: hidden; display: flex; align-items: center; }
-.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee { display: flex; width: max-content; animation: marquee 30s linear infinite; }
 .merken:hover .marquee { animation-play-state: paused; }
 .merken ul { flex: none; list-style: none; display: flex; align-items: center; gap: 64px; margin: 0; padding: 0 32px; }
 .merken li { flex: none; display: flex; align-items: center; height: 44px; font: 700 clamp(18px, 1.7vw, 24px)/1 var(--display); letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
