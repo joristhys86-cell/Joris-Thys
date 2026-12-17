@@ -767,3 +767,11 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 @media (max-width: 900px) { .case-bento { grid-template-columns: 1fr; } }
 .cb-info { align-self: start; padding-bottom: 104px; }   /* grijs vak niet uitrekken: zo hoog als de inhoud (+ plaats voor Terug) */
 @media (max-width: 900px) { .cb-info { padding-bottom: clamp(28px, 3.5vw, 48px); } }
+/* gsm: lange titels passen in het kader, en het grijze vak is hoog genoeg voor de Terug-uitsparing */
+.cb-tekst h1 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 600px) {
+  .cb-tekst h1 { font-size: clamp(28px, 8.2vw, 40px); }
+}
+@media (max-width: 900px) {
+  .cb-info { min-height: calc(var(--th, 128px) + var(--ng) + var(--ir) + 24px); padding-right: 150px; }
+}
