@@ -295,11 +295,9 @@ def tegel(c):
 
 def raster():
     out = ['<div class="prints">']
-    covers = {c["cover"] for c in FULL}
-    items = [b for b in MW.get("beelden", []) if b.get("beeld") and b["beeld"] not in covers]
+    # geen verwijs-tegels naar full cases meer in het raster: die staan al in het lijstje Full cases
+    items = [b for b in MW.get("beelden", []) if b.get("beeld")]
     for i, b in enumerate(items):
-        if i % 9 == 2 and i // 9 < len(TEGELS):
-            out.append(tegel(TEGELS[i // 9]))
         tag = b.get("tag") or "illustratie"
         vorm = b.get("vorm") or ("groot" if b.get("groot") else "vierkant")
         size = (f" {vorm}" if vorm in ("groot", "liggend", "staand") else "") + (" los" if b.get("stijl") == "los" else "")
