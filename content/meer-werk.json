@@ -1,17 +1,17 @@
 {
   "beelden": [
     {
-      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
-      "titel": "Koers mascotte",
-      "tag": "illustratie",
-      "vorm": "groot",
-      "stijl": "tegel"
-    },
-    {
       "beeld": "/images/AW_BusinessCard.png",
       "titel": "Athena Uitgevers",
       "tag": "branding",
       "vorm": "staand",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
+      "titel": "Koers mascotte",
+      "tag": "illustratie",
+      "vorm": "groot",
       "stijl": "tegel"
     },
     {
@@ -51,7 +51,14 @@
     },
     {
       "beeld": "/images/KANTL_DeLeeuwVanVlaanderen_SOCIALS_INSTA.jpg",
-      "titel": "KANTL ",
+      "titel": "KANTL - De literaire canon in de klas",
+      "tag": "illustratie",
+      "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "video": "/images/JURY_EXPO_001.mp4",
+      "titel": "Jury Expo - Arteveldehogeschool",
       "vorm": "vierkant",
       "stijl": "tegel"
     }
