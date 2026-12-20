@@ -85,6 +85,15 @@
       "stijl": "tegel"
     },
     {
+      "beeld": "/images/VillaVerbeelding.png",
+      "titel": "VillaVerbeelding - Monsters",
+      "tag": [
+        "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
       "beeld": "/images/INSTA_WildvanWater_001.png",
       "titel": "Wild van water - Boek",
       "tag": [
@@ -100,15 +109,6 @@
       "tag": [
         "illustratie",
         "branding"
-      ],
-      "vorm": "vierkant",
-      "stijl": "tegel"
-    },
-    {
-      "beeld": "/images/VillaVerbeelding.png",
-      "titel": "VillaVerbeelding - Monsters",
-      "tag": [
-        "illustratie"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
