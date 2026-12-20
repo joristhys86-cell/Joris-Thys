@@ -8,17 +8,17 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
-      "titel": "Koers mascotte",
-      "tag": "illustratie",
-      "vorm": "groot",
-      "stijl": "tegel"
-    },
-    {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-005-home.png",
       "titel": "Jeugdboekenmaand 2026",
       "tag": "illustratie",
       "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
+      "titel": "Koers mascotte",
+      "tag": "illustratie",
+      "vorm": "groot",
       "stijl": "tegel"
     },
     {
