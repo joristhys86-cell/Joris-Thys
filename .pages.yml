@@ -112,6 +112,10 @@ content:
         list: true
         fields:
           - { name: beeld, label: Beeld, type: image }
+          - name: video
+            label: Video (optioneel, mp4)
+            description: "Speelt in een lus zonder geluid in plaats van het beeld. Het beeld hierboven blijft nodig: het verschijnt zolang de video laadt. Hou de video kort en klein (bv. max. 10 seconden, max. 8 MB)."
+            type: file
           - { name: titel, label: Titel (zichtbaar als je erover gaat), type: string }
           - name: tag
             label: Tag

@@ -304,7 +304,12 @@ def raster():
         size = (f" {vorm}" if vorm in ("groot", "liggend", "staand") else "") + (" los" if b.get("stijl") == "los" else "")
         titel = b.get("titel") or ""
         cap = (f"<strong>{E(titel)}</strong>" if titel else "") + f'<span class="tag tag-{tag}">{E(TAG_NAAM.get(tag, tag))}</span>'
-        out.append(f'  <figure class="print{size}" data-groups="{tag}"><img loading="lazy" src="{img(b["beeld"], 1)}" alt="{E(titel)}"><figcaption>{cap}</figcaption></figure>')
+        if b.get("video"):
+            media = (f'<video src="{img(b["video"], 1)}" poster="{img(b["beeld"], 1)}" autoplay muted loop playsinline preload="metadata" '
+                     f'aria-label="{E(titel)}"></video>')
+        else:
+            media = f'<img loading="lazy" src="{img(b["beeld"], 1)}" alt="{E(titel)}">'
+        out.append(f'  <figure class="print{size}" data-groups="{tag}">{media}<figcaption>{cap}</figcaption></figure>')
     out.append("</div>")
     return "\n".join(out)
 
