@@ -10,25 +10,27 @@
     {
       "beeld": "/images/AW_BusinessCard.png",
       "titel": "Athena Uitgevers",
-      "tag": "grafisch",
+      "tag": "branding",
       "vorm": "staand",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-005-home.png",
-      "titel": "Jeugdboekenmaand",
+      "titel": "Jeugdboekenmaand 2026",
       "tag": "illustratie",
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
-      "titel": "Zebra",
+      "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
+      "titel": "Infographic Kruibeke",
       "tag": "illustratie",
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
-      "titel": "Adelaar",
+      "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
+      "titel": "Infographic Lhoist",
       "tag": "illustratie",
       "vorm": "groot",
       "stijl": "tegel"
