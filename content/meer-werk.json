@@ -46,6 +46,12 @@
       "beeld": "/images/REFIND_Hangtag.png",
       "titel": "Hangtag REFIND",
       "tag": "branding",
+      "vorm": "staand",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/KANTL_DeLeeuwVanVlaanderen_SOCIALS_INSTA.jpg",
+      "titel": "KANTL ",
       "vorm": "vierkant",
       "stijl": "tegel"
     }
