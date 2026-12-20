@@ -103,6 +103,15 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/VillaVerbeelding.png",
+      "titel": "VillaVerbeelding - Monsters",
+      "tag": [
+        "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
