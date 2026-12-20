@@ -10,12 +10,11 @@
   "cover": "/images/Cover_EOS.png",
   "beelden": [
     {
-      "beeld": "/images/eos/foto-002-vogel.png",
+      "beeld": "/images/spread1.png",
       "stijl": "tegel",
       "breedte": "vol"
     },
     {
-      "beeld": "/images/eos/384ad937-5483-48b3-b8a2-0d85ce4a4dc8.png",
       "stijl": "tegel",
       "breedte": "half"
     },
