@@ -1,94 +1,95 @@
 {
   "beelden": [
     {
-      "beeld": "/images/vos-en-de-zon-op-de-kast/vos-en-de-zon-op-de-kast-creche-001.jpeg",
-      "titel": "Vos en de zon op de kast",
-      "tag": "illustratie",
-      "vorm": "vierkant"
-    },
-    {
-      "beeld": "/images/illustratie/monster-7.png",
-      "titel": "Monster",
-      "tag": "illustratie",
-      "vorm": "vierkant"
-    },
-    {
       "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
       "titel": "Koers presentatie",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "groot",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/grafisch/linkedin1.jpg",
       "titel": "Zonder titel",
       "tag": "grafisch",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-005-home.png",
       "titel": "Jeugdboekenmaand",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/illustratie/zebra-www2.png",
       "titel": "Zebra",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/infographics/1-adelaar-transparante-achtergrond.png",
       "titel": "Adelaar",
       "tag": "illustratie",
-      "vorm": "groot"
+      "vorm": "groot",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/grafisch/ei.png",
       "titel": "Ei",
       "tag": "grafisch",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-004.png",
       "titel": "Jeugdboekenmaand",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/illustratie/book-template-dummy.png",
       "titel": "Book template dummy",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/infographics/4-leeuw-kleur.png",
       "titel": "Leeuw",
       "tag": "illustratie",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/grafisch/covers-kleur.png",
       "titel": "Covers",
       "tag": "grafisch",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/refind/winkel.png",
       "titel": "REFIND",
       "tag": "branding",
-      "vorm": "groot"
+      "vorm": "groot",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/refind/hangtag-small.png",
       "titel": "REFIND",
       "tag": "branding",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     },
     {
       "beeld": "/images/refind/refind-insta.png",
       "titel": "REFIND",
       "tag": "branding",
-      "vorm": "vierkant"
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
