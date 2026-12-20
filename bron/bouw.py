@@ -296,7 +296,7 @@ def tegel(c):
 def raster():
     out = ['<div class="prints">']
     # geen verwijs-tegels naar full cases meer in het raster: die staan al in het lijstje Full cases
-    items = [b for b in MW.get("beelden", []) if b.get("beeld")]
+    items = [b for b in MW.get("beelden", []) if b.get("beeld") or b.get("video")]
     for i, b in enumerate(items):
         tag = b.get("tag") or "illustratie"
         vorm = b.get("vorm") or ("groot" if b.get("groot") else "vierkant")
@@ -304,7 +304,8 @@ def raster():
         titel = b.get("titel") or ""
         cap = (f"<strong>{E(titel)}</strong>" if titel else "") + f'<span class="tag tag-{tag}">{E(TAG_NAAM.get(tag, tag))}</span>'
         if b.get("video"):
-            media = (f'<video src="{img(b["video"], 1)}" poster="{img(b["beeld"], 1)}" autoplay muted loop playsinline preload="metadata" '
+            poster = f' poster="{img(b["beeld"], 1)}"' if b.get("beeld") else ""
+            media = (f'<video src="{img(b["video"], 1)}"{poster} autoplay muted loop playsinline preload="metadata" '
                      f'aria-label="{E(titel)}"></video>')
         else:
             media = f'<img loading="lazy" src="{img(b["beeld"], 1)}" alt="{E(titel)}">'
@@ -317,7 +318,7 @@ lijst = "".join(f'  <li><a href="../{c["slug"]}/index.html"><span class="nr">{n}
                 for n, c in enumerate(FULL, 1))
 kader = f"""<div class="cases-kader">
 <h2 class="ck-titel">Full cases</h2>
-<ol class="cases-lijst">
+<ol class="cases-lijst" style="--r3:{-(-len(FULL) // 3)};--r2:{-(-len(FULL) // 2)}">
 {lijst}</ol>
 </div>""" if FULL else ""
 write("werk/index.html", page("Al het werk", f"""<section class="wrap archief">
