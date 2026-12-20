@@ -298,11 +298,14 @@ def raster():
     # geen verwijs-tegels naar full cases meer in het raster: die staan al in het lijstje Full cases
     items = [b for b in MW.get("beelden", []) if b.get("beeld") or b.get("video")]
     for i, b in enumerate(items):
-        tag = b.get("tag") or "illustratie"
+        tags = b.get("tag") or ["illustratie"]
+        if isinstance(tags, str): tags = [tags]          # oude tegels: één tag
+        tags = [t for t in tags if t] or ["illustratie"]
+        tag = " ".join(tags)
         vorm = b.get("vorm") or ("groot" if b.get("groot") else "vierkant")
         size = (f" {vorm}" if vorm in ("groot", "liggend", "staand") else "") + (" los" if b.get("stijl") == "los" else "")
         titel = b.get("titel") or ""
-        cap = (f"<strong>{E(titel)}</strong>" if titel else "") + f'<span class="tag tag-{tag}">{E(TAG_NAAM.get(tag, tag))}</span>'
+        cap = (f"<strong>{E(titel)}</strong>" if titel else "") + '<span class="tag-rij">' + "".join(f'<span class="tag tag-{t}">{E(TAG_NAAM.get(t, t))}</span>' for t in tags) + '</span>'
         if b.get("video"):
             poster = f' poster="{img(b["beeld"], 1)}"' if b.get("beeld") else ""
             media = (f'<video src="{img(b["video"], 1)}"{poster} autoplay muted loop playsinline preload="metadata" '

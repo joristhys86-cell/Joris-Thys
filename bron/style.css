@@ -781,3 +781,4 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cases-lijst { grid-auto-flow: column; grid-template-rows: repeat(var(--r3, 3), auto); }
 @media (max-width: 900px) { .cases-lijst { grid-template-rows: repeat(var(--r2, 3), auto); } }
 @media (max-width: 600px) { .cases-lijst { grid-auto-flow: row; grid-template-rows: none; } }
+.print .tag-rij { display: flex; flex-wrap: wrap; gap: 6px; }
