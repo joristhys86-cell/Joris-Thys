@@ -281,6 +281,7 @@ for i, c in enumerate(CASES):
 # ---------------------------------------------------------------- Meer werk
 TAG_NAAM = {"illustratie": "Illustratie", "grafisch": "Grafisch ontwerp", "branding": "Branding", "workshop": "Workshop"}
 FULL = [c for c in CASES if c.get("full_case")]
+TEGELS = [c for c in FULL if not c.get("in_de_kijker")]   # het boek in de kijker staat al groot op home: geen extra tegel
 
 
 def tegel(c):
@@ -297,8 +298,8 @@ def raster():
     covers = {c["cover"] for c in FULL}
     items = [b for b in MW.get("beelden", []) if b.get("beeld") and b["beeld"] not in covers]
     for i, b in enumerate(items):
-        if i % 9 == 2 and i // 9 < len(FULL):
-            out.append(tegel(FULL[i // 9]))
+        if i % 9 == 2 and i // 9 < len(TEGELS):
+            out.append(tegel(TEGELS[i // 9]))
         tag = b.get("tag") or "illustratie"
         vorm = b.get("vorm") or ("groot" if b.get("groot") else "vierkant")
         size = (f" {vorm}" if vorm in ("groot", "liggend", "staand") else "") + (" los" if b.get("stijl") == "los" else "")
