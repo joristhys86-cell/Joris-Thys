@@ -3,68 +3,104 @@
     {
       "beeld": "/images/AW_BusinessCard.png",
       "titel": "Athena Uitgevers",
-      "tag": "branding",
+      "tag": [
+        "branding"
+      ],
       "vorm": "staand",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-005-home.png",
       "titel": "Jeugdboekenmaand 2026",
-      "tag": "illustratie",
+      "tag": [
+        "illustratie"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
       "titel": "Koers mascotte",
-      "tag": "illustratie",
+      "tag": [
+        "illustratie"
+      ],
       "vorm": "groot",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
       "titel": "Infographic Kruibeke",
-      "tag": "illustratie",
+      "tag": [
+        "illustratie"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
       "titel": "Infographic Lhoist",
-      "tag": "illustratie",
+      "tag": [
+        "illustratie",
+        "grafisch"
+      ],
       "vorm": "groot",
       "stijl": "tegel"
     },
     {
       "video": "/images/AU_INSTA0.mp4",
       "titel": "Athena Uitgevers Logo",
-      "tag": "branding",
+      "tag": [
+        "branding",
+        "grafisch"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/REFIND_Hangtag.png",
       "titel": "Hangtag REFIND",
-      "tag": "branding",
+      "tag": [
+        "branding",
+        "grafisch"
+      ],
       "vorm": "staand",
       "stijl": "tegel"
     },
     {
       "beeld": "/images/KANTL_DeLeeuwVanVlaanderen_SOCIALS_INSTA.jpg",
       "titel": "KANTL - De literaire canon in de klas",
-      "tag": "illustratie",
+      "tag": [
+        "illustratie"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
       "video": "/images/JURY_EXPO_001.mp4",
       "titel": "Jury Expo - Arteveldehogeschool",
+      "tag": [
+        "grafisch"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     },
     {
-      "titel": "Wild van Water - Boek",
-      "tag": "grafisch",
+      "beeld": "/images/INSTA_WildvanWater_001.png",
+      "titel": "Wild van water - Boek",
+      "tag": [
+        "grafisch",
+        "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "video": "/images/BRANDING_LUISTERBOS_1.mp4",
+      "titel": "Luisterbos ",
+      "tag": [
+        "illustratie",
+        "branding"
+      ],
       "vorm": "vierkant",
       "stijl": "tegel"
     }
