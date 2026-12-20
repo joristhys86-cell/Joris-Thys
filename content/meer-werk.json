@@ -41,6 +41,13 @@
       "tag": "branding",
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/REFIND_Hangtag.png",
+      "titel": "Hangtag REFIND",
+      "tag": "branding",
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
