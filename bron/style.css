@@ -783,3 +783,11 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 @media (max-width: 600px) { .cases-lijst { grid-auto-flow: row; grid-template-rows: none; } }
 .print .tag-rij { display: flex; flex-wrap: wrap; gap: 6px; }
 .jt-pet { transition: opacity .28s; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+/* filters: duidelijke pilletjes; op de gsm één rij die je opzij veegt */
+.chip { background: var(--soft); }
+.chip:hover:not(.is-on) { background: #e6e4df; }
+@media (max-width: 600px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; font-size: 14px; min-height: 38px; padding: 0 15px; white-space: nowrap; }
+}
