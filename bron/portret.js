@@ -54,6 +54,16 @@
   const eigenMode = hemden.length > 0;
   fig.classList.toggle('jt-met-eigen', eigenMode);
 
+  /* ---------- petten (optioneel): wisselen mee met het hemd ---------- */
+  const petten = D.petten || [], pet = $('.jt-pet');
+  petten.forEach(u => { const i = new Image(); i.src = u; });
+  function zetPet(first) {
+    if (!pet || !petten.length) return;
+    const u = petten[n % petten.length];
+    if (first) { pet.style.backgroundImage = `url("${u}")`; return; }
+    pet.style.opacity = 0;
+    setTimeout(() => { pet.style.backgroundImage = `url("${u}")`; pet.style.opacity = 1; }, 280);
+  }
   let n = 0, kick = 0; const cache = {};
   function toon(first) {
     let bg, show;
@@ -74,9 +84,9 @@
     fig.style.backgroundColor = bg;
     first ? show() : setTimeout(show, 280);
   }
-  toon(true);
+  toon(true); zetPet(true);
   knop.addEventListener('click', () => {
-    n++; toon(); kick = 1;
+    n++; toon(); zetPet(); kick = 1;
     knop.classList.remove('draai', 'wiebel'); void knop.offsetWidth; knop.classList.add('draai');
   });
   fig.addEventListener('click', e => { if (!e.target.closest('button, a')) knop.click(); });   // klik op de tegel = ander hemd

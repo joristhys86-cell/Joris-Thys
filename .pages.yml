@@ -231,6 +231,13 @@ content:
         fields:
           - { name: beeld, label: Hemd (transparante PNG), type: image }
           - { name: achtergrond, label: "Achtergrondkleur (bv. #2F5C4E)", type: string }
+      - name: petten
+        label: Petten (optioneel)
+        description: "Elke pet is een transparante PNG op het volle canvas (1488 × 1782 px), net als de hemden. Bij elke klik komt naast een nieuw hemd ook de volgende pet. Wil je soms geen pet, voeg dan een lege (volledig transparante) PNG toe."
+        type: object
+        list: true
+        fields:
+          - { name: beeld, label: Pet (transparante PNG), type: image }
       - name: hoofd
         label: Hoofd (transparante PNG, 1488 × 1782 px)
         description: Leeg laten = het huidige potloodportret.
