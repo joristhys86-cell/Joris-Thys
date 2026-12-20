@@ -94,16 +94,6 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/INSTA_WildvanWater_001.png",
-      "titel": "Wild van water - Boek",
-      "tag": [
-        "grafisch",
-        "illustratie"
-      ],
-      "vorm": "vierkant",
-      "stijl": "tegel"
-    },
-    {
       "video": "/images/BRANDING_LUISTERBOS_1.mp4",
       "titel": "Luisterbos ",
       "tag": [
@@ -120,6 +110,16 @@
         "illustratie"
       ],
       "vorm": "groot",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/INSTA_WildvanWater_001.png",
+      "titel": "Wild van water - Boek",
+      "tag": [
+        "grafisch",
+        "illustratie"
+      ],
+      "vorm": "vierkant",
       "stijl": "tegel"
     }
   ]
