@@ -192,7 +192,8 @@ def groups(tags):
     return " ".join(g for g, ok in (("illustratie", "Illustratie" in t),
                                     ("grafisch", bool(t & {"Vormgeving", "Grafisch ontwerp"})),
                                     ("branding", "Branding" in t),
-                                    ("workshop", "Workshop" in t)) if ok)
+                                    ("workshop", "Workshop" in t),
+                                    ("infographics", "Infographics" in t)) if ok)
 
 
 # ---------------------------------------------------------------- case-pagina's
@@ -279,7 +280,7 @@ for i, c in enumerate(CASES):
 
 
 # ---------------------------------------------------------------- Meer werk
-TAG_NAAM = {"illustratie": "Illustratie", "grafisch": "Grafisch ontwerp", "branding": "Branding", "workshop": "Workshop"}
+TAG_NAAM = {"illustratie": "Illustratie", "grafisch": "Grafisch ontwerp", "branding": "Branding", "workshop": "Workshop", "infographics": "Infographics"}
 FULL = [c for c in CASES if c.get("full_case")]
 TEGELS = [c for c in FULL if not c.get("in_de_kijker")]   # het boek in de kijker staat al groot op home: geen extra tegel
 
@@ -332,6 +333,7 @@ write("werk/index.html", page("Al het werk", f"""<section class="wrap archief">
   <button class="chip" data-filter="grafisch">Grafisch ontwerp</button>
   <button class="chip" data-filter="branding">Branding</button>
   <button class="chip" data-filter="workshop">Workshop</button>
+  <button class="chip" data-filter="infographics">Infographics</button>
 </div>
 {raster()}
 <p class="leeg-filter" hidden>Hier komt binnenkort werk.</p>
