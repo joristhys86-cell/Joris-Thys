@@ -3,12 +3,12 @@
   "knop_tekst": "Verander hemd",
   "petten": [
     {
-      "beeld": "/images/portret/foto/pet.webp"
+      "beeld": "/images/portret/foto/v2-pet.webp"
     }
   ],
   "hoofd": "/images/HOOFD.png",
   "silhouet": "/images/SILHOUET.png",
-  "tshirt": "/images/portret/foto/t-shirt.webp",
-  "hemd_vorm": "/images/portret/foto/hemd-vorm.webp",
-  "krabbels": "/images/portret/foto/krabbels.webp"
+  "tshirt": "/images/portret/foto/v2-t-shirt.webp",
+  "hemd_vorm": "/images/portret/foto/v2-hemd-vorm.webp",
+  "krabbels": "/images/portret/foto/v2-krabbels.webp"
 }
