@@ -19,10 +19,10 @@ from PIL import Image, ImageFilter, ImageChops
 import numpy as np
 
 W, H = 1000, 1198
-K = 0.88
+K = 1.0
 DW, DH = int(W * K), int(H * K)
 # links en onder een beetje over de rand, zodat er (ook bij het meebewegen) nooit een randje achtergrond tussen hemd en kader komt
-OX, OY = -30, H - DH + 90
+OX, OY = -40, H - DH + 150
 
 
 def _open(pad):
