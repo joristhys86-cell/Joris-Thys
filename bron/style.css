@@ -791,3 +791,16 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   .filters::-webkit-scrollbar { display: none; }
   .chip { flex: none; font-size: 14px; min-height: 38px; padding: 0 15px; white-space: nowrap; }
 }
+/* ---------- zachter: 'Volg mijn werk' en footer ---------- */
+.o-volg { background: var(--c-bar); color: var(--ink); }
+.o-icons a { background: #fff; color: var(--ink); }
+.o-icons a:hover { background: var(--ink); color: #fff; }
+.dans i:nth-child(n) { --kl: var(--c-accent); }
+@keyframes dans { 0% { transform: none; color: var(--ink); } 40% { transform: translateY(-9px) rotate(-6deg); color: var(--kl); } 70% { color: var(--kl); } 100% { transform: none; color: var(--ink); } }
+.spat { color: var(--c-accent) !important; }
+.foot { background: var(--soft); color: var(--ink); }
+.foot-big { font-size: clamp(24px, 2.6vw, 38px); margin-bottom: 40px; max-width: 18ch; }
+.foot-big a { color: var(--c-accent); }
+.foot-row { opacity: .75; font-family: var(--display); font-size: 14px; }
+.foot-row a:hover { color: var(--c-accent); }
+.foot { padding-top: clamp(40px, 5vw, 64px); }
