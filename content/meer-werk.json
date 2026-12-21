@@ -151,6 +151,15 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Screenshot_20240315-133030_Gallery.jpg",
+      "titel": "Workshop - Arhus",
+      "tag": [
+        "workshop"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
