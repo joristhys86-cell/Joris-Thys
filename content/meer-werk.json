@@ -160,6 +160,16 @@
       ],
       "vorm": "groot",
       "stijl": "tegel"
+    },
+    {
+      "video": "/images/Logo_Reveal.mp4",
+      "titel": "Braai",
+      "tag": [
+        "branding",
+        "grafisch"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
