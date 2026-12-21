@@ -134,16 +134,6 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/Galerie_05.jpg",
-      "titel": "Galerie Magiek",
-      "tag": [
-        "grafisch",
-        "branding"
-      ],
-      "vorm": "liggend",
-      "stijl": "tegel"
-    },
-    {
       "beeld": "/images/Show1.png",
       "titel": "Troep - Tentoonstelling & Workshop",
       "tag": [
@@ -159,6 +149,16 @@
         "workshop"
       ],
       "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Galerie_05.jpg",
+      "titel": "Galerie Magiek",
+      "tag": [
+        "grafisch",
+        "branding"
+      ],
+      "vorm": "groot",
       "stijl": "tegel"
     }
   ]
