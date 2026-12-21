@@ -31,7 +31,8 @@
       "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
       "titel": "Infographic Kruibeke",
       "tag": [
-        "illustratie"
+        "illustratie",
+        "infographics"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
@@ -41,7 +42,8 @@
       "titel": "Infographic Lhoist",
       "tag": [
         "illustratie",
-        "grafisch"
+        "grafisch",
+        "infographics"
       ],
       "vorm": "groot",
       "stijl": "tegel"
@@ -139,6 +141,15 @@
         "branding"
       ],
       "vorm": "liggend",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Show1.png",
+      "titel": "Troep - Tentoonstelling & Workshop",
+      "tag": [
+        "workshop"
+      ],
+      "vorm": "vierkant",
       "stijl": "tegel"
     }
   ]
