@@ -225,15 +225,15 @@ content:
         type: boolean
       - { name: knop_tekst, label: Tekst op het ronde knopje, type: string }
       - name: laag_basis
-        label: "1. Basis (gezicht, handen, tafel...)"
+        label: "1. Basis (gezicht, pet, t-shirt, handen, tafel, boek...)"
         description: "Transparante PNG op de basisfoto (1488 × 1782 px). Blijft zoals je hem maakt en ligt bovenop. Wat niet van patroon mag veranderen (bv. een boek), zet je hier."
         type: image
       - name: laag_shirt
-        label: "2. Shirt (t-shirt in de hals)"
+        label: "2. Shirt (optioneel, leeg laten als het t-shirt al in Basis zit)"
         description: "Transparante PNG, 1488 × 1782 px."
         type: image
       - name: laag_hemd
-        label: "3. Hemd (en pet)"
+        label: "3. Hemd (alleen het hemd)"
         description: "Transparante PNG, 1488 × 1782 px. Hierin komen de patronen; de plooien blijven zichtbaar. Een rode/roze pet blijft vanzelf in zijn eigen kleur."
         type: image
       - name: hemden
