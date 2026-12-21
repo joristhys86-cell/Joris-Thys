@@ -198,6 +198,15 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Waarom_5.png",
+      "titel": "Waarom een bos geen ramen heeft",
+      "tag": [
+        "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
