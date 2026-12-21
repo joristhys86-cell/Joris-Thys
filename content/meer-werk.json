@@ -19,8 +19,8 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
-      "titel": "Koers mascotte",
+      "beeld": "/images/KOERS_Presentatie_SOCIALS4.jpg",
+      "titel": "KOERS - Mascotte",
       "tag": [
         "illustratie"
       ],
@@ -186,6 +186,15 @@
       "tag": [
         "illustratie",
         "grafisch"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/infographics/koers-presentatie-socials-linkedin1.jpg",
+      "titel": "Koers mascotte",
+      "tag": [
+        "illustratie"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
