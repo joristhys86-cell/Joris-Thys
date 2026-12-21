@@ -72,8 +72,16 @@
       bg = h.achtergrond || GROEN;
       show = () => { eigen.style.backgroundImage = `url("${h.beeld}")`; eigen.style.opacity = 1; };
       if (!first) eigen.style.opacity = 0;
+    } else if (D.eerste && n % (patronen.length + 1) === 0) {
+      // eerst het hemd zoals Joris het zelf tekende
+      fig.classList.add('jt-met-eigen', 'jt-toon-eigen');
+      bg = GROEN;
+      show = () => { eigen.style.backgroundImage = `url("${D.eerste}")`; eigen.style.opacity = 1; };
+      if (!first) eigen.style.opacity = 0;
     } else {
-      const t = kleuren[n % kleuren.length], pat = patronen[n % patronen.length];
+      if (D.eerste) { fig.classList.remove('jt-met-eigen', 'jt-toon-eigen'); eigen.style.opacity = 0; }
+      const m = D.eerste ? n - 1 - Math.floor(n / (patronen.length + 1)) : n;
+      const t = kleuren[m % kleuren.length], pat = patronen[m % patronen.length];
       bg = t.bg; clothes.style.backgroundColor = t.cloth;
       show = () => {
         if (pat === 'krabbels') { scrib.style.backgroundColor = t.ink; scrib.style.opacity = 1; pattern.style.opacity = 0; }

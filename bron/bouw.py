@@ -479,6 +479,7 @@ if INTERACTIEF:
     data = {
         "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
                    for h in PORTRET.get("hemden") or [] if h.get("beeld")],
+        "eerste": img(AUTO["eigen_hemd"], 1) if AUTO.get("eigen_hemd") else "",
         "petten": ([img(AUTO["pet"], 1)] if AUTO.get("pet") else []) + [img(x["beeld"], 1) for x in PORTRET.get("petten") or [] if x.get("beeld")],
     }
     laag = lambda veld, std: img(AUTO.get(veld) or PORTRET.get(veld) or D + std, 1)
@@ -491,7 +492,7 @@ if INTERACTIEF:
       <div class="jt-layer jt-mask jt-pat jt-pattern" data-depth="0.55" style="-webkit-mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}');mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}')"></div>
       <div class="jt-layer jt-mask jt-pat jt-fill jt-scrib" data-depth="0.55" style="-webkit-mask-image:url('{laag("krabbels", "krabbels.webp")}');mask-image:url('{laag("krabbels", "krabbels.webp")}')"></div>
       <div class="jt-layer jt-pat jt-eigen" data-depth="0.55"></div>
-      <div class="jt-layer" data-depth="0.55" style="background-image:url('{laag("tshirt", "t-shirt.webp")}')"></div>
+      <div class="jt-layer jt-plooi" data-depth="0.55" style="background-image:url('{laag("tshirt", "t-shirt.webp")}')"></div>
     </div></div>
     <div class="jt-kop"><div class="jt-stage">
       <div class="jt-layer jt-head" data-depth="0.95" style="background-image:url('{laag("hoofd", "hoofd.webp")}')"></div>

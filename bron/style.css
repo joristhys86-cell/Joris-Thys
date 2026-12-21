@@ -809,3 +809,4 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .dans i:nth-child(n) { --kl: var(--c-contact); }
 .print .tag-infographics { background: var(--c-about); }
 .jt-kop { clip-path: inset(-400px 0 0 0 round 0 0 28px 28px); }   /* alleen boven mag het hoofd uit de tegel komen */
+.jt-toon-eigen .jt-plooi { opacity: 0; }

@@ -26,7 +26,9 @@ OX, OY = -30, H - DH + 90
 
 
 def _open(pad):
-    return Image.open(pad).convert("RGBA").resize((W, H), Image.LANCZOS)
+    im = Image.open(pad).convert("RGBA")
+    a = np.array(im); a[..., 3][a[..., 3] < 40] = 0          # bijna-onzichtbare pixels echt weg
+    return Image.fromarray(a).resize((W, H), Image.LANCZOS)
 
 
 def _plaats(im):
@@ -51,16 +53,17 @@ def maak(basis, shirt, hemd, krabbels_std, uitmap):
     a = np.array(h).astype(np.float32)
     alfa = a[..., 3]
 
-    # pet en andere 'eigen kleuren': rood/roze/paars en voldoende verzadigd
-    hsv = np.array(h.convert("RGB").convert("HSV")).astype(np.float32)
-    tint, verz = hsv[..., 0] * 360 / 255, hsv[..., 1]
-    eigen = ((tint >= 280) | (tint <= 18)) & (verz > 60) & (alfa > 20)
-    eigen_im = Image.fromarray((eigen * 255).astype(np.uint8))
-    eigen_im = eigen_im.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))   # gaatjes dicht
-    eigen_im = eigen_im.filter(ImageFilter.MinFilter(23)).filter(ImageFilter.MaxFilter(23))  # kleine vlekjes weg
-    eigen_m = np.minimum(np.array(eigen_im).astype(np.float32), alfa)
+    # pet: het losse stuk bovenaan de Hemd-laag (boven de eerste lege rij onder de pet)
+    rij = (alfa > 20).sum(axis=1)
+    gevuld = np.where(rij > 0)[0]
+    eigen_m = np.zeros_like(alfa)
+    if len(gevuld):
+        top = gevuld[0]
+        leeg = np.where(rij[top:] == 0)[0]
+        if len(leeg) and leeg[0] < H * 0.45:              # er is een opening tussen pet en hemd
+            grens = top + leeg[0]
+            eigen_m[:grens] = alfa[:grens]
     jas = np.clip(alfa - eigen_m, 0, 255)
-
     # plooien: donkerder dan de omgeving -> schaduw over het patroon
     grijs = np.array(h.convert("L")).astype(np.float32)
     omgeving = np.array(h.convert("L").filter(ImageFilter.GaussianBlur(20))).astype(np.float32)
@@ -82,6 +85,9 @@ def maak(basis, shirt, hemd, krabbels_std, uitmap):
     # pet (eigen kleuren)
     _plaats(_met_alfa(h.convert("RGB"), eigen_m)).save(os.path.join(uitmap, "pet.webp"), "WEBP", quality=90)
     laag["pet"] = "pet.webp"
+    # jouw eigen hemd zoals je het tekende (eerste hemd op de site)
+    _plaats(_met_alfa(h.convert("RGB"), jas)).save(os.path.join(uitmap, "eigen-hemd.webp"), "WEBP", quality=90)
+    laag["eigen_hemd"] = "eigen-hemd.webp"
     # vorm van het hemd
     vorm = _plaats(_met_alfa(Image.new("RGB", (W, H), (0, 0, 0)), jas))
     vorm.save(os.path.join(uitmap, "hemd-vorm.webp"), "WEBP", quality=90)
