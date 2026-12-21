@@ -473,7 +473,7 @@ if INTERACTIEF:
     knop = E(PORTRET.get("knop_tekst") or "Verander hemd")
     pjs = f"<script>{PJS}</script>" if PREVIEW else f'<script src="../portret.js?v={VER}"></script>'
     portret_html = f"""<div class="jt-clip"><div class="jt-stage">
-      <div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>
+      {"" if PORTRET.get("geen_silhouet") else f"""<div class="jt-layer jt-sil" data-depth="0.25" style="background-image:url('{laag("silhouet", "silhouet.webp")}')"></div>"""}
       <div class="jt-layer jt-mask jt-fill jt-clothes" data-depth="0.55" style="-webkit-mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}');mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}')"></div>
       <div class="jt-layer jt-mask jt-pat jt-pattern" data-depth="0.55" style="-webkit-mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}');mask-image:url('{laag("hemd_vorm", "hemd-vorm.webp")}')"></div>
       <div class="jt-layer jt-mask jt-pat jt-fill jt-scrib" data-depth="0.55" style="-webkit-mask-image:url('{laag("krabbels", "krabbels.webp")}');mask-image:url('{laag("krabbels", "krabbels.webp")}')"></div>

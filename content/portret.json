@@ -10,5 +10,6 @@
   "silhouet": "/images/portret/foto/klein-silhouet.webp",
   "tshirt": "/images/portret/foto/klein-tshirt.webp",
   "hemd_vorm": "/images/portret/foto/klein-hemd_vorm.webp",
-  "krabbels": "/images/portret/foto/klein-krabbels.webp"
+  "krabbels": "/images/portret/foto/klein-krabbels.webp",
+  "geen_silhouet": true
 }

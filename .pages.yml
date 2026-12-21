@@ -243,6 +243,7 @@ content:
         label: Hoofd (transparante PNG, 1488 × 1782 px)
         description: "Leeg laten = het oude potloodportret. Het oude portret staat nog in images/portret/."
         type: image
+      - { name: geen_silhouet, label: "Geen silhouet tonen", type: boolean }
       - name: silhouet
         label: Silhouet achter je (transparante PNG)
         description: Leeg laten = het huidige crèmekleurige silhouet.
