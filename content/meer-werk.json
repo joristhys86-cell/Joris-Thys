@@ -172,9 +172,20 @@
       "stijl": "tegel"
     },
     {
+      "beeld": "/images/FACTS.png",
       "titel": "FACTS - AHS",
       "tag": [
         "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Mascotte_koers2.png",
+      "titel": "KOERS - Mascotte",
+      "tag": [
+        "illustratie",
+        "grafisch"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
