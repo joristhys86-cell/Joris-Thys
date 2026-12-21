@@ -27,7 +27,10 @@ OX, OY = -30, H - DH + 90
 
 def _open(pad):
     im = Image.open(pad).convert("RGBA")
-    a = np.array(im); a[..., 3][a[..., 3] < 40] = 0          # bijna-onzichtbare pixels echt weg
+    a = np.array(im)
+    # vage, half doorzichtige pixels (bv. rasterpuntjes over het hele blad) weg: alleen wat bij een stevig deel hoort blijft
+    stevig = Image.fromarray(((a[..., 3] > 150) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
+    a[..., 3][np.array(stevig) == 0] = 0
     return Image.fromarray(a).resize((W, H), Image.LANCZOS)
 
 
