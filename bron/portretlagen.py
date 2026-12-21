@@ -18,9 +18,10 @@ from PIL import Image, ImageFilter, ImageChops
 import numpy as np
 
 W, H = 1000, 1198
-K = 0.84
+K = 0.88
 DW, DH = int(W * K), int(H * K)
-OX, OY = int((W - DW) / 2) + 40, H - DH + 60
+# links en onder een beetje over de rand, zodat er (ook bij het meebewegen) nooit een randje achtergrond tussen hemd en kader komt
+OX, OY = -30, H - DH + 90
 
 
 def _open(pad):
@@ -55,7 +56,7 @@ def maak(basis, shirt, hemd, krabbels_std, uitmap):
     eigen = ((tint >= 280) | (tint <= 18)) & (verz > 60) & (alfa > 20)
     eigen_im = Image.fromarray((eigen * 255).astype(np.uint8))
     eigen_im = eigen_im.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))   # gaatjes dicht
-    eigen_im = eigen_im.filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MaxFilter(15))  # kleine vlekjes weg
+    eigen_im = eigen_im.filter(ImageFilter.MinFilter(23)).filter(ImageFilter.MaxFilter(23))  # kleine vlekjes weg
     eigen_m = np.minimum(np.array(eigen_im).astype(np.float32), alfa)
     jas = np.clip(alfa - eigen_m, 0, 255)
 
