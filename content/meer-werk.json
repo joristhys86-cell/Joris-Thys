@@ -237,6 +237,15 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/AHS_signalisatie.png",
+      "titel": "Signalisatie AHS",
+      "tag": [
+        "grafisch"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
