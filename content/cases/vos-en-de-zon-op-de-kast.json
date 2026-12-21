@@ -1,13 +1,17 @@
 {
   "titel": "Vos en de zon op de kast",
   "slug": "vos-en-de-zon-op-de-kast",
-  "ondertitel": "Prentenboek · nieuw",
+  "ondertitel": "Uitgeverij De Eenhoorn",
   "tags": [
     "Illustratie",
     "Vormgeving",
     "Tekst"
   ],
-  "uitleg": "Mijn nieuwste prentenboek.",
+  "uitleg": "Vos vindt zijn pompoenen de mooiste en lekkerste groenten van het hele land. Niets heeft zo’n rijke kleur, of zo’n frisse smaak als wat hij kweekt. Tot hij in het dorp ziet hoe daar radijzen blinken, boontjes pronken en bloemkolen bloeien. Dat kan niet zijn! Hij doet alles wat hij kan om zijn pompoenen zó hard te laten schitteren dat het hele dorp er stil van wordt. Maar wat hij ook probeert, het lijkt nooit genoeg. ‘Het ligt aan de zon,’ gromt hij dan. ‘Die geeft de anderen meer licht. Meer warmte.’ En daar gaat hij iets aan doen …",
+  "uitgeverij": "De Eenhoorn",
+  "tekst": "Joris Thys",
+  "illustratie": "Joris Thys",
+  "vormgeving": "Joris Thys",
   "beelden": [
     {
       "beeld": "/images/vos-en-de-zon-op-de-kast/vos-en-de-zon-op-de-kast-creche-001.jpeg",
@@ -18,12 +22,5 @@
   "volgorde": 1,
   "op_home": false,
   "full_case": true,
-  "in_de_kijker": true,
-  "credits": [],
-  "klant": "",
-  "uitgeverij": "",
-  "tekst": "",
-  "illustratie": "",
-  "vormgeving": "",
-  "samenwerking": ""
+  "in_de_kijker": true
 }
