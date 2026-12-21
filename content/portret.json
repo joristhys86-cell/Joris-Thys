@@ -2,7 +2,7 @@
   "aan": true,
   "knop_tekst": "Verander hemd",
   "laag_basis": "/images/Basis.png",
-  "laag_shirt": "/images/portret/joris/Shirt.png",
+  "laag_shirt": "/images/Shirt.png",
   "laag_hemd": "/images/Hemd.png",
   "hoofd": "/images/portret/v3/hoofd.webp",
   "geen_silhouet": true,
