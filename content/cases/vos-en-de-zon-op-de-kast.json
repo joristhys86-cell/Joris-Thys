@@ -12,13 +12,6 @@
   "tekst": "Joris Thys",
   "illustratie": "Joris Thys",
   "vormgeving": "Joris Thys",
-  "beelden": [
-    {
-      "beeld": "/images/vos-en-de-zon-op-de-kast/vos-en-de-zon-op-de-kast-creche-001.jpeg",
-      "stijl": "tegel",
-      "breedte": "vol"
-    }
-  ],
   "volgorde": 1,
   "op_home": false,
   "full_case": true,
