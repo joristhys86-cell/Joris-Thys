@@ -179,12 +179,11 @@
       "stijl": "los"
     },
     {
-      "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
-      "titel": "Infographic Lhoist",
+      "beeld": "/images/384AD937-5483-48B3-B8A2-0D85CE4A4DC8.png",
+      "titel": "Wild van water",
       "tag": [
-        "illustratie",
         "grafisch",
-        "infographics"
+        "illustratie"
       ],
       "vorm": "groot",
       "stijl": "tegel"
@@ -219,22 +218,23 @@
       "stijl": "tegel"
     },
     {
+      "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
+      "titel": "Infographic Lhoist",
+      "tag": [
+        "illustratie",
+        "grafisch",
+        "infographics"
+      ],
+      "vorm": "groot",
+      "stijl": "tegel"
+    },
+    {
       "beeld": "/images/VillaVerbeelding.png",
       "titel": "VillaVerbeelding - Monsters",
       "tag": [
         "illustratie"
       ],
       "vorm": "vierkant",
-      "stijl": "tegel"
-    },
-    {
-      "beeld": "/images/384AD937-5483-48B3-B8A2-0D85CE4A4DC8.png",
-      "titel": "Wild van water",
-      "tag": [
-        "grafisch",
-        "illustratie"
-      ],
-      "vorm": "groot",
       "stijl": "tegel"
     },
     {
