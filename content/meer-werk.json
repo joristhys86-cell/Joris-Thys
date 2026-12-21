@@ -130,6 +130,16 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Galerie_05.jpg",
+      "titel": "Galerie Magiek",
+      "tag": [
+        "grafisch",
+        "branding"
+      ],
+      "vorm": "liggend",
+      "stijl": "tegel"
     }
   ]
 }
