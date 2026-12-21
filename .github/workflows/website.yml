@@ -34,6 +34,8 @@ jobs:
             git commit -m "Beelden omgezet naar nieuwe vorm"
             git push
           fi
+      - name: Hulpmiddelen voor het zelfportret
+        run: pip install --quiet pillow numpy
       - run: python3 bron/bouw.py _site
       - uses: actions/upload-pages-artifact@v3
         with:

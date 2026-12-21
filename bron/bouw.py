@@ -464,12 +464,24 @@ portret = OVER.get("portret", "")
 INTERACTIEF = bool(PORTRET.get("aan"))
 if INTERACTIEF:
     D = "/images/portret/"
+    # Drie eenvoudige uploads in het CMS (Basis, Shirt, Hemd) -> alle lagen automatisch
+    AUTO = {}
+    if PORTRET.get("laag_basis") and PORTRET.get("laag_hemd"):
+        try:
+            sys.path.insert(0, HERE)
+            import portretlagen
+            pad = lambda v: os.path.join(ROOT, v.lstrip("/")) if v else None
+            gemaakt = portretlagen.maak(pad(PORTRET["laag_basis"]), pad(PORTRET.get("laag_shirt")), pad(PORTRET["laag_hemd"]),
+                                        os.path.join(ROOT, "images", "portret", "krabbels.webp"), os.path.join(OUT, "portret-auto"))
+            AUTO = {k: "/portret-auto/" + v for k, v in gemaakt.items()}
+        except Exception as fout:
+            print("Portretlagen konden niet gemaakt worden:", fout)
     data = {
         "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
                    for h in PORTRET.get("hemden") or [] if h.get("beeld")],
-        "petten": [img(x["beeld"], 1) for x in PORTRET.get("petten") or [] if x.get("beeld")],
+        "petten": ([img(AUTO["pet"], 1)] if AUTO.get("pet") else []) + [img(x["beeld"], 1) for x in PORTRET.get("petten") or [] if x.get("beeld")],
     }
-    laag = lambda veld, std: img(PORTRET.get(veld) or D + std, 1)
+    laag = lambda veld, std: img(AUTO.get(veld) or PORTRET.get(veld) or D + std, 1)
     knop = E(PORTRET.get("knop_tekst") or "Verander hemd")
     pjs = f"<script>{PJS}</script>" if PREVIEW else f'<script src="../portret.js?v={VER}"></script>'
     portret_html = f"""<div class="jt-clip"><div class="jt-stage">

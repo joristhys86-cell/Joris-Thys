@@ -224,6 +224,18 @@ content:
         description: Uit = dan staat het gewone zelfportret van Over mij er.
         type: boolean
       - { name: knop_tekst, label: Tekst op het ronde knopje, type: string }
+      - name: laag_basis
+        label: "1. Basis (gezicht, handen, tafel...)"
+        description: "Transparante PNG op de basisfoto (1488 × 1782 px). Blijft zoals je hem maakt en ligt bovenop. Wat niet van patroon mag veranderen (bv. een boek), zet je hier."
+        type: image
+      - name: laag_shirt
+        label: "2. Shirt (t-shirt in de hals)"
+        description: "Transparante PNG, 1488 × 1782 px."
+        type: image
+      - name: laag_hemd
+        label: "3. Hemd (en pet)"
+        description: "Transparante PNG, 1488 × 1782 px. Hierin komen de patronen; de plooien blijven zichtbaar. Een rode/roze pet blijft vanzelf in zijn eigen kleur."
+        type: image
       - name: hemden
         label: Hemden
         description: "Elk hemd is een transparante PNG op het volle canvas (1488 × 1782 px, zie het sjabloon). Bij elke klik komt het volgende hemd. Geen hemden? Dan tekent de site zelf patronen in roze, groen en lichtblauw."
@@ -240,7 +252,7 @@ content:
         fields:
           - { name: beeld, label: Pet (transparante PNG), type: image }
       - name: hoofd
-        label: Hoofd (transparante PNG, 1488 × 1782 px)
+        label: "Geavanceerd (niet nodig als 1-3 ingevuld zijn): Hoofd"
         description: "Leeg laten = het oude potloodportret. Het oude portret staat nog in images/portret/."
         type: image
       - { name: geen_silhouet, label: "Geen silhouet tonen", type: boolean }
