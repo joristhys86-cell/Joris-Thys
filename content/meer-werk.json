@@ -207,6 +207,15 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Gorilla_4.png",
+      "titel": "Gorilla is moe",
+      "tag": [
+        "illustratie"
+      ],
+      "vorm": "vierkant",
+      "stijl": "tegel"
     }
   ]
 }
