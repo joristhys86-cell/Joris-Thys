@@ -482,6 +482,8 @@ if INTERACTIEF:
         "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
                    for h in PORTRET.get("hemden") or [] if h.get("beeld")],
         "eerste": img(AUTO["eigen_hemd"], 1) if AUTO.get("eigen_hemd") else "",
+        "patronen": [{"beeld": img(x["beeld"], 1), "achtergrond": x.get("achtergrond", ""), "hemd": x.get("hemdkleur", ""), "tegel": x.get("tegel") or 220}
+                     for x in PORTRET.get("patronen") or [] if x.get("beeld")],
         "petten": ([img(AUTO["pet"], 1)] if AUTO.get("pet") else []) + [img(x["beeld"], 1) for x in PORTRET.get("petten") or [] if x.get("beeld")],
     }
     laag = lambda veld, std: img(AUTO.get(veld) or PORTRET.get(veld) or D + std, 1)

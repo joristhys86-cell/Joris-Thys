@@ -46,7 +46,11 @@
 
   const ROOS = '#F2B5A5', GROEN = '#2F5C4E', BLAUW = '#A9CBE4';
   const kleuren = [{ bg: GROEN, cloth: ROOS, ink: BLAUW }, { bg: BLAUW, cloth: GROEN, ink: ROOS }, { bg: ROOS, cloth: BLAUW, ink: GROEN }];
-  const patronen = ['krabbels', 'ruit', 'stippen', 'strepen', 'zigzag', 'golven', 'sterren'];
+  const ingebouwd = ['krabbels', 'ruit', 'stippen', 'strepen', 'zigzag', 'golven', 'sterren'];
+  const eigenPat = (D.patronen || []).filter(p => p.beeld);
+  eigenPat.forEach(p => { const i = new Image(); i.src = p.beeld; });
+  // eigen patronen eerst, daarna de ingebouwde
+  const patronen = eigenPat.map((p, i) => 'eigen' + i).concat(ingebouwd);
 
   /* ---------- eigen hemden uit Pages CMS ---------- */
   const hemden = (D.hemden || []).filter(h => h.beeld);
@@ -83,8 +87,15 @@
       const m = D.eerste ? n - 1 - Math.floor(n / (patronen.length + 1)) : n;
       const t = kleuren[m % kleuren.length], pat = patronen[m % patronen.length];
       bg = t.bg; clothes.style.backgroundColor = t.cloth;
+      if (pat.startsWith('eigen')) { const ep = eigenPat[+pat.slice(5)]; if (ep.achtergrond) bg = ep.achtergrond; if (ep.hemd) clothes.style.backgroundColor = ep.hemd; }
       show = () => {
-        if (pat === 'krabbels') { scrib.style.backgroundColor = t.ink; scrib.style.opacity = 1; pattern.style.opacity = 0; }
+        pattern.style.backgroundSize = ''; pattern.style.backgroundRepeat = '';
+        if (pat.startsWith('eigen')) {
+          const ep = eigenPat[+pat.slice(5)];
+          pattern.style.backgroundImage = `url("${ep.beeld}")`;
+          pattern.style.backgroundSize = (ep.tegel || 220) + 'px auto'; pattern.style.backgroundRepeat = 'repeat';
+          pattern.style.opacity = 1; scrib.style.opacity = 0;
+        } else if (pat === 'krabbels') { scrib.style.backgroundColor = t.ink; scrib.style.opacity = 1; pattern.style.opacity = 0; }
         else { const k = pat + t.ink; pattern.style.backgroundImage = cache[k] || (cache[k] = svgUrl(P[pat](t.ink))); pattern.style.opacity = 1; scrib.style.opacity = 0; }
       };
       if (!first) { pattern.style.opacity = 0; scrib.style.opacity = 0; }
@@ -132,8 +143,9 @@
     const w = stage.clientWidth;
     stages.forEach(s => s.style.transform = `translateX(-50%) scale(${1 + kick * .025})`);
     for (const L of layers) {
-      const x = -cx * L.d * w * .04, y = -cy * L.d * w * .03;
-      L.el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${1 + L.d * .02})`;
+      const d = .6;   // alle lagen bewegen samen, als één geheel (geen naden)
+      const x = -cx * d * w * .04, y = -cy * d * w * .03;
+      L.el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${1 + d * .02})`;
     }
     requestAnimationFrame(frame);
   }

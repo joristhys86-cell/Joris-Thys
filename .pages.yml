@@ -236,6 +236,16 @@ content:
         label: "3. Hemd (alleen het hemd)"
         description: "Transparante PNG, 1488 × 1782 px. Hierin komen de patronen; de plooien blijven zichtbaar. Een rode/roze pet blijft vanzelf in zijn eigen kleur."
         type: image
+      - name: patronen
+        label: Patronen voor het hemd
+        description: "Een klein, naadloos herhalend tegeltje (PNG, liefst met transparante achtergrond, bv. 600 × 600 px). Het wordt herhaald over je hemd; de plooien blijven zichtbaar. Bij elke klik komt het volgende patroon."
+        type: object
+        list: true
+        fields:
+          - { name: beeld, label: "Tegeltje (PNG)", type: image }
+          - { name: hemdkleur, label: "Kleur van het hemd onder het patroon (bv. #F2B5A5)", type: string }
+          - { name: achtergrond, label: "Achtergrondkleur van de tegel (bv. #2F5C4E)", type: string }
+          - { name: tegel, label: "Grootte van één tegeltje op de site in pixels (bv. 220)", type: number }
       - name: hemden
         label: Hemden
         description: "Elk hemd is een transparante PNG op het volle canvas (1488 × 1782 px, zie het sjabloon). Bij elke klik komt het volgende hemd. Geen hemden? Dan tekent de site zelf patronen in roze, groen en lichtblauw."
