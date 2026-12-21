@@ -28,11 +28,11 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
-      "titel": "Infographic Kruibeke",
+      "video": "/images/Logo_Reveal.mp4",
+      "titel": "Braai",
       "tag": [
-        "illustratie",
-        "infographics"
+        "branding",
+        "grafisch"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
@@ -162,11 +162,11 @@
       "stijl": "tegel"
     },
     {
-      "video": "/images/Logo_Reveal.mp4",
-      "titel": "Braai",
+      "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
+      "titel": "Infographic Kruibeke",
       "tag": [
-        "branding",
-        "grafisch"
+        "illustratie",
+        "infographics"
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
