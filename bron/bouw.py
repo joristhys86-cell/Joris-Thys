@@ -473,7 +473,9 @@ if INTERACTIEF:
             pad = lambda v: os.path.join(ROOT, v.lstrip("/")) if v else None
             gemaakt = portretlagen.maak(pad(PORTRET["laag_basis"]), pad(PORTRET.get("laag_shirt")), pad(PORTRET["laag_hemd"]),
                                         os.path.join(ROOT, "images", "portret", "krabbels.webp"), os.path.join(OUT, "portret-auto"))
-            AUTO = {k: "/portret-auto/" + v for k, v in gemaakt.items()}
+            import hashlib as _h
+            _v = _h.md5(b"".join(open(pad(PORTRET[k]), "rb").read() for k in ("laag_basis", "laag_shirt", "laag_hemd") if PORTRET.get(k))).hexdigest()[:8]
+            AUTO = {k: "/portret-auto/" + v + "?v=" + _v for k, v in gemaakt.items()}   # nieuwe upload = browser laadt opnieuw
         except Exception as fout:
             print("Portretlagen konden niet gemaakt worden:", fout)
     data = {
