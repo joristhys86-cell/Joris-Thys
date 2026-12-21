@@ -7,7 +7,8 @@ In het CMS upload je drie transparante PNG's op de basisfoto (1488 x 1782 px):
 
 Dit script maakt daaruit wat de site nodig heeft:
   hoofd   = Basis
-  tshirt  = Shirt + de plooien en schaduwen van het hemd (die blijven over elk patroon zichtbaar)
+  shirt   = onderste laag, onder het hemd (mag eronder doorlopen)
+  tshirt  = de plooien en schaduwen van het hemd (blijven over elk patroon zichtbaar)
   pet     = alles in de Hemd-laag met een duidelijk eigen kleur (rood/roze/paars), bv. een pet
   vorm    = de rest van de Hemd-laag: daarin komen de patronen
   krabbels= de krabbels, beperkt tot de vorm van het hemd
@@ -70,13 +71,13 @@ def maak(basis, shirt, hemd, krabbels_std, uitmap):
     # hoofd = basis
     _plaats(_open(basis)).save(os.path.join(uitmap, "hoofd.webp"), "WEBP", quality=90)
     laag["hoofd"] = "hoofd.webp"
-    # t-shirt + plooien
-    donker = Image.new("RGB", (W, H), (30, 30, 30))
-    ts = _met_alfa(donker, plooi)
+    # t-shirt: onderste laag (onder het hemd), zodat het mag doorlopen onder het hemd
     if shirt:
-        s = _open(shirt)
-        ts = Image.alpha_composite(ts, s)
-    _plaats(ts).save(os.path.join(uitmap, "t-shirt.webp"), "WEBP", quality=90)
+        _plaats(_open(shirt)).save(os.path.join(uitmap, "shirt-onder.webp"), "WEBP", quality=90)
+        laag["shirt_onder"] = "shirt-onder.webp"
+    # plooien van het hemd, bovenop het patroon
+    donker = Image.new("RGB", (W, H), (30, 30, 30))
+    _plaats(_met_alfa(donker, plooi)).save(os.path.join(uitmap, "t-shirt.webp"), "WEBP", quality=90)
     laag["tshirt"] = "t-shirt.webp"
     # pet (eigen kleuren)
     _plaats(_met_alfa(h.convert("RGB"), eigen_m)).save(os.path.join(uitmap, "pet.webp"), "WEBP", quality=90)
