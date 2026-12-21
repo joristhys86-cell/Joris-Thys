@@ -161,16 +161,6 @@
       "stijl": "tegel"
     },
     {
-      "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
-      "titel": "Infographic Kruibeke",
-      "tag": [
-        "illustratie",
-        "infographics"
-      ],
-      "vorm": "vierkant",
-      "stijl": "tegel"
-    },
-    {
       "beeld": "/images/FACTS.png",
       "titel": "FACTS - AHS",
       "tag": [
@@ -178,6 +168,16 @@
       ],
       "vorm": "vierkant",
       "stijl": "tegel"
+    },
+    {
+      "beeld": "/images/Infographic_Kruibeke_Februari_sociaal_illustratie.png",
+      "titel": "Infographic Kruibeke",
+      "tag": [
+        "illustratie",
+        "infographics"
+      ],
+      "vorm": "vierkant",
+      "stijl": "los"
     },
     {
       "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
