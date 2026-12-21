@@ -82,6 +82,13 @@
       if (!first) { pattern.style.opacity = 0; scrib.style.opacity = 0; }
     }
     fig.style.backgroundColor = bg;
+    // 'Volg mijn werk' kleurt mee met de achtergrond van het portret (met leesbare tekstkleur)
+    const hx = (bg || '').replace('#', ''), rgb = hx.length === 6 ? [0, 2, 4].map(i => parseInt(hx.substr(i, 2), 16)) : null;
+    if (rgb) {
+      const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+      document.documentElement.style.setProperty('--volg-bg', bg);
+      document.documentElement.style.setProperty('--volg-ink', lum < 0.55 ? '#fff' : '#1d1e21');
+    }
     first ? show() : setTimeout(show, 280);
   }
   toon(true); zetPet(true);
