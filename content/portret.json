@@ -1,10 +1,8 @@
 {
   "aan": true,
   "knop_tekst": "Verander hemd",
-  "laag_basis": "/images/Basis.png",
-  "laag_shirt": "/images/Shirt.png",
+  "laag_basis": "/images/BASIS.png",
   "laag_hemd": "/images/Hemd.png",
-  "hoofd": "/images/portret/v3/hoofd.webp",
   "geen_silhouet": true,
   "tshirt": "/images/portret/v3/t-shirt.webp",
   "hemd_vorm": "/images/portret/v3/hemd-vorm.webp",
