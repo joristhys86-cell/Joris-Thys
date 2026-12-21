@@ -180,6 +180,17 @@
       "stijl": "tegel"
     },
     {
+      "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
+      "titel": "Infographic Lhoist",
+      "tag": [
+        "illustratie",
+        "grafisch",
+        "infographics"
+      ],
+      "vorm": "groot",
+      "stijl": "tegel"
+    },
+    {
       "beeld": "/images/Mascotte_koers2.png",
       "titel": "KOERS - Mascotte",
       "tag": [
@@ -197,17 +208,6 @@
         "grafisch"
       ],
       "vorm": "vierkant",
-      "stijl": "tegel"
-    },
-    {
-      "beeld": "/images/Lhoist_Infographic_INSTA1.jpg",
-      "titel": "Infographic Lhoist",
-      "tag": [
-        "illustratie",
-        "grafisch",
-        "infographics"
-      ],
-      "vorm": "groot",
       "stijl": "tegel"
     },
     {
