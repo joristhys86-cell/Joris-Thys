@@ -1,12 +1,10 @@
 {
   "aan": true,
   "knop_tekst": "Verander hemd",
-  "petten": [],
-  "geen_silhouet": true,
-  "laag_basis": "/images/portret/joris/Basis.png",
   "laag_shirt": "/images/portret/joris/Shirt.png",
   "laag_hemd": "/images/portret/joris/Hemd.png",
   "hoofd": "/images/portret/v3/hoofd.webp",
+  "geen_silhouet": true,
   "tshirt": "/images/portret/v3/t-shirt.webp",
   "hemd_vorm": "/images/portret/v3/hemd-vorm.webp",
   "krabbels": "/images/portret/v3/krabbels.webp"
