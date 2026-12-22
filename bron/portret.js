@@ -151,3 +151,43 @@
   }
   requestAnimationFrame(frame);
 })();
+
+/* ---------- spoor in de achtergrond: de tegel verkleurt waar de muis beweegt ---------- */
+(function () {
+  const fig = document.querySelector('.o-portret.jt');
+  if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  const c = document.createElement('canvas'); c.className = 'jt-spoor'; fig.prepend(c);
+  const ctx = c.getContext('2d'); let w = 0, h = 0, dpr = 1;
+  function maat() { const r = fig.getBoundingClientRect(); dpr = devicePixelRatio || 1; w = r.width; h = r.height; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  maat(); new ResizeObserver(maat).observe(fig);
+  // kleur van het spoor: lichtere tint van de huidige achtergrond (op donker) of donkerdere (op licht)
+  function tint() {
+    const m = getComputedStyle(fig).backgroundColor.match(/\d+/g); if (!m) return 'rgba(255,255,255,.2)';
+    const [r, g, b] = m.map(Number), lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum < .5 ? `rgba(255,255,255,.28)` : `rgba(0,0,0,.13)`;
+  }
+  const golven = []; let vorige = null, kleur = tint(), teller = 0;
+  new MutationObserver(() => setTimeout(() => kleur = tint(), 650)).observe(fig, { attributes: true, attributeFilter: ['style'] });
+  fig.addEventListener('pointermove', e => {
+    const r = fig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (vorige) {
+      const dx = x - vorige.x, dy = y - vorige.y, d = Math.hypot(dx, dy);
+      for (let i = 0; i < d; i += 12) golven.push({ x: vorige.x + dx * i / d, y: vorige.y + dy * i / d, r: 14, t: 0, ring: (teller++ % 5 === 0) });
+    }
+    vorige = { x, y };
+  });
+  fig.addEventListener('pointerleave', () => vorige = null);
+  (function teken() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = golven.length - 1; i >= 0; i--) {
+      const g = golven[i]; g.t += 1; g.r += .9;
+      const a = 1 - g.t / 70; if (a <= 0) { golven.splice(i, 1); continue; }
+      const gr = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+      gr.addColorStop(0, kleur); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = a * .55; ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.fill();
+      if (g.ring) { ctx.globalAlpha = a * .5; ctx.strokeStyle = kleur; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 1.15, 0, 7); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1; requestAnimationFrame(teken);
+  })();
+})();
