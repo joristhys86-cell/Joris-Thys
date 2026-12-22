@@ -50,7 +50,8 @@
   const eigenPat = (D.patronen || []).filter(p => p.beeld);
   eigenPat.forEach(p => { const i = new Image(); i.src = p.beeld; });
   // eigen patronen eerst, daarna de ingebouwde
-  const patronen = eigenPat.map((p, i) => 'eigen' + i).concat(ingebouwd);
+  // zijn er eigen patronen, dan alleen die; anders de ingebouwde
+  const patronen = eigenPat.length ? eigenPat.map((p, i) => 'eigen' + i) : ingebouwd;
 
   /* ---------- eigen hemden uit Pages CMS ---------- */
   const hemden = (D.hemden || []).filter(h => h.beeld);
