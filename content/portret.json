@@ -3,6 +3,20 @@
   "knop_tekst": "Verander hemd",
   "laag_basis": "/images/BASIS.png",
   "laag_hemd": "/images/Hemd.png",
+  "patronen": [
+    {
+      "beeld": "/images/Patroon_001.png"
+    },
+    {
+      "beeld": "/images/Patroon_002.png"
+    },
+    {
+      "beeld": "/images/Patroon_003.png"
+    },
+    {
+      "beeld": "/images/Patroon_004.png"
+    }
+  ],
   "geen_silhouet": true,
   "tshirt": "/images/portret/v3/t-shirt.webp",
   "hemd_vorm": "/images/portret/v3/hemd-vorm.webp",
