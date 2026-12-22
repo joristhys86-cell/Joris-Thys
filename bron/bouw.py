@@ -464,6 +464,24 @@ portret = OVER.get("portret", "")
 INTERACTIEF = bool(PORTRET.get("aan"))
 if INTERACTIEF:
     D = "/images/portret/"
+    # Patronen zonder ingevulde kleuren: kies zelf een hemd- en achtergrondkleur die afsteken tegen het motief
+    PALET = ["#F2B5A5", "#A9CBE4", "#2F5C4E", "#F4C95D"]
+    def _rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    def patroon_kleuren(x, i):
+        hemd, achter = x.get("hemdkleur") or "", x.get("achtergrond") or ""
+        if not hemd or not achter:
+            try:
+                from PIL import Image as _I
+                t = _I.open(os.path.join(ROOT, x["beeld"].lstrip("/"))).convert("RGBA")
+                px = [p[:3] for p in t.getdata() if p[3] > 128]
+                m = tuple(sum(c[k] for c in px) / len(px) for k in range(3)) if px else (47, 92, 78)
+            except Exception:
+                m = (47, 92, 78)
+            afst = lambda h: sum((a - b) ** 2 for a, b in zip(_rgb(h), m))
+            rang = sorted(PALET, key=afst, reverse=True)          # verst van de motiefkleur eerst
+            hemd = hemd or rang[i % 2]                               # wat afwisseling tussen de patronen
+            achter = achter or next(c for c in PALET if c != hemd and afst(c) < afst(hemd) + 1e9 and c != rang[(i + 1) % 2]) if not achter else achter
+        return {"beeld": img(x["beeld"], 1), "achtergrond": achter, "hemd": hemd, "tegel": x.get("tegel") or 180}
     # Drie eenvoudige uploads in het CMS (Basis, Shirt, Hemd) -> alle lagen automatisch
     AUTO = {}
     if PORTRET.get("laag_basis") and PORTRET.get("laag_hemd"):
@@ -482,8 +500,7 @@ if INTERACTIEF:
         "hemden": [{"beeld": img(h.get("beeld", ""), 1), "achtergrond": h.get("achtergrond", "")}
                    for h in PORTRET.get("hemden") or [] if h.get("beeld")],
         "eerste": img(AUTO["eigen_hemd"], 1) if AUTO.get("eigen_hemd") else "",
-        "patronen": [{"beeld": img(x["beeld"], 1), "achtergrond": x.get("achtergrond", ""), "hemd": x.get("hemdkleur", ""), "tegel": x.get("tegel") or 220}
-                     for x in PORTRET.get("patronen") or [] if x.get("beeld")],
+        "patronen": [patroon_kleuren(x, i) for i, x in enumerate(PORTRET.get("patronen") or []) if x.get("beeld")],
         "petten": ([img(AUTO["pet"], 1)] if AUTO.get("pet") else []) + [img(x["beeld"], 1) for x in PORTRET.get("petten") or [] if x.get("beeld")],
     }
     laag = lambda veld, std: img(AUTO.get(veld) or PORTRET.get(veld) or D + std, 1)
