@@ -270,11 +270,14 @@ for i, c in enumerate(CASES):
 {lead}
 {rest}
 </section>
-<a class="next wrap" href="../{nxt['slug']}/index.html">
+<div class="next-rij wrap">
+<a class="next" href="../{nxt['slug']}/index.html">
   <span><span class="next-label">Volgend project</span>
   <span class="next-title">{E(nxt['titel'])}</span></span>
   <span class="next-go">{ARROW_SVG}</span>
-</a>"""
+</a>
+<a class="alle-cases" href="../werk/index.html"><span class="ac-raster" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alle cases</a>
+</div>"""
     first = (re.split(r"\n\s*\n", c.get("uitleg") or "") or [""])[0].strip() or c["titel"]
     write(f"{s}/index.html", page(c["titel"], body, 1, first))
 

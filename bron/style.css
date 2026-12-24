@@ -823,3 +823,11 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .next-go svg { width: 20px; height: 20px; }
 .next:hover .next-go { transform: translateX(4px); }
 .next { align-items: flex-end; } .next-go { padding-bottom: 4px; }
+/* volgend project + link naar alle cases */
+.next-rij { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(29,30,33,.15); margin-top: clamp(56px, 8vw, 120px); margin-bottom: clamp(40px, 6vw, 80px); }
+.next-rij .next { border-top: 0; margin: 0; }
+.alle-cases { display: inline-flex; align-items: center; gap: 10px; padding: 0 0 clamp(24px, 3vw, 36px); color: var(--ink); text-decoration: none; font: 600 15px var(--display); white-space: nowrap; }
+.ac-raster { display: grid; grid-template-columns: 7px 7px; gap: 3px; }
+.ac-raster i { width: 7px; height: 7px; border-radius: 2px; background: currentColor; transition: transform .2s; }
+.alle-cases:hover .ac-raster i:nth-child(1), .alle-cases:hover .ac-raster i:nth-child(4) { transform: scale(.7); }
+.alle-cases:hover { text-decoration: underline; text-underline-offset: 4px; }
