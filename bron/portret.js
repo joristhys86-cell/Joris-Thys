@@ -148,7 +148,7 @@
   requestAnimationFrame(frame);
 })();
 
-/* ---------- spoor in de achtergrond: regenboog-kleurverloop waar de muis beweegt ---------- */
+/* ---------- spoor in de achtergrond: één effen kleur, als een dikke penseelstreek ---------- */
 (function () {
   const fig = document.querySelector('.o-portret.jt');
   if (!fig || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
@@ -156,26 +156,33 @@
   const ctx = c.getContext('2d'); let w = 0, h = 0;
   function maat() { const r = fig.getBoundingClientRect(), dpr = devicePixelRatio || 1; w = r.width; h = r.height; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   maat(); new ResizeObserver(maat).observe(fig);
-  const vlekken = []; let vorige = null, tint = 0;
+  // kies uit het palet de kleur die het meest afsteekt tegen de huidige achtergrond
+  const PALET = [[242,181,165],[47,92,78],[169,203,228],[244,201,93]];
+  let kleur = 'rgb(242,181,165)';
+  function kies() {
+    const m = getComputedStyle(fig).backgroundColor.match(/\d+/g); if (!m) return;
+    const bg = m.slice(0, 3).map(Number);
+    let best = PALET[0], d = -1;
+    for (const p of PALET) { const e = (p[0]-bg[0])**2 + (p[1]-bg[1])**2 + (p[2]-bg[2])**2; if (e > d) { d = e; best = p; } }
+    kleur = `rgb(${best.join(',')})`;
+  }
+  kies(); new MutationObserver(() => setTimeout(kies, 650)).observe(fig, { attributes: true, attributeFilter: ['style'] });
+  const punten = [];
   fig.addEventListener('pointermove', e => {
-    const r = fig.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (vorige) {
-      const dx = x - vorige.x, dy = y - vorige.y, d = Math.hypot(dx, dy);
-      for (let i = 0; i < d; i += 8) { tint = (tint + 2.2) % 360; vlekken.push({ x: vorige.x + dx * i / d, y: vorige.y + dy * i / d, r: 34, t: 0, h: tint }); }
-    }
-    vorige = { x, y };
+    const r = fig.getBoundingClientRect();
+    punten.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
   });
-  fig.addEventListener('pointerleave', () => vorige = null);
-  (function teken() {
+  const LEVEN = 900, DIK = 46;
+  (function teken(nu) {
     ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < vlekken.length; i++) {
-      const v = vlekken[i]; v.t += 1; v.r += .5;
-      const a = Math.max(0, 1 - v.t / 90);
-      const g = ctx.createRadialGradient(v.x, v.y, 0, v.x, v.y, v.r);
-      g.addColorStop(0, `hsla(${v.h},85%,65%,${.32 * a})`); g.addColorStop(1, `hsla(${v.h},85%,65%,0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, 7); ctx.fill();
+    while (punten.length && nu - punten[0].t > LEVEN) punten.shift();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = kleur;
+    for (let i = 1; i < punten.length; i++) {
+      const a = punten[i - 1], b = punten[i];
+      const k = 1 - (nu - b.t) / LEVEN;               // jongere stukken zijn dikker
+      ctx.lineWidth = Math.max(1, DIK * k);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
-    while (vlekken.length && vlekken[0].t >= 90) vlekken.shift();
     requestAnimationFrame(teken);
-  })();
+  })(performance.now());
 })();
