@@ -180,21 +180,27 @@
     kleur = `rgb(${best.join(',')})`;
   }
   kies(); new MutationObserver(() => setTimeout(kies, 650)).observe(fig, { attributes: true, attributeFilter: ['style'] });
-  const punten = [];
-  fig.addEventListener('pointermove', e => {
-    const r = fig.getBoundingClientRect();
-    punten.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-  });
-  const LEVEN = 900, DIK = 46;
+  // de pen volgt de muis met wat vertraging: zo wordt de lijn vloeiend
+  const punten = []; let doel = null, pen = null, binnen = false;
+  fig.addEventListener('pointermove', e => { const r = fig.getBoundingClientRect(); doel = { x: e.clientX - r.left, y: e.clientY - r.top }; if (!binnen) { pen = { ...doel }; binnen = true; } });
+  fig.addEventListener('pointerleave', () => { binnen = false; });
+  const LEVEN = 1100, DIK = 22;
   (function teken(nu) {
-    ctx.clearRect(0, 0, w, h);
+    if (binnen && doel && pen) {
+      pen.x += (doel.x - pen.x) * .22; pen.y += (doel.y - pen.y) * .22;
+      const l = punten[punten.length - 1];
+      if (!l || Math.hypot(pen.x - l.x, pen.y - l.y) > 1.5) punten.push({ x: pen.x, y: pen.y, t: nu });
+    }
     while (punten.length && nu - punten[0].t > LEVEN) punten.shift();
+    ctx.clearRect(0, 0, w, h);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = kleur;
-    for (let i = 1; i < punten.length; i++) {
-      const a = punten[i - 1], b = punten[i];
-      const k = 1 - (nu - b.t) / LEVEN;               // jongere stukken zijn dikker
-      ctx.lineWidth = Math.max(1, DIK * k);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    // vloeiende bochten door de middens van de stukjes, dunner naar achteren
+    for (let i = 2; i < punten.length; i++) {
+      const p0 = punten[i - 2], p1 = punten[i - 1], p2 = punten[i];
+      const m1 = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 }, m2 = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+      const k = 1 - (nu - p1.t) / LEVEN;
+      ctx.lineWidth = Math.max(1, DIK * Math.sqrt(Math.max(0, k)));
+      ctx.beginPath(); ctx.moveTo(m1.x, m1.y); ctx.quadraticCurveTo(p1.x, p1.y, m2.x, m2.y); ctx.stroke();
     }
     requestAnimationFrame(teken);
   })(performance.now());
