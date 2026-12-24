@@ -69,7 +69,7 @@
     pet.style.opacity = 0;
     setTimeout(() => { pet.style.backgroundImage = `url("${u}")`; pet.style.opacity = 1; }, 280);
   }
-  let n = 0, kick = 0; const cache = {};
+  let n = 0, kick = 0, vorigeBg = ''; const cache = {};
   function toon(first) {
     let bg, show;
     if (eigenMode) {
@@ -101,6 +101,19 @@
       };
       if (!first) { pattern.style.opacity = 0; scrib.style.opacity = 0; }
     }
+    // nooit twee keer na elkaar dezelfde achtergrond: kies dan de volgende kleur uit de rij
+    const ACHTER = ['#2F5C4E', '#A9CBE4', '#F2B5A5', '#F4C95D'];
+    const norm = c => (c || '').toLowerCase();
+    if (!first && norm(bg) === norm(vorigeBg)) {
+      const hemd = getComputedStyle(clothes).backgroundColor.match(/\d+/g) || [];
+      const hex = '#' + hemd.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+      let i = ACHTER.findIndex(c => norm(c) === norm(bg));
+      for (let k = 1; k <= ACHTER.length; k++) {                 // volgende kleur, maar niet die van het hemd
+        const c = ACHTER[(i + k) % ACHTER.length];
+        if (norm(c) !== norm(vorigeBg) && norm(c) !== hex) { bg = c; break; }
+      }
+    }
+    vorigeBg = bg;
     fig.style.backgroundColor = bg;
     // 'Volg mijn werk' kleurt mee met de achtergrond van het portret (met leesbare tekstkleur)
     const hx = (bg || '').replace('#', ''), rgb = hx.length === 6 ? [0, 2, 4].map(i => parseInt(hx.substr(i, 2), 16)) : null;
