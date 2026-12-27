@@ -205,7 +205,11 @@ for i, c in enumerate(CASES):
               ("Tekst", c.get("tekst")), ("Illustratie", c.get("illustratie")), ("Vormgeving", c.get("vormgeving")),
               ("Samenwerking", c.get("samenwerking"))]
     regels += [(x.get("rol", ""), x.get("naam", "")) for x in c["credits"]]
-    cred = "\n".join(f'      <div><dt>{E(r)}</dt><dd>{E(n)}</dd></div>' for r, n in regels if (n or "").strip())
+    def _dd(r, n):
+        if r == "Functie" and " · " in n:   # functies onder elkaar, met een stippellijn ertussen
+            return '<dd class="cb-functies">' + "".join(f"<span>{E(f)}</span>" for f in n.split(" · ")) + "</dd>"
+        return f"<dd>{E(n)}</dd>"
+    cred = "\n".join(f'      <div><dt>{E(r)}</dt>{_dd(r, n)}</div>' for r, n in regels if (n or "").strip())
     cred = f'    <dl class="cb-lijst">\n{cred}\n    </dl>' if cred else ""
     # elk beeld: stijl tegel / los (tekening zonder achtergrond) / roze (op een roze vlak), breedte vol / half
     # breedtes op een raster van 4 kolommen: vol/scherm/smal = 4, half = 2, kwart = 1.

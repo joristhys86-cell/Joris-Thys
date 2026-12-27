@@ -831,3 +831,8 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .ac-raster i { width: 7px; height: 7px; border-radius: 2px; background: currentColor; transition: transform .2s; }
 .alle-cases:hover .ac-raster i:nth-child(1), .alle-cases:hover .ac-raster i:nth-child(4) { transform: scale(.7); }
 .alle-cases:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* functies onder elkaar met stippellijn ertussen */
+.cb-functies span { display: block; padding: 6px 0; }
+.cb-functies span:first-child { padding-top: 0; }
+.cb-functies span:last-child { padding-bottom: 0; }
+.cb-functies span + span { border-top: 1.5px dotted rgba(29,30,33,.4); }
