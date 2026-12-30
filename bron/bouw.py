@@ -85,6 +85,7 @@ def _links(h):
         if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", url): url = "https://" + url
         ext = ' target="_blank" rel="noopener"' if url.startswith("http") and "joristhys" not in url else ""
         return f'<a class="tlink" href="{E(url)}"{ext}>{m.group(1)}</a>'
+    h = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h)   # **vet**
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ln, h)
 
 
@@ -321,7 +322,7 @@ for i, c in enumerate(CASES):
                 if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", _url): _url = "https://" + _url
                 _ext = ' target="_blank" rel="noopener"' if _url.startswith("http") else ""
                 _knop = f'\n      <a class="b-tekst-link" href="{E(_url)}"{_ext}>{E(b["link_tekst"].strip())} <span aria-hidden="true">→</span></a>'
-            _tk = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', alinea(b.get("tekst"), "      "))
+            _tk = alinea(b.get("tekst"), "      ")
             figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{_tk}{_knop}\n  </div></figure>')
         elif naast and stijl == "roze":
             reeks = [b["beeld"]] + naast
