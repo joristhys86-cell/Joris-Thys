@@ -281,6 +281,9 @@ for i, c in enumerate(CASES):
                            f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>'))
         else:
             figs.append(f'  <figure class="b-{stijl} b-{breed}{" b-rij" if n in gemengd else ""}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+    for _n, _b in enumerate(blokken):
+        if _n < len(figs) and _b.get("uitlijning") in ("onder", "boven"):
+            figs[_n] = figs[_n].replace('class="', f'class="u-{_b["uitlijning"]} ', 1)
     for _n, _st in start.items():
         if _n < len(figs):
             figs[_n] = figs[_n].replace("<figure ", f'<figure style="grid-column-start:{_st}" ', 1)

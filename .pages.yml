@@ -91,6 +91,14 @@ content:
                 - { value: kwart, label: "Kwart breedte (vier naast elkaar)" }
                 - { value: scherm, label: "Schermvullend (van rand tot rand)" }
                 - { value: smal, label: "Klein, met veel wit errond" }
+          - name: uitlijning
+            label: "Uitlijning in het vak (voor Los en Volledig tonen)"
+            type: select
+            options:
+              values:
+                - { value: midden, label: "Midden" }
+                - { value: onder, label: "Onderaan (op één lijn met de onderkant van het beeld ernaast)" }
+                - { value: boven, label: "Bovenaan" }
           - name: eronder
             label: Extra beelden eronder (gestapeld in hetzelfde vak)
             description: "Bv. twee liggende prenten onder elkaar, samen even hoog als het beeld ernaast. Ze worden heel getoond, niet bijgesneden."

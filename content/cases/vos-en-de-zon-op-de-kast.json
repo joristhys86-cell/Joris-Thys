@@ -18,7 +18,8 @@
     {
       "beeld": "/images/Intro_vosje.png",
       "stijl": "los",
-      "breedte": "half"
+      "breedte": "half",
+      "uitlijning": "onder"
     },
     {
       "beeld": "/images/WWW_Vos.jpg",
