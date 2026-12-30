@@ -84,7 +84,8 @@ def _links(h):
         url = m.group(2).replace("&amp;", "&")
         if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", url): url = "https://" + url
         ext = ' target="_blank" rel="noopener"' if url.startswith("http") and "joristhys" not in url else ""
-        return f'<a class="tlink" href="{E(url)}"{ext}>{m.group(1)}</a>'
+        dc = ' data-contact="Lezing of workshop"' if url.endswith("#contact") else ""
+        return f'<a class="tlink" href="{E(url)}"{ext}{dc}>{m.group(1)}</a>'
     h = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h)   # **vet**
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ln, h)
 
@@ -248,7 +249,8 @@ def linkknop(tekst, url):
     url = (url or "").strip() or "../index.html#contact"
     if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", url): url = "https://" + url
     ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
-    return f'\n    <a class="b-tekst-link" href="{E(url)}"{ext}>{E(tekst)} <span aria-hidden="true">→</span></a>'
+    dc = ' data-contact="Lezing of workshop"' if url.endswith("#contact") else ""
+    return f'\n    <a class="b-tekst-link" href="{E(url)}"{ext}{dc}>{E(tekst)} <span aria-hidden="true">→</span></a>'
 
 
 def groups(tags):
@@ -321,7 +323,8 @@ for i, c in enumerate(CASES):
                 if not _url or " " in _url: _url = "../index.html#contact"   # geen geldig adres: naar het contactvak
                 if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", _url): _url = "https://" + _url
                 _ext = ' target="_blank" rel="noopener"' if _url.startswith("http") else ""
-                _knop = f'\n      <a class="b-tekst-link" href="{E(_url)}"{_ext}>{E(b["link_tekst"].strip())} <span aria-hidden="true">→</span></a>'
+                _dc = ' data-contact="Lezing of workshop"' if _url.endswith("#contact") else ""
+                _knop = f'\n      <a class="b-tekst-link" href="{E(_url)}"{_ext}{_dc}>{E(b["link_tekst"].strip())} <span aria-hidden="true">→</span></a>'
             _tk = alinea(b.get("tekst"), "      ")
             figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{_tk}{_knop}\n  </div></figure>')
         elif naast and stijl == "roze":
