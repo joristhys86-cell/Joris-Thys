@@ -23,7 +23,7 @@
     {
       "beeld": "/images/WWW_Vos.jpg",
       "stijl": "roze",
-      "breedte": "half",
+      "breedte": "vol",
       "carrousel": [
         "/images/WWW_Vos2.jpg",
         "/images/WWW_Vos3.jpg"
