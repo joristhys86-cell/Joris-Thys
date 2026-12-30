@@ -269,7 +269,9 @@ for i, c in enumerate(CASES):
                     vh = ' style="--ratio:3 / 2"'
             figs.append(f'  <figure class="b-{stijl} b-{breed} b-car{" b-heel" if vh else ""}{" b-rij" if n in gemengd else ""}"><div class="carousel"{vh}><div class="ctrack">{slides}</div>'
                         f'<span class="ccount">1 / {len(reeks)}</span>'
-                        f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>')
+                        + (f'<button class="cbtn cprev cpijl" aria-label="Vorig beeld"><svg viewBox="0 0 24 24"><path d="M21 12H4M10 5l-7 7 7 7"/></svg></button>'
+                           f'<button class="cbtn cnext cpijl" aria-label="Volgend beeld"><svg viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button></div></figure>' if vh else
+                           f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>'))
         else:
             figs.append(f'  <figure class="b-{stijl} b-{breed}{" b-rij" if n in gemengd else ""}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
     lead, rest = "", "\n".join(figs)

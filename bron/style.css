@@ -858,3 +858,21 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-roze.b-car.b-heel { background: var(--c-pink); }
 .cb-beelden .b-volledig.b-car.b-heel { background: var(--soft); }
 .cb-beelden .b-car.b-heel .cslide img { width: 100%; height: 100%; max-height: none; }
+/* carrousel op een vlak: grote, losse pijlen (naast het beeld bij volle breedte, anders eronder) */
+.cb-beelden .b-car.b-heel { display: flex; flex-direction: column; justify-content: center; }
+.cb-beelden .b-car.b-heel .carousel { overflow: visible; margin-bottom: 64px; }
+.cb-beelden .b-car.b-heel .ctrack { border-radius: 6px; }
+.cb-beelden .b-car.b-heel .cpijl { width: 56px; height: 56px; padding: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; color: var(--ink); display: grid; place-items: center; transition: transform .15s;
+  top: calc(100% + 8px); translate: none; }
+.cb-beelden .b-car.b-heel .cpijl svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
+.cb-beelden .b-car.b-heel .cpijl:hover { background: none; color: var(--ink); }
+.cb-beelden .b-car.b-heel .cprev { left: auto; right: calc(50% + 8px); }
+.cb-beelden .b-car.b-heel .cnext { right: auto; left: calc(50% + 8px); }
+.cb-beelden .b-car.b-heel .cprev:hover { transform: translateX(-4px); }
+.cb-beelden .b-car.b-heel .cnext:hover { transform: translateX(4px); }
+@media (min-width: 1101px) {
+  .cb-beelden .b-vol.b-car.b-heel .carousel { margin-bottom: 0; }
+  .cb-beelden .b-vol.b-car.b-heel .cpijl { top: 50%; translate: 0 -50%; }
+  .cb-beelden .b-vol.b-car.b-heel .cprev { right: calc(100% + clamp(8px, 1.5vw, 24px)); }
+  .cb-beelden .b-vol.b-car.b-heel .cnext { left: calc(100% + clamp(8px, 1.5vw, 24px)); }
+}
