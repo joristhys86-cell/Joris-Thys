@@ -121,7 +121,7 @@ VER = hashlib.md5((CSS + JS + PJS).encode("utf-8")).hexdigest()[:8]   # nieuwe v
 HEADER = """<header class="top">
   <a class="wordmark" href="{r}index.html">Joris Thys</a>
   <nav aria-label="Hoofdmenu">
-    <a href="{r}index.html">Home</a>
+    <a href="{r}werk/index.html">Werk</a>
     <a href="{r}over/index.html">Over mij</a>
     <a href="{r}index.html#contact" data-contact>Contact</a>
   </nav>
