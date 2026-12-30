@@ -197,6 +197,36 @@ def tags_html(tags):
     return "".join(f'<span class="tag">{E(t)}</span>' for t in tags)
 
 
+VLAK = {"roze": "#ffb8e3", "lila": "#e3e3ff", "geel": "#ffe08a", "groen": "#cfe8d6", "blauw": "#cfe2f3", "grijs": "#f3f2ee"}
+_vlakcache = {}
+def vlakkleur(b):
+    """Kleur van het vlak achter een beeld: gekozen, eigen code, of afgeleid uit de prent."""
+    k = b.get("kleur") or ""
+    if k in VLAK: return VLAK[k]
+    if k == "eigen":
+        c = (b.get("eigen_kleur") or "").strip().lstrip("#")
+        return "#" + c if re.fullmatch(r"[0-9a-fA-F]{6}", c) else ""
+    if k != "prent" or not b.get("beeld"): return ""
+    pad_ = os.path.join(ROOT, b["beeld"].lstrip("/"))
+    if pad_ in _vlakcache: return _vlakcache[pad_]
+    try:
+        import colorsys
+        from PIL import Image as _I
+        im = _I.open(pad_).convert("RGB"); im.thumbnail((120, 120))
+        best, score = (255, 184, 227), -1
+        for n, (r, g, bl) in im.quantize(8).convert("RGB").getcolors(20000) or []:
+            h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, bl / 255)
+            sc = n * (sat ** 1.5) * (1 - abs(l - .5))      # veel voorkomend en kleurrijk
+            if sc > score: best, score = (r, g, bl), sc
+        h, l, sat = colorsys.rgb_to_hls(*(v / 255 for v in best))
+        r, g, bl = colorsys.hls_to_rgb(h, .86, min(.75, max(.35, sat)))   # zachte, lichte tint
+        c = "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(bl * 255))
+    except Exception:
+        c = ""
+    _vlakcache[pad_] = c
+    return c
+
+
 def groups(tags):
     t = set(tags)
     return " ".join(g for g, ok in (("illustratie", "Illustratie" in t),
@@ -286,6 +316,10 @@ for i, c in enumerate(CASES):
                            f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>'))
         else:
             figs.append(f'  <figure class="b-{stijl} b-{breed}{" b-rij" if n in gemengd else ""}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+    for _n, _b in enumerate(blokken):
+        _vk = vlakkleur(_b)
+        if _n < len(figs) and _vk and (_b.get("stijl") in ("roze", "volledig")):
+            figs[_n] = figs[_n].replace("<figure ", f'<figure data-vlak style="--vlak:{_vk}" ', 1)
     for _n, _b in enumerate(blokken):
         if _n < len(figs) and _b.get("uitlijning") in ("onder", "boven"):
             figs[_n] = figs[_n].replace('class="', f'class="u-{_b["uitlijning"]} ', 1)

@@ -892,3 +892,8 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .u-boven { align-content: start; align-items: start; padding-top: 0; }
 .cb-beelden .b-volledig.u-onder { padding-bottom: clamp(18px, 3vw, 44px); }
 .cb-beelden .b-volledig.u-boven { padding-top: clamp(18px, 3vw, 44px); }
+/* eigen kleur van het vlak */
+.cb-beelden figure[data-vlak], .cb-beelden figure[data-vlak].b-roze, .cb-beelden figure[data-vlak].b-volledig,
+.cb-beelden .b-roze.b-car.b-heel[data-vlak], .cb-beelden .b-volledig.b-car.b-heel[data-vlak] { background: var(--vlak); }
+.cb-beelden figure[data-vlak].b-stapel { background: none; }
+.cb-beelden figure[data-vlak].b-stapel .st-item { background: var(--vlak); }

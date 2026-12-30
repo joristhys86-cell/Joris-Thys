@@ -91,6 +91,24 @@ content:
                     - { value: kwart, label: "Kwart" }
                     - { value: scherm, label: "Schermvullend" }
                     - { value: smal, label: "Klein, veel wit errond" }
+              - name: kleur
+                label: Kleur van het vlak
+                description: "Bij Roze vlak en Volledig. 'Uit de prent' kiest zelf een zachte kleur die bij het beeld past. Of typ een eigen kleurcode bij Eigen kleur."
+                type: select
+                options:
+                  values:
+                    - { value: prent, label: "Uit de prent (automatisch)" }
+                    - { value: roze, label: "Roze" }
+                    - { value: lila, label: "Lila" }
+                    - { value: geel, label: "Geel" }
+                    - { value: groen, label: "Groen" }
+                    - { value: blauw, label: "Lichtblauw" }
+                    - { value: grijs, label: "Lichtgrijs" }
+                    - { value: eigen, label: "Eigen kleur (hieronder)" }
+              - name: eigen_kleur
+                label: Eigen kleur
+                description: "Kleurcode, bv. #F4C95D. Alleen als Kleur op 'Eigen kleur' staat."
+                type: string
               - name: uitlijning
                 label: Uitlijning
                 description: "Alleen bij Los en Volledig."
