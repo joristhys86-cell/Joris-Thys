@@ -847,3 +847,14 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-tekst-in p:last-child { margin-bottom: 0; }
 .cb-beelden .b-tekst.b-vol, .cb-beelden .b-tekst.b-smal { background: none; justify-content: center; }
 .cb-beelden .b-tekst.b-vol .b-tekst-in, .cb-beelden .b-tekst.b-smal .b-tekst-in { padding-inline: 0; }
+/* carrousel op een vlak: beelden heel, in hun eigen verhouding */
+.cb-beelden .b-car.b-heel { display: block; }
+.cb-beelden .b-car.b-heel .carousel, .cb-beelden .b-rij.b-car.b-heel .carousel { position: relative; inset: auto; aspect-ratio: var(--ratio); width: 100%; height: auto; border-radius: 6px; background: transparent; }
+.cb-beelden .b-car.b-heel .cslide img { object-fit: contain; }
+.cb-beelden .b-roze.b-car.b-heel { padding: clamp(24px, 5vw, 64px); }
+.cb-beelden .b-roze.b-vol.b-car.b-heel .carousel { max-width: 1100px; margin-inline: auto; }
+.cb-beelden .b-volledig.b-car.b-heel { padding: clamp(18px, 3vw, 44px); }
+.cb-beelden .b-rij.b-car.b-heel { aspect-ratio: auto; }
+.cb-beelden .b-roze.b-car.b-heel { background: var(--c-pink); }
+.cb-beelden .b-volledig.b-car.b-heel { background: var(--soft); }
+.cb-beelden .b-car.b-heel .cslide img { width: 100%; height: 100%; max-height: none; }

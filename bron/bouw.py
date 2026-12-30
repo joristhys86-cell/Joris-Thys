@@ -259,7 +259,15 @@ for i, c in enumerate(CASES):
         elif extra:
             reeks = [b["beeld"]] + extra
             slides = "".join(f'<div class="cslide"><img loading="lazy" src="{img(x, 1)}" alt=""></div>' for x in reeks)
-            figs.append(f'  <figure class="b-{stijl} b-{breed} b-car{" b-rij" if n in gemengd else ""}"><div class="carousel"><div class="ctrack">{slides}</div>'
+            vh = ""
+            if stijl in ("roze", "volledig"):          # op een vlak: beelden heel tonen, in hun eigen verhouding
+                try:
+                    from PIL import Image as _I
+                    _w, _h = _I.open(os.path.join(ROOT, b["beeld"].lstrip("/"))).size
+                    vh = f' style="--ratio:{_w} / {_h}"'
+                except Exception:
+                    vh = ' style="--ratio:3 / 2"'
+            figs.append(f'  <figure class="b-{stijl} b-{breed} b-car{" b-heel" if vh else ""}{" b-rij" if n in gemengd else ""}"><div class="carousel"{vh}><div class="ctrack">{slides}</div>'
                         f'<span class="ccount">1 / {len(reeks)}</span>'
                         f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>')
         else:
@@ -616,6 +624,24 @@ if not PREVIEW:
     shutil.copy(os.path.join(HERE, "portret.js"), os.path.join(OUT, "portret.js"))
     if os.path.isdir(os.path.join(ROOT, "images")):
         shutil.copytree(os.path.join(ROOT, "images"), os.path.join(OUT, "images"), dirs_exist_ok=True)
+        # zware foto's verkleinen voor het web (het origineel in de repo blijft onaangeroerd)
+        try:
+            from PIL import Image as _I, ImageOps as _O
+            for _r, _d, _fs in os.walk(os.path.join(OUT, "images")):
+                for _f in _fs:
+                    _p = os.path.join(_r, _f); _e = _f.lower().rsplit(".", 1)[-1]
+                    if _e not in ("jpg", "jpeg", "png") or os.path.getsize(_p) < 1_200_000:
+                        continue
+                    _im = _I.open(_p)
+                    if max(_im.size) <= 2400 and _e == "png":
+                        continue
+                    _im = _O.exif_transpose(_im); _im.thumbnail((2400, 2400))
+                    if _e == "png":
+                        _im.save(_p)
+                    else:
+                        _im.convert("RGB").save(_p, quality=84, progressive=True)
+        except ImportError:
+            pass
     write(".nojekyll", "")
 
 print(f"Klaar: {len(CASES)} cases, {len(MW.get('beelden', []))} beelden in Meer werk → {OUT}")
