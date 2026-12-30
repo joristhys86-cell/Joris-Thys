@@ -37,7 +37,7 @@
     {
       "beeld": "/images/VOS_Solo1.png",
       "stijl": "los",
-      "breedte": "kwart",
+      "breedte": "half",
       "eronder": [
         "/images/VOS_Solo2.png"
       ]
