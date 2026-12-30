@@ -9,6 +9,7 @@
   "uitleg": "Branding voor Athena Uitgevers, een nieuwe uitgeverij voor studenten en professionals.",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/inleiding.png",
       "weergave": {
         "stijl": "tegel",
@@ -16,6 +17,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-uitgevers-logo-zwart.png",
       "weergave": {
         "stijl": "tegel",
@@ -23,6 +25,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/aw-businesscard.png",
       "weergave": {
         "stijl": "tegel",
@@ -30,6 +33,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/imac.png",
       "weergave": {
         "stijl": "tegel",
@@ -37,6 +41,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-uitgevers-branding22.png",
       "weergave": {
         "stijl": "tegel",
@@ -44,6 +49,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-001.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -51,6 +57,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-balans-0015.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -58,6 +65,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/au-cursus.png",
       "weergave": {
         "stijl": "tegel",
@@ -65,6 +73,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-uitgevers-logobeeld.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -72,6 +81,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-1.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -79,6 +89,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/athena-uitgevers/athena-publishers-linkedin-posts-5.jpg",
       "weergave": {
         "stijl": "tegel",

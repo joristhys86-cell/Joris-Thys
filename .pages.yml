@@ -68,26 +68,108 @@ content:
             type: image
             list: true
       - name: beelden
-        label: Beelden op de case-pagina
-        description: "Per beeld kies je de stijl en de breedte. Sleep om de volgorde te wijzigen."
-        type: object
+        label: Vakken op de case-pagina
+        description: "Kies bij Add item een Beeldvak of een Tekstvak. Sleep om de volgorde te wijzigen."
+        type: block
         list: true
-        fields:
-          - { name: beeld, label: Beeld, type: image }
-          - name: weergave
-            label: WEERGAVE
-            type: object
+        blockKey: soort
+        blocks:
+          - name: beeld
+            label: Beeldvak
             fields:
-              - name: stijl
-                label: Stijl
-                type: select
-                default: tegel
-                options:
-                  values:
-                    - { value: tegel, label: "Tegel: vult het vak (kan bijsnijden)" }
-                    - { value: los, label: "Los: zonder vlak, op wit" }
-                    - { value: volledig, label: "Volledig: heel tonen, op grijs vlak" }
-                    - { value: roze, label: "Roze vlak" }
+              - { name: beeld, label: Beeld, type: image }
+              - name: weergave
+                label: WEERGAVE
+                type: object
+                fields:
+                  - name: stijl
+                    label: Stijl
+                    type: select
+                    default: tegel
+                    options:
+                      values:
+                        - { value: tegel, label: "Tegel: vult het vak (kan bijsnijden)" }
+                        - { value: los, label: "Los: zonder vlak, op wit" }
+                        - { value: volledig, label: "Volledig: heel tonen, op grijs vlak" }
+                        - { value: roze, label: "Roze vlak" }
+                  - name: breedte
+                    label: Breedte
+                    type: select
+                    default: half
+                    options:
+                      values:
+                        - { value: vol, label: "Vol" }
+                        - { value: half, label: "Half" }
+                        - { value: kwart, label: "Kwart" }
+                        - { value: scherm, label: "Schermvullend" }
+                        - { value: smal, label: "Klein, veel wit errond" }
+                  - name: kleur
+                    label: Kleur van het vlak
+                    description: "Bij Roze vlak en Volledig. 'Uit de prent' kiest zelf een zachte kleur die bij het beeld past. Of typ een eigen kleurcode bij Eigen kleur."
+                    type: select
+                    options:
+                      values:
+                        - { value: prent, label: "Uit de prent (automatisch)" }
+                        - { value: roze, label: "Roze" }
+                        - { value: lila, label: "Lila" }
+                        - { value: geel, label: "Geel" }
+                        - { value: groen, label: "Groen" }
+                        - { value: blauw, label: "Lichtblauw" }
+                        - { value: grijs, label: "Lichtgrijs" }
+                        - { value: eigen, label: "Eigen kleur (hieronder)" }
+                  - name: eigen_kleur
+                    label: Eigen kleur
+                    description: "Kleurcode, bv. #F4C95D. Alleen als Kleur op 'Eigen kleur' staat."
+                    type: string
+                  - name: uitlijning
+                    label: Uitlijning
+                    description: "Alleen bij Los en Volledig."
+                    type: select
+                    options:
+                      values:
+                        - { value: midden, label: "Midden" }
+                        - { value: onder, label: "Onderaan" }
+                        - { value: boven, label: "Bovenaan" }
+              - name: meer
+                label: MEER BEELDEN IN DIT VAK (optioneel)
+                description: "Klik op Add item om te openen: carrousel, beelden eronder of ernaast."
+                type: object
+                list:
+                  max: 1
+                  collapsible:
+                    collapsed: true
+                    summary: "Meer beelden"
+                fields:
+                  - name: carrousel
+                    label: Carrousel
+                    description: "Doorbladeren met pijltjes, na het beeld hierboven."
+                    type: image
+                    list: true
+                  - name: eronder
+                    label: Eronder
+                    description: "Gestapeld onder het beeld, samen even hoog als het vak ernaast."
+                    type: image
+                    list: true
+                  - name: naast
+                    label: Ernaast
+                    description: "Alleen bij Roze vlak: naast elkaar op hetzelfde vlak."
+                    type: image
+                    list: true
+          - name: tekst
+            label: Tekstvak
+            fields:
+              - name: tekst
+                label: Tekst
+                description: "Lege regel = nieuwe alinea. **vet** maakt vet, [tekst](adres) maakt een link."
+                type: text
+              - name: link_tekst
+                label: Knop (tekst)
+                description: "Bv. Contacteer me. Komt als knop onder de tekst."
+                type: string
+              - name: link
+                label: Knop (adres)
+                description: "Leeg laten = het contactvenster opent. Of een webadres, of mailto:info@joristhys.be"
+                type: string
               - name: breedte
                 label: Breedte
                 type: select
@@ -97,82 +179,6 @@ content:
                     - { value: vol, label: "Vol" }
                     - { value: half, label: "Half" }
                     - { value: kwart, label: "Kwart" }
-                    - { value: scherm, label: "Schermvullend" }
-                    - { value: smal, label: "Klein, veel wit errond" }
-              - name: kleur
-                label: Kleur van het vlak
-                description: "Bij Roze vlak en Volledig. 'Uit de prent' kiest zelf een zachte kleur die bij het beeld past. Of typ een eigen kleurcode bij Eigen kleur."
-                type: select
-                options:
-                  values:
-                    - { value: prent, label: "Uit de prent (automatisch)" }
-                    - { value: roze, label: "Roze" }
-                    - { value: lila, label: "Lila" }
-                    - { value: geel, label: "Geel" }
-                    - { value: groen, label: "Groen" }
-                    - { value: blauw, label: "Lichtblauw" }
-                    - { value: grijs, label: "Lichtgrijs" }
-                    - { value: eigen, label: "Eigen kleur (hieronder)" }
-              - name: eigen_kleur
-                label: Eigen kleur
-                description: "Kleurcode, bv. #F4C95D. Alleen als Kleur op 'Eigen kleur' staat."
-                type: string
-              - name: uitlijning
-                label: Uitlijning
-                description: "Alleen bij Los en Volledig."
-                type: select
-                options:
-                  values:
-                    - { value: midden, label: "Midden" }
-                    - { value: onder, label: "Onderaan" }
-                    - { value: boven, label: "Bovenaan" }
-          - name: meer
-            label: MEER BEELDEN IN DIT VAK (optioneel)
-            description: "Klik op Add item om te openen: carrousel, beelden eronder of ernaast."
-            type: object
-            list:
-              max: 1
-              collapsible:
-                collapsed: true
-                summary: "Meer beelden"
-            fields:
-              - name: carrousel
-                label: Carrousel
-                description: "Doorbladeren met pijltjes, na het beeld hierboven."
-                type: image
-                list: true
-              - name: eronder
-                label: Eronder
-                description: "Gestapeld onder het beeld, samen even hoog als het vak ernaast."
-                type: image
-                list: true
-              - name: naast
-                label: Ernaast
-                description: "Alleen bij Roze vlak: naast elkaar op hetzelfde vlak."
-                type: image
-                list: true
-          - name: tekstvak
-            label: TEKST (optioneel)
-            description: "Klik op Add item om te openen: tekst, eventueel met een knop eronder."
-            type: object
-            list:
-              max: 1
-              collapsible:
-                collapsed: true
-                summary: "Tekst"
-            fields:
-              - name: tekst
-                label: Tekst
-                description: "Laat Beeld leeg voor een vak met alleen tekst. Lege regel = nieuwe alinea."
-                type: text
-              - name: link_tekst
-                label: Link (tekst)
-                description: "Bv. Neem gerust contact met me op. Komt als knop onder de tekst."
-                type: string
-              - name: link
-                label: Link (adres)
-                description: "Leeg laten = naar het contactvak. Of een webadres, of mailto:info@joristhys.be"
-                type: string
       - name: volgorde
         label: Volgorde (1 = eerst)
         type: number

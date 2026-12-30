@@ -9,6 +9,7 @@
   "credits": [],
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
       "weergave": {
         "stijl": "tegel",
@@ -16,6 +17,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-4.png",
       "weergave": {
         "stijl": "tegel",
@@ -23,6 +25,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-6.png",
       "weergave": {
         "stijl": "tegel",

@@ -11,6 +11,7 @@
   "vormgeving": "Kris Demey",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
       "weergave": {
         "stijl": "tegel",
@@ -18,6 +19,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_022.png",
       "weergave": {
         "stijl": "tegel",
@@ -25,6 +27,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-002.png",
       "weergave": {
         "stijl": "tegel",
@@ -32,6 +35,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/kopjes-001.png",
       "weergave": {
         "stijl": "los",
@@ -39,6 +43,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-001.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -46,6 +51,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-006.png",
       "weergave": {
         "stijl": "tegel",
@@ -53,6 +59,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/figuur-003.png",
       "weergave": {
         "stijl": "tegel",
@@ -60,6 +67,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/stickers-001b.png",
       "weergave": {
         "stijl": "tegel",
@@ -67,6 +75,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/varia-002.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -74,6 +83,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/kopjes-002.png",
       "weergave": {
         "stijl": "tegel",
@@ -81,6 +91,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-003.png",
       "weergave": {
         "stijl": "tegel",
@@ -88,6 +99,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/varia-003.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -95,6 +107,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/jeugdboekenmaand/figuur-002.png",
       "weergave": {
         "stijl": "tegel",

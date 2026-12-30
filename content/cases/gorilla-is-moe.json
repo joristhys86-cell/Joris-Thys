@@ -9,6 +9,7 @@
   "credits": [],
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/gorilla-is-moe/gorilla-4.png",
       "weergave": {
         "stijl": "tegel",

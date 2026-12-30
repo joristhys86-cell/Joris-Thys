@@ -11,6 +11,7 @@
   "uitgeverij": "De Eenhoorn",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/Vosendezon.png",
       "weergave": {
         "stijl": "tegel",
@@ -18,6 +19,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Intro_vosje.png",
       "weergave": {
         "stijl": "los",
@@ -26,6 +28,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/WWW_Vos.jpg",
       "weergave": {
         "stijl": "roze",
@@ -42,6 +45,7 @@
       ]
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Vos_WIP.png",
       "weergave": {
         "stijl": "tegel",
@@ -49,6 +53,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/VOS_Solo1.png",
       "weergave": {
         "stijl": "los",
@@ -63,6 +68,7 @@
       ]
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Lancernig_002.png",
       "weergave": {
         "stijl": "tegel",
@@ -70,6 +76,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Lancernig_003.png",
       "weergave": {
         "stijl": "tegel",
@@ -77,19 +84,14 @@
       }
     },
     {
-      "weergave": {
-        "stijl": "tegel",
-        "breedte": "half"
-      },
-      "tekstvak": [
-        {
-          "tekst": "‘Vos en de zon op de kast’ werd voorgesteld bij C’mon Ground, een buurtwerking rond een dakmoestuin in Gentbrugge, en tijdens Kinderkunstendag in de bibliotheek van Waregem. Op beide locaties ging een voorleesmoment hand in hand met een creatieve workshop waarin kinderen zelf aan de slag gingen.",
-          "link_tekst": "Interesse in een voorleesmoment of creatieve workshop?",
-          "link": " Neem gerust contact met me op."
-        }
-      ]
+      "soort": "tekst",
+      "tekst": "‘Vos en de zon op de kast’ werd voorgesteld bij C’mon Ground, een buurtwerking rond een dakmoestuin in Gentbrugge, en tijdens Kinderkunstendag in de bibliotheek van Waregem. Op beide locaties ging een voorleesmoment hand in hand met een creatieve workshop waarin kinderen zelf aan de slag gingen.",
+      "link_tekst": "Interesse in een voorleesmoment of creatieve workshop?",
+      "link": " Neem gerust contact met me op.",
+      "breedte": "half"
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Vos_WIP2.png",
       "weergave": {
         "stijl": "tegel",
@@ -97,6 +99,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/Lancernig_001.png",
       "weergave": {
         "stijl": "tegel",

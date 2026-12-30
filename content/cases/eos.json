@@ -9,6 +9,7 @@
   "uitleg": "Samen met Eos Wetenschap werkte ik de eerste editie van De Jonge Uitdagers: een splinternieuw weet- en doeboek voor nieuwsgierige kinderen van 8 tot 12 jaar. Ik zorgde voor de vormgeving, de lay-out én een flinke portie illustraties.",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/spread1.png",
       "weergave": {
         "stijl": "tegel",
@@ -16,6 +17,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/spread2.png",
       "weergave": {
         "stijl": "tegel",
@@ -23,6 +25,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/illustratie-003-vis.png",
       "weergave": {
         "stijl": "tegel",
@@ -30,6 +33,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/fauna-loop.gif",
       "weergave": {
         "stijl": "tegel",
@@ -37,6 +41,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/photoshop-001-hersenen.png",
       "weergave": {
         "stijl": "tegel",
@@ -44,6 +49,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/07-free-a4-a5-magazine-mockup.png",
       "weergave": {
         "stijl": "tegel",
@@ -51,6 +57,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/gezondheid-eos.gif",
       "weergave": {
         "stijl": "tegel",
@@ -58,6 +65,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/otter.png",
       "weergave": {
         "stijl": "tegel",
@@ -65,6 +73,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/astronaut-003.png",
       "weergave": {
         "stijl": "tegel",
@@ -72,6 +81,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/vulkaan.png",
       "weergave": {
         "stijl": "tegel",
@@ -79,6 +89,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/eos/foto-001-vlieg.png",
       "weergave": {
         "stijl": "tegel",

@@ -14,6 +14,7 @@
   "vormgeving": "Joris Thys",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/book-template-dummy.png",
       "weergave": {
         "stijl": "tegel",
@@ -21,6 +22,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-zoekt-009.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -28,6 +30,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-insta2.png",
       "weergave": {
         "stijl": "tegel",
@@ -35,6 +38,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-zoekt-0092.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -42,6 +46,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/001-inge-claessens-5-joris.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -49,6 +54,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-insta1.png",
       "weergave": {
         "stijl": "tegel",
@@ -56,6 +62,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -63,6 +70,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-v001b.jpg",
       "weergave": {
         "stijl": "tegel",

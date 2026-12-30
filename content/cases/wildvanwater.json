@@ -10,6 +10,7 @@
   "credits": [],
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/spread-001.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -17,6 +18,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/spread-003.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -24,6 +26,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/insta-wildvanwater-www3.png",
       "weergave": {
         "stijl": "tegel",
@@ -31,6 +34,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/dsc-4619-small.png",
       "weergave": {
         "stijl": "tegel",
@@ -38,6 +42,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/spread-009.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -45,6 +50,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/spread-002.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -52,6 +58,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/insta-wildvanwater-www.png",
       "weergave": {
         "stijl": "tegel",
@@ -59,6 +66,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/spread-005.jpg",
       "weergave": {
         "stijl": "tegel",
@@ -66,6 +74,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/wildvanwater/insta-wildvanwater-www2.png",
       "weergave": {
         "stijl": "tegel",

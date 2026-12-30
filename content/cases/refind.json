@@ -11,6 +11,7 @@
   "samenwerking": "www.3-4-3.be",
   "beelden": [
     {
+      "soort": "beeld",
       "beeld": "/images/refind/winkel.png",
       "weergave": {
         "stijl": "tegel",
@@ -18,6 +19,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/refind/img-7373.jpeg",
       "weergave": {
         "stijl": "tegel",
@@ -32,6 +34,7 @@
       ]
     },
     {
+      "soort": "beeld",
       "beeld": "/images/refind/whatsapp-image-2025-07-07-at-22-01-28-1.jpeg",
       "weergave": {
         "stijl": "tegel",
@@ -39,6 +42,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/refind/bendito-mockup-lb25-w08-le-label-small.png",
       "weergave": {
         "stijl": "roze",
@@ -56,6 +60,7 @@
       ]
     },
     {
+      "soort": "beeld",
       "beeld": "/images/refind/strepen.png",
       "weergave": {
         "stijl": "tegel",
@@ -63,6 +68,7 @@
       }
     },
     {
+      "soort": "beeld",
       "beeld": "/images/refind/atelier-001b.png",
       "weergave": {
         "stijl": "tegel",
