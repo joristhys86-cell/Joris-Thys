@@ -37,17 +37,32 @@
     {
       "beeld": "/images/VOS_Solo1.png",
       "stijl": "los",
-      "breedte": "half"
+      "breedte": "kwart"
     },
     {
       "beeld": "/images/VOS_Solo2.png",
       "stijl": "los",
-      "breedte": "half"
+      "breedte": "kwart"
     },
     {
       "beeld": "/images/Vos_WIP2.png",
       "stijl": "tegel",
       "breedte": "half"
+    },
+    {
+      "beeld": "/images/Lancernig_001.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/Lancernig_002.png",
+      "stijl": "tegel",
+      "breedte": "kwart"
+    },
+    {
+      "beeld": "/images/Lancernig_003.png",
+      "stijl": "tegel",
+      "breedte": "kwart"
     }
   ],
   "volgorde": 1,
