@@ -38,6 +38,16 @@
       "beeld": "/images/VOS_Solo1.png",
       "stijl": "tegel",
       "breedte": "half"
+    },
+    {
+      "beeld": "/images/VOS_Solo2.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/Vos_WIP2.png",
+      "stijl": "tegel",
+      "breedte": "half"
     }
   ],
   "volgorde": 1,
