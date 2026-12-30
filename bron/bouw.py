@@ -248,6 +248,10 @@ for i, c in enumerate(CASES):
         lazy = "" if n == 0 else ' loading="lazy"'
         extra = [x for x in (b.get("carrousel") or []) if x]
         naast = [x for x in (b.get("naast") or []) if x]
+        onder = [x for x in (b.get("eronder") or []) if x]
+        if b.get("beeld") and onder:   # gestapeld: beelden onder elkaar in één vak
+            figs.append(f'  <figure class="b-stapel b-{stijl} b-{breed}">' + "".join(f'<span class="st-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in [b["beeld"]] + onder) + '</figure>')
+            continue
         if not b.get("beeld"):   # tekstkader
             figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{alinea(b.get("tekst"), "      ")}\n  </div></figure>')
         elif naast and stijl == "roze":

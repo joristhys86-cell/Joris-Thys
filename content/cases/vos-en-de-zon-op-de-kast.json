@@ -37,12 +37,10 @@
     {
       "beeld": "/images/VOS_Solo1.png",
       "stijl": "los",
-      "breedte": "kwart"
-    },
-    {
-      "beeld": "/images/VOS_Solo2.png",
-      "stijl": "los",
-      "breedte": "kwart"
+      "breedte": "kwart",
+      "eronder": [
+        "/images/VOS_Solo2.png"
+      ]
     },
     {
       "beeld": "/images/Vos_WIP2.png",

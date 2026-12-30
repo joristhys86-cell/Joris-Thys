@@ -876,3 +876,13 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
   .cb-beelden .b-vol.b-car.b-heel .cprev { right: calc(100% + clamp(8px, 1.5vw, 24px)); }
   .cb-beelden .b-vol.b-car.b-heel .cnext { left: calc(100% + clamp(8px, 1.5vw, 24px)); }
 }
+/* gestapeld: beelden onder elkaar in één vak, samen zo hoog als de buur */
+.cb-beelden .b-stapel { display: flex; flex-direction: column; gap: clamp(16px, 2.5vw, 36px); background: none; border-radius: 0; overflow: visible; padding: 0; }
+.cb-beelden .b-stapel .st-item { flex: 1 1 0; min-height: 0; display: grid; place-items: center; border-radius: 28px; overflow: hidden; }
+.cb-beelden .b-stapel img { width: 100%; height: 100%; object-fit: contain; }
+.cb-beelden .b-stapel.b-volledig .st-item { background: var(--soft); padding: clamp(12px, 2vw, 28px); }
+.cb-beelden .b-stapel.b-roze .st-item { background: var(--c-pink); padding: clamp(12px, 2vw, 28px); }
+.cb-beelden .b-stapel.b-tegel img { object-fit: cover; }
+@media (max-width: 760px) { .cb-beelden .b-stapel .st-item { flex: none; } .cb-beelden .b-stapel img { height: auto; } }
+.cb-beelden .b-stapel.b-los img, .cb-beelden .b-stapel img { max-width: none; max-height: none; width: 100%; height: 100%; }
+@media (max-width: 760px) { .cb-beelden .b-stapel img { height: auto; } }
