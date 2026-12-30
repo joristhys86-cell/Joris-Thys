@@ -12,56 +12,78 @@
   "beelden": [
     {
       "beeld": "/images/Vosendezon.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/Intro_vosje.png",
-      "stijl": "los",
-      "breedte": "half",
-      "uitlijning": "onder"
+      "weergave": {
+        "stijl": "los",
+        "breedte": "half",
+        "uitlijning": "onder"
+      }
     },
     {
       "beeld": "/images/WWW_Vos.jpg",
-      "stijl": "roze",
-      "breedte": "vol",
-      "carrousel": [
-        "/images/WWW_Vos2.jpg",
-        "/images/WWW_Vos3.jpg"
-      ]
+      "weergave": {
+        "stijl": "roze",
+        "breedte": "vol"
+      },
+      "meer": {
+        "carrousel": [
+          "/images/WWW_Vos2.jpg",
+          "/images/WWW_Vos3.jpg"
+        ]
+      }
     },
     {
       "beeld": "/images/Vos_WIP.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/VOS_Solo1.png",
-      "stijl": "los",
-      "breedte": "half",
-      "eronder": [
-        "/images/VOS_Solo2.png"
-      ]
+      "weergave": {
+        "stijl": "los",
+        "breedte": "half"
+      },
+      "meer": {
+        "eronder": [
+          "/images/VOS_Solo2.png"
+        ]
+      }
     },
     {
       "beeld": "/images/Vos_WIP2.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/Lancernig_001.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/Lancernig_002.png",
-      "stijl": "tegel",
-      "breedte": "kwart"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "kwart"
+      }
     },
     {
       "beeld": "/images/Lancernig_003.png",
-      "stijl": "tegel",
-      "breedte": "kwart"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "kwart"
+      }
     }
   ],
   "volgorde": 1,

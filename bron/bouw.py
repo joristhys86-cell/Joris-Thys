@@ -40,6 +40,11 @@ for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
         for n, b in enumerate(c["beelden"]):
             if isinstance(b, str):
                 b = {"beeld": b, "stijl": "tegel", "breedte": "vol" if n == 0 else "half"}
+            if isinstance(b, dict):   # CMS-groepen (weergave/meer/tekstvak) plat maken
+                b = dict(b)
+                for _g in ("weergave", "meer", "tekstvak"):
+                    for _k, _v in (b.pop(_g, None) or {}).items():
+                        b.setdefault(_k, _v)
             if b and not b.get("beeld") and b.get("carrousel"):   # alleen carrousel ingevuld: eerste beeld vooraan
                 car = [x for x in b["carrousel"] if x]
                 if car: b = {**b, "beeld": car[0], "carrousel": car[1:]}

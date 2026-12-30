@@ -12,68 +12,94 @@
   "beelden": [
     {
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
-      "stijl": "tegel",
-      "breedte": "vol"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "vol"
+      }
     },
     {
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_022.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-002.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/kopjes-001.png",
-      "stijl": "los",
-      "breedte": "kwart"
+      "weergave": {
+        "stijl": "los",
+        "breedte": "kwart"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-001.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-006.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/figuur-003.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/stickers-001b.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/varia-002.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/kopjes-002.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/poster-inhetwild-003.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/varia-003.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/jeugdboekenmaand/figuur-002.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     }
   ],
   "volgorde": 2,

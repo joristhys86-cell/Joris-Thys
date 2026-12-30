@@ -15,43 +15,59 @@
   "beelden": [
     {
       "beeld": "/images/verder-dan-ver/book-template-dummy.png",
-      "stijl": "tegel",
-      "breedte": "vol"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "vol"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-zoekt-009.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-insta2.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-zoekt-0092.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/001-inge-claessens-5-joris.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-insta1.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/verder-dan-ver/zebra-schurblad-eind-v001b.jpg",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     }
   ],
   "volgorde": 4,

@@ -66,54 +66,67 @@ content:
         list: true
         fields:
           - { name: beeld, label: Beeld, type: image }
-          - name: tekst
-            label: "Tekstkader (laat Beeld leeg voor een vak met alleen tekst)"
-            description: "Extra uitleg tussen de beelden. Kies hieronder de breedte, bv. Halve breedte naast een beeld. Een lege regel = nieuwe alinea."
-            type: text
-          - name: stijl
-            label: Stijl
-            type: select
-            default: tegel
-            options:
-              values:
-                - { value: tegel, label: "Tegel (afgeronde hoeken, vult het vak)" }
-                - { value: los, label: "Los: tekening zonder achtergrond (png)" }
-                - { value: roze, label: "Op een roze vlak" }
-                - { value: volledig, label: "Volledig tonen: niet bijsnijden (bv. boekspreads), op een zacht grijs vlak" }
-          - name: breedte
-            label: Breedte
-            type: select
-            default: half
-            options:
-              values:
-                - { value: vol, label: "Volle breedte" }
-                - { value: half, label: "Halve breedte (twee naast elkaar)" }
-                - { value: kwart, label: "Kwart breedte (vier naast elkaar)" }
-                - { value: scherm, label: "Schermvullend (van rand tot rand)" }
-                - { value: smal, label: "Klein, met veel wit errond" }
-          - name: uitlijning
-            label: "Uitlijning in het vak (voor Los en Volledig tonen)"
-            type: select
-            options:
-              values:
-                - { value: midden, label: "Midden" }
-                - { value: onder, label: "Onderaan (op één lijn met de onderkant van het beeld ernaast)" }
-                - { value: boven, label: "Bovenaan" }
-          - name: eronder
-            label: Extra beelden eronder (gestapeld in hetzelfde vak)
-            description: "Bv. twee liggende prenten onder elkaar, samen even hoog als het beeld ernaast. Ze worden heel getoond, niet bijgesneden."
-            type: image
-            list: true
-          - name: naast
-            label: Extra beelden naast elkaar (op het gekleurde vlak)
-            description: "Alleen bij stijl 'Op een roze vlak': deze beelden komen naast het beeld hierboven op hetzelfde vlak, bv. 3 of 4 affiches op een rij."
-            type: image
-            list: true
-          - name: carrousel
-            label: Extra beelden (carrousel)
-            description: "Voeg hier beelden toe om van dit vak een carrousel te maken: het beeld hierboven komt eerst, daarna deze."
-            type: image
-            list: true
+          - name: weergave
+            label: WEERGAVE
+            type: object
+            fields:
+              - name: stijl
+                label: Stijl
+                type: select
+                default: tegel
+                options:
+                  values:
+                    - { value: tegel, label: "Tegel: vult het vak (kan bijsnijden)" }
+                    - { value: los, label: "Los: zonder vlak, op wit" }
+                    - { value: volledig, label: "Volledig: heel tonen, op grijs vlak" }
+                    - { value: roze, label: "Roze vlak" }
+              - name: breedte
+                label: Breedte
+                type: select
+                default: half
+                options:
+                  values:
+                    - { value: vol, label: "Vol" }
+                    - { value: half, label: "Half" }
+                    - { value: kwart, label: "Kwart" }
+                    - { value: scherm, label: "Schermvullend" }
+                    - { value: smal, label: "Klein, veel wit errond" }
+              - name: uitlijning
+                label: Uitlijning
+                description: "Alleen bij Los en Volledig."
+                type: select
+                options:
+                  values:
+                    - { value: midden, label: "Midden" }
+                    - { value: onder, label: "Onderaan" }
+                    - { value: boven, label: "Bovenaan" }
+          - name: meer
+            label: MEER BEELDEN IN DIT VAK (optioneel)
+            type: object
+            fields:
+              - name: carrousel
+                label: Carrousel
+                description: "Doorbladeren met pijltjes, na het beeld hierboven."
+                type: image
+                list: true
+              - name: eronder
+                label: Eronder
+                description: "Gestapeld onder het beeld, samen even hoog als het vak ernaast."
+                type: image
+                list: true
+              - name: naast
+                label: Ernaast
+                description: "Alleen bij Roze vlak: naast elkaar op hetzelfde vlak."
+                type: image
+                list: true
+          - name: tekstvak
+            label: TEKST (optioneel)
+            type: object
+            fields:
+              - name: tekst
+                label: Tekst
+                description: "Laat Beeld leeg voor een vak met alleen tekst. Lege regel = nieuwe alinea."
+                type: text
       - name: volgorde
         label: Volgorde (1 = eerst)
         type: number

@@ -10,58 +10,80 @@
   "beelden": [
     {
       "beeld": "/images/spread1.png",
-      "stijl": "tegel",
-      "breedte": "vol"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "vol"
+      }
     },
     {
       "beeld": "/images/spread2.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/illustratie-003-vis.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/fauna-loop.gif",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/photoshop-001-hersenen.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/07-free-a4-a5-magazine-mockup.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/gezondheid-eos.gif",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/otter.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/astronaut-003.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/vulkaan.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     },
     {
       "beeld": "/images/eos/foto-001-vlieg.png",
-      "stijl": "tegel",
-      "breedte": "half"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "half"
+      }
     }
   ],
   "volgorde": 3,

@@ -10,8 +10,10 @@
   "beelden": [
     {
       "beeld": "/images/gorilla-is-moe/gorilla-4.png",
-      "stijl": "tegel",
-      "breedte": "vol"
+      "weergave": {
+        "stijl": "tegel",
+        "breedte": "vol"
+      }
     }
   ],
   "volgorde": 9,

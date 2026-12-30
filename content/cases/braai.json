@@ -16,8 +16,10 @@
   "beelden": [
     {
       "beeld": "/images/Logo_BRAAI_Volledig_Transparant_Zwart.png",
-      "stijl": "los",
-      "breedte": "smal"
+      "weergave": {
+        "stijl": "los",
+        "breedte": "smal"
+      }
     }
   ],
   "credits": [],
