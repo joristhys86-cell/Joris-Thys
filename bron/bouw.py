@@ -40,11 +40,14 @@ for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
         for n, b in enumerate(c["beelden"]):
             if isinstance(b, str):
                 b = {"beeld": b, "stijl": "tegel", "breedte": "vol" if n == 0 else "half"}
-            if b and b.get("beeld"):
+            if b and not b.get("beeld") and b.get("carrousel"):   # alleen carrousel ingevuld: eerste beeld vooraan
+                car = [x for x in b["carrousel"] if x]
+                if car: b = {**b, "beeld": car[0], "carrousel": car[1:]}
+            if b and (b.get("beeld") or (b.get("tekst") or "").strip()):
                 b.setdefault("stijl", "tegel"); b.setdefault("breedte", "half")
                 blokken.append(b)
         c["blokken"] = blokken
-        c["beelden"] = [b["beeld"] for b in blokken]
+        c["beelden"] = [b["beeld"] for b in blokken if b.get("beeld")]
         hp = c.get("homepage") or {}
         c["cover"] = hp.get("cover") or c.get("cover") or (c["beelden"][0] if c["beelden"] else "")
         c["home_beelden"] = hp.get("home_beelden") or c.get("home_beelden") or []
@@ -239,13 +242,15 @@ for i, c in enumerate(CASES):
                 span[r] += 1; tekort -= 1
     figs = []
     for n, b in enumerate(blokken):
-        stijl = b.get("stijl") if b.get("stijl") in ("tegel", "los", "roze") else "tegel"
+        stijl = b.get("stijl") if b.get("stijl") in ("tegel", "los", "roze", "volledig") else "tegel"
         breed = soorten[n] if soorten[n] in ("scherm", "smal") else {4: "vol", 2: "half", 1: "kwart"}.get(span[n], "half")
         if soorten[n] in WAARDE and span[n] == 3: breed = "driekwart"
         lazy = "" if n == 0 else ' loading="lazy"'
         extra = [x for x in (b.get("carrousel") or []) if x]
         naast = [x for x in (b.get("naast") or []) if x]
-        if naast and stijl == "roze":
+        if not b.get("beeld"):   # tekstkader
+            figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{alinea(b.get("tekst"), "      ")}\n  </div></figure>')
+        elif naast and stijl == "roze":
             reeks = [b["beeld"]] + naast
             imgs_html = "".join(f'<span class="vlak-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in reeks)
             pijlen = ('<div class="vlak-pijlen"><button type="button" class="vlak-pijl" data-stap="-1" aria-label="Vorige beelden"><svg viewBox="0 0 24 24"><path d="M21 12H4M10 5l-7 7 7 7"/></svg></button>'

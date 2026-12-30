@@ -66,6 +66,10 @@ content:
         list: true
         fields:
           - { name: beeld, label: Beeld, type: image }
+          - name: tekst
+            label: "Tekstkader (laat Beeld leeg voor een vak met alleen tekst)"
+            description: "Extra uitleg tussen de beelden. Kies hieronder de breedte, bv. Halve breedte naast een beeld. Een lege regel = nieuwe alinea."
+            type: text
           - name: stijl
             label: Stijl
             type: select
@@ -75,6 +79,7 @@ content:
                 - { value: tegel, label: "Tegel (afgeronde hoeken, vult het vak)" }
                 - { value: los, label: "Los: tekening zonder achtergrond (png)" }
                 - { value: roze, label: "Op een roze vlak" }
+                - { value: volledig, label: "Volledig tonen: niet bijsnijden (bv. boekspreads), op een zacht grijs vlak" }
           - name: breedte
             label: Breedte
             type: select
