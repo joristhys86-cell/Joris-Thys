@@ -316,7 +316,8 @@ for i, c in enumerate(CASES):
         if not b.get("beeld"):   # tekstkader
             _knop = ""
             if (b.get("link_tekst") or "").strip():
-                _url = (b.get("link") or "").strip() or "../index.html#contact"
+                _url = (b.get("link") or "").strip()
+                if not _url or " " in _url: _url = "../index.html#contact"   # geen geldig adres: naar het contactvak
                 if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", _url): _url = "https://" + _url
                 _ext = ' target="_blank" rel="noopener"' if _url.startswith("http") else ""
                 _knop = f'\n      <a class="b-tekst-link" href="{E(_url)}"{_ext}>{E(b["link_tekst"].strip())} <span aria-hidden="true">→</span></a>'
