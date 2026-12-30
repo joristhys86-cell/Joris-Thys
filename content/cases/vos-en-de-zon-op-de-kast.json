@@ -11,7 +11,13 @@
   "uitgeverij": "De Eenhoorn",
   "beelden": [
     {
+      "beeld": "/images/Vosendezon.png",
       "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/Intro_vosje.png",
+      "stijl": "los",
       "breedte": "half"
     }
   ],
