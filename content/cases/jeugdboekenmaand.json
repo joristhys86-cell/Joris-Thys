@@ -9,11 +9,6 @@
   "klant": "Iedereen Leest",
   "illustratie": "Joris Thys",
   "vormgeving": "Kris Demey",
-  "cover": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_001.png",
-  "home_beelden": [
-    "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
-    "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_022.png"
-  ],
   "beelden": [
     {
       "beeld": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
@@ -84,5 +79,12 @@
   "volgorde": 2,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "homepage": {
+    "cover": "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_001.png",
+    "home_beelden": [
+      "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_02.png",
+      "/images/JEUGDBOEKENMAAND_ONLINE_INSTA_022.png"
+    ]
+  }
 }

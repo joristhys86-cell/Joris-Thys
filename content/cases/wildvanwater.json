@@ -8,7 +8,6 @@
   ],
   "uitleg": "“Wild van water” is een wetenschappelijk doe-boek vol spannende vragen, sterke verhalen en boeiende experimenten.\n\nGepubliceerd bij uitgeverij Mythras.",
   "credits": [],
-  "cover": "/images/wildvanwater/wild-van-water.png",
   "beelden": [
     {
       "beeld": "/images/wildvanwater/spread-001.jpg",
@@ -65,5 +64,8 @@
   "illustratie": "Joris Thys",
   "vormgeving": "Joris Thys",
   "klant": "",
-  "samenwerking": ""
+  "samenwerking": "",
+  "homepage": {
+    "cover": "/images/wildvanwater/wild-van-water.png"
+  }
 }

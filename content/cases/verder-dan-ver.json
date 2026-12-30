@@ -12,7 +12,6 @@
   "tekst": "Joris Thys",
   "illustratie": "Joris Thys",
   "vormgeving": "Joris Thys",
-  "cover": "/images/verder-dan-ver/zebra-zoekt-0093.jpg",
   "beelden": [
     {
       "beeld": "/images/verder-dan-ver/book-template-dummy.png",
@@ -58,5 +57,8 @@
   "volgorde": 4,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "homepage": {
+    "cover": "/images/verder-dan-ver/zebra-zoekt-0093.jpg"
+  }
 }

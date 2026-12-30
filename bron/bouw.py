@@ -45,7 +45,9 @@ for f in sorted(os.listdir(os.path.join(ROOT, "content", "cases"))):
                 blokken.append(b)
         c["blokken"] = blokken
         c["beelden"] = [b["beeld"] for b in blokken]
-        c["cover"] = c.get("cover") or (c["beelden"][0] if c["beelden"] else "")
+        hp = c.get("homepage") or {}
+        c["cover"] = hp.get("cover") or c.get("cover") or (c["beelden"][0] if c["beelden"] else "")
+        c["home_beelden"] = hp.get("home_beelden") or c.get("home_beelden") or []
         c["tags"] = c.get("tags") or []
         c["credits"] = c.get("credits") or []
         CASES.append(c)

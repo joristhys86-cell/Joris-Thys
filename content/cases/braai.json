@@ -5,7 +5,6 @@
   "uitleg": "Etiketten voor de kruidenpotten en sausflesjes van BRAAI. (Tekst nog aan te vullen in het CMS.)",
   "klant": "BRAAI",
   "samenwerking": "",
-  "cover": "/images/Logo_BRAAI_Volledig_Transparant_Zwart.png",
   "volgorde": 7,
   "op_home": false,
   "full_case": true,
@@ -21,10 +20,13 @@
       "breedte": "smal"
     }
   ],
-  "home_beelden": [],
   "credits": [],
   "uitgeverij": "",
   "tekst": "",
   "illustratie": "",
-  "vormgeving": ""
+  "vormgeving": "",
+  "homepage": {
+    "cover": "/images/Logo_BRAAI_Volledig_Transparant_Zwart.png",
+    "home_beelden": []
+  }
 }

@@ -7,7 +7,6 @@
   ],
   "uitleg": "Een prentenboek over voetbal, dieren en vriendschap in de zoo, op tekst van Brigitte Minne en gemaakt in samenwerking met Pairi Daiza.",
   "credits": [],
-  "cover": "/images/gorilla-is-moe/gorilla-4.png",
   "beelden": [
     {
       "beeld": "/images/gorilla-is-moe/gorilla-4.png",
@@ -24,5 +23,8 @@
   "uitgeverij": "De Eenhoorn",
   "klant": "",
   "vormgeving": "",
-  "samenwerking": ""
+  "samenwerking": "",
+  "homepage": {
+    "cover": "/images/gorilla-is-moe/gorilla-4.png"
+  }
 }

@@ -7,7 +7,6 @@
     "Vormgeving"
   ],
   "uitleg": "Samen met Eos Wetenschap werkte ik de eerste editie van De Jonge Uitdagers: een splinternieuw weet- en doeboek voor nieuwsgierige kinderen van 8 tot 12 jaar. Ik zorgde voor de vormgeving, de lay-out én een flinke portie illustraties.",
-  "cover": "/images/Cover_EOS.png",
   "beelden": [
     {
       "beeld": "/images/spread1.png",
@@ -68,5 +67,8 @@
   "volgorde": 3,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "homepage": {
+    "cover": "/images/Cover_EOS.png"
+  }
 }

@@ -7,7 +7,6 @@
   ],
   "uitleg": "",
   "credits": [],
-  "cover": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
   "beelden": [
     {
       "beeld": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png",
@@ -34,5 +33,8 @@
   "tekst": "",
   "illustratie": "",
   "vormgeving": "",
-  "samenwerking": ""
+  "samenwerking": "",
+  "homepage": {
+    "cover": "/images/waarom-een-bos-geen-ramen-heeft/waarom-5.png"
+  }
 }

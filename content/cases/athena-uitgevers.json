@@ -7,11 +7,6 @@
     "Vormgeving"
   ],
   "uitleg": "Branding voor Athena Uitgevers, een nieuwe uitgeverij voor studenten en professionals.",
-  "cover": "/images/AU_INSTA_4.png",
-  "home_beelden": [
-    "/images/AU_www2.png",
-    "/images/AU_www3.png"
-  ],
   "beelden": [
     {
       "beeld": "/images/athena-uitgevers/inleiding.png",
@@ -72,5 +67,12 @@
   "volgorde": 3,
   "op_home": true,
   "full_case": true,
-  "in_de_kijker": false
+  "in_de_kijker": false,
+  "homepage": {
+    "cover": "/images/AU_INSTA_4.png",
+    "home_beelden": [
+      "/images/AU_www2.png",
+      "/images/AU_www3.png"
+    ]
+  }
 }
