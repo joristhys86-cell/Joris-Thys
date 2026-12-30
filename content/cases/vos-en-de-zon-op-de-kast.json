@@ -19,6 +19,15 @@
       "beeld": "/images/Intro_vosje.png",
       "stijl": "los",
       "breedte": "half"
+    },
+    {
+      "stijl": "roze",
+      "breedte": "half",
+      "carrousel": [
+        "/images/WWW_Vos.jpg",
+        "/images/WWW_Vos2.jpg",
+        "/images/WWW_Vos3.jpg"
+      ]
     }
   ],
   "volgorde": 1,
