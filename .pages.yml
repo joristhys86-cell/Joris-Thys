@@ -153,7 +153,13 @@ content:
                 list: true
           - name: tekstvak
             label: TEKST (optioneel)
+            description: "Klik op Add item om te openen: tekst, eventueel met een knop eronder."
             type: object
+            list:
+              max: 1
+              collapsible:
+                collapsed: true
+                summary: "Tekst"
             fields:
               - name: tekst
                 label: Tekst
