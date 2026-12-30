@@ -914,3 +914,7 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-tekst-in strong { font-size: .88em; }
 .cb-beelden .b-tekst-in .b-tekst-link { margin-top: .35em; }
 .cb-beelden .b-tekst { border-radius: 0; overflow: visible; }
+/* carrouselpijlen: groter, met gebogen beentjes */
+.cb-beelden .b-car.b-heel .cpijl { width: 72px; height: 72px; }
+.cb-beelden .b-car.b-heel .cpijl svg { width: 60px; height: 60px; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1100px) { .cb-beelden .b-car.b-heel .carousel { margin-bottom: 80px; } }
