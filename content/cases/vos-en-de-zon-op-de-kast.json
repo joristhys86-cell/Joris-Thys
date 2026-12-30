@@ -28,6 +28,16 @@
         "/images/WWW_Vos2.jpg",
         "/images/WWW_Vos3.jpg"
       ]
+    },
+    {
+      "beeld": "/images/Vos_WIP.png",
+      "stijl": "tegel",
+      "breedte": "half"
+    },
+    {
+      "beeld": "/images/VOS_Solo1.png",
+      "stijl": "tegel",
+      "breedte": "half"
     }
   ],
   "volgorde": 1,
