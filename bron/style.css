@@ -910,3 +910,4 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-tekst-in { font-family: var(--display); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; padding-inline: 0; }
 .cb-beelden .b-tekst-in strong { font-weight: 700; }
 .cb-beelden .b-tekst-in { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; }
+.cb-beelden .b-tekst-in { padding-block: 0; } .cb-beelden .b-tekst { align-self: center; }
