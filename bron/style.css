@@ -903,3 +903,5 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-tekst-link:hover { transform: translateX(3px); }
 .b-tekst-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 1.1em; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff !important; text-decoration: none; font: 600 15px var(--display); transition: transform .15s; }
 .b-tekst-link:hover { transform: translateX(3px); }
+.tlink { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.tlink:hover { text-decoration-thickness: 3px; }

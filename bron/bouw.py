@@ -78,9 +78,19 @@ def img(pad, depth):
     return ("../" * depth) + p.lstrip("/")
 
 
+def _links(h):
+    """[tekst](adres) in een tekst wordt een echte link."""
+    def ln(m):
+        url = m.group(2).replace("&amp;", "&")
+        if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", url): url = "https://" + url
+        ext = ' target="_blank" rel="noopener"' if url.startswith("http") and "joristhys" not in url else ""
+        return f'<a class="tlink" href="{E(url)}"{ext}>{m.group(1)}</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ln, h)
+
+
 def alinea(tekst, ind="    "):
     # laatste twee woorden aan elkaar (vaste spatie): nooit één los woord op de laatste regel
-    return "\n".join(f"{ind}<p>{re.sub(r' (\S+)$', '&nbsp;\\1', E(a.strip()))}</p>" for a in re.split(r"\n\s*\n", tekst or "") if a.strip())
+    return "\n".join(f"{ind}<p>{_links('<br>'.join(re.sub(r' ([^ ]+)$', '&nbsp;\\1', E(r.strip())) for r in a.strip().split(chr(10))))}</p>" for a in re.split(r"\n\s*\n", tekst or "") if a.strip())
 
 
 LEEUW = "/images/home/1-leeuw-transparante-achtergrond.png"
