@@ -222,6 +222,7 @@ for i, c in enumerate(CASES):
     WAARDE = {"half": 2, "kwart": 1}
     soorten = [b.get("breedte") if b.get("breedte") in ("vol", "half", "kwart", "scherm", "smal") else "half" for b in blokken]
     span = [4] * len(blokken)
+    start = {}
     gemengd = set()                   # rijen met kwarten: alle beelden even hoog
     k = 0
     while k < len(blokken):
@@ -234,7 +235,9 @@ for i, c in enumerate(CASES):
         if any(soorten[r] == "kwart" for r in rij) and len(rij) > 1:
             for r in rij: gemengd.add(r)
         tekort = 4 - som
-        if len(rij) == 1:
+        if tekort > 0 and all(soorten[r] == "kwart" for r in rij):
+            start[rij[0]] = 1 + tekort // 2  # alleen kwarten: klein houden en centreren
+        elif len(rij) == 1:
             span[rij[0]] = 4                 # alleen in de rij: volle breedte
         else:
             while tekort > 0:                # anders de kleinste (laatste) beelden ophogen
@@ -278,6 +281,9 @@ for i, c in enumerate(CASES):
                            f'<button class="cbtn cprev" aria-label="Vorig beeld">←</button><button class="cbtn cnext" aria-label="Volgend beeld">→</button></div></figure>'))
         else:
             figs.append(f'  <figure class="b-{stijl} b-{breed}{" b-rij" if n in gemengd else ""}"><img{lazy} src="{img(b["beeld"], 1)}" alt=""></figure>')
+    for _n, _st in start.items():
+        if _n < len(figs):
+            figs[_n] = figs[_n].replace("<figure ", f'<figure style="grid-column-start:{_st}" ', 1)
     lead, rest = "", "\n".join(figs)
     body = f"""<section class="case-bento wrap">
   <div class="cb-tekst">
