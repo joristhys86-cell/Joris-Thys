@@ -29,7 +29,8 @@
       "beeld": "/images/WWW_Vos.jpg",
       "weergave": {
         "stijl": "roze",
-        "breedte": "vol"
+        "breedte": "vol",
+        "kleur": "prent"
       },
       "meer": [
         {
