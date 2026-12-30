@@ -31,12 +31,14 @@
         "stijl": "roze",
         "breedte": "vol"
       },
-      "meer": {
-        "carrousel": [
-          "/images/WWW_Vos2.jpg",
-          "/images/WWW_Vos3.jpg"
-        ]
-      }
+      "meer": [
+        {
+          "carrousel": [
+            "/images/WWW_Vos2.jpg",
+            "/images/WWW_Vos3.jpg"
+          ]
+        }
+      ]
     },
     {
       "beeld": "/images/Vos_WIP.png",
@@ -51,11 +53,13 @@
         "stijl": "los",
         "breedte": "half"
       },
-      "meer": {
-        "eronder": [
-          "/images/VOS_Solo2.png"
-        ]
-      }
+      "meer": [
+        {
+          "eronder": [
+            "/images/VOS_Solo2.png"
+          ]
+        }
+      ]
     },
     {
       "beeld": "/images/Vos_WIP2.png",

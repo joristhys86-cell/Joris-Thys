@@ -120,7 +120,13 @@ content:
                     - { value: boven, label: "Bovenaan" }
           - name: meer
             label: MEER BEELDEN IN DIT VAK (optioneel)
+            description: "Klik op Add item om te openen: carrousel, beelden eronder of ernaast."
             type: object
+            list:
+              max: 1
+              collapsible:
+                collapsed: true
+                summary: "Meer beelden"
             fields:
               - name: carrousel
                 label: Carrousel
