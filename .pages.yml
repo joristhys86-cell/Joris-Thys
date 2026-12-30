@@ -33,6 +33,14 @@ content:
         label: Uitleg
         description: Laat een lege regel tussen twee alinea's.
         type: text
+      - name: uitleg_link_tekst
+        label: "Link onder de uitleg (tekst)"
+        description: "Bv. Neem gerust contact met me op. Komt als knop onder de uitleg."
+        type: string
+      - name: uitleg_link
+        label: "Link onder de uitleg (adres)"
+        description: "Leeg laten = naar het contactvak. Of een webadres, of mailto:info@joristhys.be"
+        type: string
       - { name: klant, label: "Grijs vak: Klant", type: string }
       - { name: uitgeverij, label: "Grijs vak: Uitgeverij (bij boeken)", type: string }
       - { name: tekst, label: "Grijs vak: Tekst", type: string }
@@ -151,6 +159,14 @@ content:
                 label: Tekst
                 description: "Laat Beeld leeg voor een vak met alleen tekst. Lege regel = nieuwe alinea."
                 type: text
+              - name: link_tekst
+                label: Link (tekst)
+                description: "Bv. Neem gerust contact met me op. Komt als knop onder de tekst."
+                type: string
+              - name: link
+                label: Link (adres)
+                description: "Leeg laten = naar het contactvak. Of een webadres, of mailto:info@joristhys.be"
+                type: string
       - name: volgorde
         label: Volgorde (1 = eerst)
         type: number

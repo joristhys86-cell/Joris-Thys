@@ -79,7 +79,8 @@ def img(pad, depth):
 
 
 def alinea(tekst, ind="    "):
-    return "\n".join(f"{ind}<p>{E(a.strip())}</p>" for a in re.split(r"\n\s*\n", tekst or "") if a.strip())
+    # laatste twee woorden aan elkaar (vaste spatie): nooit één los woord op de laatste regel
+    return "\n".join(f"{ind}<p>{re.sub(r' (\S+)$', '&nbsp;\\1', E(a.strip()))}</p>" for a in re.split(r"\n\s*\n", tekst or "") if a.strip())
 
 
 LEEUW = "/images/home/1-leeuw-transparante-achtergrond.png"
@@ -229,6 +230,16 @@ def vlakkleur(b):
     return c
 
 
+def linkknop(tekst, url):
+    """Knop met pijl, bv. naar het contactvak."""
+    tekst = (tekst or "").strip()
+    if not tekst: return ""
+    url = (url or "").strip() or "../index.html#contact"
+    if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", url): url = "https://" + url
+    ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    return f'\n    <a class="b-tekst-link" href="{E(url)}"{ext}>{E(tekst)} <span aria-hidden="true">→</span></a>'
+
+
 def groups(tags):
     t = set(tags)
     return " ".join(g for g, ok in (("illustratie", "Illustratie" in t),
@@ -293,7 +304,14 @@ for i, c in enumerate(CASES):
             figs.append(f'  <figure class="b-stapel b-{stijl} b-{breed}">' + "".join(f'<span class="st-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in [b["beeld"]] + onder) + '</figure>')
             continue
         if not b.get("beeld"):   # tekstkader
-            figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{alinea(b.get("tekst"), "      ")}\n  </div></figure>')
+            _knop = ""
+            if (b.get("link_tekst") or "").strip():
+                _url = (b.get("link") or "").strip() or "../index.html#contact"
+                if not re.match(r"(https?:|mailto:|tel:|\.\./|/|#)", _url): _url = "https://" + _url
+                _ext = ' target="_blank" rel="noopener"' if _url.startswith("http") else ""
+                _knop = f'\n      <a class="b-tekst-link" href="{E(_url)}"{_ext}>{E(b["link_tekst"].strip())} <span aria-hidden="true">→</span></a>'
+            _tk = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', alinea(b.get("tekst"), "      "))
+            figs.append(f'  <figure class="b-tekst b-{breed}"><div class="b-tekst-in">\n{_tk}{_knop}\n  </div></figure>')
         elif naast and stijl == "roze":
             reeks = [b["beeld"]] + naast
             imgs_html = "".join(f'<span class="vlak-item"><img loading="lazy" src="{img(x, 1)}" alt=""></span>' for x in reeks)
@@ -334,7 +352,7 @@ for i, c in enumerate(CASES):
     <p class="kicker">{E(c.get('ondertitel', ''))}</p>
     <h1>{E(c['titel'])}</h1>
     {'' if [t.strip().lower() for t in c['tags']] == [(c.get('ondertitel') or '').strip().lower()] else f'<div class="tags">{tags_html(c["tags"])}</div>'}
-{alinea(c.get('uitleg'))}
+{alinea(c.get('uitleg'))}{linkknop(c.get('uitleg_link_tekst'), c.get('uitleg_link'))}
   </div>
   <aside class="cb-info">
     <div class="cb-notch"><a class="terug" href="../werk/index.html" data-terug aria-label="Terug"><span class="terug-cirkel">{ARROW_SVG}</span><span>Terug</span></a></div>
