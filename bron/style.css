@@ -913,3 +913,4 @@ html[data-palet="3"] { --duim: linear-gradient(135deg, #bfe3ff 0 50%, #ff9466 50
 .cb-beelden .b-tekst-in { padding-block: 0; } .cb-beelden .b-tekst { align-self: center; }
 .cb-beelden .b-tekst-in strong { font-size: .88em; }
 .cb-beelden .b-tekst-in .b-tekst-link { margin-top: .35em; }
+.cb-beelden .b-tekst { border-radius: 0; overflow: visible; }
